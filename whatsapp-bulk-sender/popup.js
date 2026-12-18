@@ -1,240 +1,177 @@
 /* ============================================================
-   WhatsApp Bulk Sender Pro — Popup Controller (v2)
+   WhatsApp Bulk Sender v3 — Popup Controller
    ============================================================ */
-
 (function () {
   'use strict';
 
-  /* ────────────────────────────────────────────────────────
-     DOM refs
-     ──────────────────────────────────────────────────────── */
-  const $ = (s) => document.querySelector(s);
+  // ── DOM helpers ──────────────────────────────────────
+  const $  = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
 
-  const tabBtns          = $$('.tab-btn');
-  const panels           = {
-    contacts: $('#panel-contacts'),
-    message:  $('#panel-message'),
-    media:    $('#panel-media'),
-    send:     $('#panel-send'),
+  // ── Panel / tab refs ────────────────────────────────
+  const tabBtns = $$('.tab-btn');
+  const panels = {
+    contacts: $('#panelContacts'),
+    message:  $('#panelMessage'),
+    media:    $('#panelMedia'),
+    send:     $('#panelSend'),
   };
 
-  // Contacts panel
-  const csvText          = $('#csv-text');
-  const csvZone          = $('#csv-zone');
-  const btnImportCsv     = $('#btn-import-csv');
-  const csvFileInput     = $('#csv-file-input');
-  const btnAddRow        = $('#btn-add-row');
-  const btnClearContacts = $('#btn-clear-contacts');
-  const tbody            = $('#contact-tbody');
-  const contactEmpty     = $('#contact-empty');
-  const dedupBar         = $('#dedup-bar');
-  const btnUncheckDedup  = $('#btn-uncheck-dedup');
-  const statTotal        = $('#stat-total');
-  const statWithPhone    = $('#stat-with-phone');
-  const statDuplicates   = $('#stat-duplicates');
-  const statReady        = $('#stat-ready');
-  const statReadyCount   = $('#stat-ready-count');
+  // ── Contacts panel ──────────────────────────────────
+  const csvText       = $('#csvText');
+  const csvFileInput  = $('#csvFileInput');
+  const btnImportCsv  = $('#btnImportCsv');
+  const btnAddRow     = $('#btnAddRow');
+  const btnClearAll   = $('#btnClearAll');
+  const contactBody   = $('#contactBody');
+  const contactEmpty  = $('#contactEmpty');
+  const dedupNotice   = $('#dedupNotice');
+  const dedupMsg      = $('#dedupMsg');
+  const btnUndoDedup  = $('#btnUndoDedup');
+  const statTotal     = $('#statTotal');
+  const statWithPhone = $('#statWithPhone');
+  const statReady     = $('#statReady');
+  const contactCount  = $('#contactCount');
 
-  // Message panel
-  const msgTemplate      = $('#msg-template');
-  const varHighlight     = $('#var-highlight');
-  const varList          = $('#var-list');
-  const livePreview      = $('#live-preview');
-  const greetBtns        = $$('.greet-btn');
-  const varRefItems      = $$('.var-ref-item');
+  // ── Message panel ───────────────────────────────────
+  const msgTemplate   = $('#msgTemplate');
+  const varChips      = $('#varChips');
+  const livePreview   = $('#livePreview');
+  const presetsGrid   = $('#presetsGrid');
+  const varRefGrid    = $('#varRefGrid');
 
-  // Media panel
-  const mediaArea        = $('#media-area');
-  const mediaEmpty       = $('#media-empty');
-  const mediaPreview     = $('#media-preview');
-  const mediaImg         = $('#media-img');
-  const mediaName        = $('#media-name');
-  const mediaSize        = $('#media-size');
-  const mediaFileInput   = $('#media-file-input');
-  const btnRemoveMedia   = $('#btn-remove-media');
+  // ── Media panel ─────────────────────────────────────
+  const mediaZone      = $('#mediaDropZone');
+  const mediaEmpty     = $('#mediaEmpty');
+  const mediaPreview   = $('#mediaPreview');
+  const mediaImg       = $('#mediaImg');
+  const mediaName      = $('#mediaName');
+  const mediaSize      = $('#mediaSize');
+  const mediaFileInput = $('#mediaFileInput');
+  const btnRemoveMedia = $('#btnRemoveMedia');
 
-  // Send panel
-  const modeAllBtn       = $('.mode-btn[data-mode="sendall"]');
-  const modeTestBtn      = $('.mode-btn[data-mode="test"]');
-  const testModeControls = $('#test-mode-controls');
-  const sendModeSummary  = $('#send-mode-summary');
-  const testLimitInput   = $('#test-limit');
-  const testPreviewList  = $('#test-preview-list');
-  const summaryGrid      = $('#summary-grid');
-  const sumContacts      = $('#sum-contacts');
-  const sumWithMedia     = $('#sum-with-media');
-  const sumVars          = $('#sum-vars');
-  const sumDelay         = $('#sum-delay');
-  const delaySlider      = $('#delay-slider');
-  const delayDisplay     = $('#delay-display');
-  const btnStartSend     = $('#btn-start-send');
-  const btnCancel        = $('#btn-cancel');
-  const progressArea     = $('#progress-area');
-  const progressStatus   = $('#progress-status');
-  const progressPct      = $('#progress-percentage');
-  const progressFill     = $('#progress-fill');
-  const progressCurrent  = $('#progress-current');
-  const progressSuccess  = $('#progress-success');
-  const progressFailed   = $('#progress-failed');
-  const progressContact  = $('#progress-contact-name');
-  const completionLog    = $('#completion-log');
-  const logStatsGrid     = $('#log-stats-grid');
-  const logEntries       = $('#log-entries');
-  const btnCopyLog       = $('#btn-copy-log');
-  const btnCloseLog      = $('#btn-close-log');
-  const tabWatchdog      = $('#tab-watchdog');
-  const watchdogDot      = $('#watchdog-dot');
-  const watchdogText     = $('#watchdog-text');
+  // ── Send panel ───────────────────────────────────────
+  const modeToggle     = $('#modeToggle');
+  const modeBtns       = $$('.mode-btn');
+  const testPanel      = $('#testPanel');
+  const sendSummary    = $('#sendSummary');
+  const testLimitInput = $('#testLimitInput');
+  const testPreviewList= $('#testPreviewList');
+  const sumContacts    = $('#sumContacts');
+  const sumMedia       = $('#sumMedia');
+  const sumVars        = $('#sumVars');
+  const sumDelay       = $('#sumDelay');
+  const delayRange     = $('#delayRange');
+  const delayVal       = $('#delayVal');
+  const btnStartSend   = $('#btnStartSend');
+  const btnCancel      = $('#btnCancel');
+  const progressArea   = $('#progressArea');
+  const progStatus     = $('#progStatus');
+  const progPct        = $('#progPct');
+  const progFill       = $('#progFill');
+  const progCount      = $('#progCount');
+  const progOk         = $('#progOk');
+  const progFail       = $('#progFail');
+  const progContact    = $('#progContactName');
+  const logPanel       = $('#logPanel');
+  const logStats       = $('#logStats');
+  const logEntries     = $('#logEntries');
+  const btnCopyLog     = $('#btnCopyLog');
+  const btnCloseLog    = $('#btnCloseLog');
+  const statusDot      = $('#statusDot');
+  const statusText     = $('#statusText');
 
-  /* ────────────────────────────────────────────────────────
-     Constants
-     ──────────────────────────────────────────────────────── */
+  // ── Constants ────────────────────────────────────────
   const COLS = [
-    { key: 'name',      label: 'Name',       required: false },
-    { key: 'greetings', label: 'Greetings',  required: false },
-    { key: 'company',   label: 'Company',    required: false },
+    { key: 'name',      label: 'Name',      required: false },
+    { key: 'greetings', label: 'Greetings', required: false },
+    { key: 'company',   label: 'Company',   required: false },
   ];
   const CUSTOM_KEY = 'custom';
   const PHONE_KEY  = 'phone';
 
-  const VAR_FORMATS = [
-    { name: 'name',       label: 'Contact name',              desc: 'From name column' },
-    { name: 'phone',      label: 'Phone number',              desc: 'Normalized number' },
-    { name: 'greetings',  label: 'Greetings',                desc: 'From greetings column' },
-    { name: 'company',    label: 'Company',                  desc: 'From company column' },
-    { name: 'custom',     label: 'Custom message',           desc: 'From custom column / override' },
+  const VAR_DEFS = [
+    { name: 'name',       label: 'Contact name',        desc: 'From name column' },
+    { name: 'phone',      label: 'Phone number',         desc: 'Normalized number' },
+    { name: 'greetings',  label: 'Greetings',           desc: 'From greetings column' },
+    { name: 'company',    label: 'Company',             desc: 'From company column' },
+    { name: 'custom',     label: 'Custom message',      desc: 'From custom column / override' },
   ];
 
-  const GREETING_PRESETS = [
-    'Hello', 'Good morning', 'Good afternoon', 'Good evening',
-    'Hi there', 'Hey', 'Welcome', 'Happy holidays',
-  ];
+  const GREETINGS = ['Hello','Good morning','Good afternoon','Good evening','Hi there','Hey','Welcome','Happy holidays'];
 
-  const MAX_FILE_SIZE_MB = 5;
-  const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
+  const MAX_MEDIA_MB = 5;
+  const MAX_MEDIA_BYTES = MAX_MEDIA_MB * 1024 * 1024;
 
-  /* ────────────────────────────────────────────────────────
-     State
-     ──────────────────────────────────────────────────────── */
-  let contacts          = [];  // { id, phone, name, greetings, company, custom, deduped }
-  let nextId            = 1;
-  let dedupMap          = null; // { normalized: [ids] }
-  let dedupedIds        = new Set();
-  let originalContactIds= [];   // snapshot for undo dedup
+  // ── State ────────────────────────────────────────────
+  let contacts       = [];
+  let nextId         = 1;
+  let dedupedIds     = new Set();
+  let originalIds    = [];
 
-  let mediaBase64       = null;  // data URL string
-  let mediaFileName     = null;
-  let mediaFileSize     = null;
+  let mediaBase64    = null;
+  let mediaFileName  = null;
+  let mediaFileSize  = null;
 
-  let sendMode          = 'sendall'; // 'sendall' | 'test'
-  let testLimit         = 3;
+  let sendMode       = 'sendall';
+  let testLimit      = 3;
+  let isSending      = false;
+  let sendCancelled  = false;
 
-  let isSending         = false;
-  let sendAbort         = false;
+  // ── Chrome storage helpers ──────────────────────────
+  const storageGet = (key) => new Promise((res) => chrome.storage.local.get(key, (v) => res(v[key])));
+  const storageSet = (obj)  => new Promise((res) => chrome.storage.local.set(obj, res));
+  const storageRm  = (key)  => new Promise((res) => chrome.storage.local.remove(key, res));
 
-  /* ────────────────────────────────────────────────────────
-     Chrome API helpers
-     ──────────────────────────────────────────────────────── */
-  function chromeStorageGet(key) {
-    return new Promise((resolve) => {
-      chrome.storage.local.get(key, (res) => resolve(res[key]));
-    });
-  }
-  function chromeStorageSet(obj) {
-    return new Promise((resolve) => {
-      chrome.storage.local.set(obj, resolve);
-    });
-  }
-  function chromeStorageRemove(key) {
-    return new Promise((resolve) => {
-      chrome.storage.local.remove(key, resolve);
-    });
-  }
-
-  /* ────────────────────────────────────────────────────────
-     Tab watchdog — checks WhatsApp Web tab
-     ──────────────────────────────────────────────────────── */
-  async function checkWhatsAppTab() {
+  // ── Tab watchdog ────────────────────────────────────
+  async function checkWabStatus() {
     try {
       const [tab] = await chrome.tabs.query({ url: 'https://web.whatsapp.com/*' });
-      if (tab && !tab.url.includes('logout')) {
-        watchdogDot.className = 'badge-dot ok';
-        watchdogText.textContent = 'WhatsApp Web ✓';
-        tabWatchdog.title = 'WhatsApp Web is open';
+      const isActive = tab && !tab.url.includes('/logout') && !tab.url.includes('?author');
+      if (isActive) {
+        statusDot.className = 'status-dot ok';
+        statusText.textContent = 'WhatsApp Web';
         return true;
       }
-      watchdogDot.className = 'badge-dot err';
-      watchdogText.textContent = 'Not found';
-      tabWatchdog.title = 'Open web.whatsapp.com';
+      statusDot.className = 'status-dot err';
+      statusText.textContent = 'Not found';
       return false;
     } catch (e) {
-      watchdogDot.className = 'badge-dot err';
-      watchdogText.textContent = 'Error';
+      statusDot.className = 'status-dot err';
+      statusText.textContent = 'Error';
       return false;
     }
   }
+  setInterval(checkWabStatus, 8000);
+  checkWabStatus();
 
-  /* ────────────────────────────────────────────────────────
-     Phone number helpers
-     ──────────────────────────────────────────────────────── */
+  // ── Phone helpers ───────────────────────────────────
   function normalizePhone(raw) {
-    if (!raw) return '';
-    let s = String(raw).trim()
-      .replace(/[—including spaces]/g, '')  // remove spaces & dashes
-      .replace(/[ー−\-–—]/g, '')            // remove all dash variants
-      .replace(/\s+/g, '')
-      .replace(/[()]/g, '');
-    // Remove leading zeros after country code
-    if (s.startsWith('00')) s = '+' + s.slice(2);
-    if (!s.startsWith('+')) s = '+' + s;
-    // Strip any non-digit except leading +
-    s = s.replace(/[^\d+]/g, '');
-    // Ensure + is only at start
-    if (s.indexOf('+') > 0) s = '+' + s.replace(/[+]/g, '');
-    return s;
+    const s = String(raw || '').trim().replace(/[^\d+]/g, '');
+    if (s.startsWith('00')) return '+' + s.slice(2);
+    if (!s.startsWith('+')) return '+' + s;
+    return s.replace(/[+]+/g, '+');
   }
-
   function isValidPhone(raw) {
-    const n = normalizePhone(raw);
-    return /^[\+]\d{7,15}$/.test(n);
+    return /^[\+]\d{7,15}$/.test(normalizePhone(raw));
   }
 
-  /* ────────────────────────────────────────────────────────
-     Template variable parsing
-     ──────────────────────────────────────────────────────── */
-  function parseTemplateVars(template) {
+  // ── Template helpers ────────────────────────────────
+  function parseVars(template) {
     const found = new Set();
     const re = /[\{\[][a-zA-Z_][a-zA-Z0-9_]*[\}\]]/g;
     let m;
-    while ((m = re.exec(template || '')) !== null) {
+    while ((m = re.exec(template || ''))) {
       const inner = m[0].slice(1, -1);
-      if (/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(inner)) {
-        found.add(inner);
-      }
+      if (/^[a-zA-Z_]\w*$/.test(inner)) found.add(inner);
     }
     return [...found].sort();
   }
 
-  function renderVarChips(vars) {
-    if (!vars || vars.length === 0) {
-      varList.innerHTML = '<span style="color:var(--text-3);font-size:11px;">none detected</span>';
-      return;
-    }
-    varList.innerHTML = vars.map(v => {
-      const def = VAR_FORMATS.find(d => d.name === v);
-      const label = def ? def.label : v;
-      return `<span class="var-chip" title="${label}">{${v}}</span>`;
-    }).join('');
-  }
-
-  /* ────────────────────────────────────────────────────────
-     Template resolution
-     ──────────────────────────────────────────────────────── */
-  function resolveTemplate(template, contact) {
+  function renderTemplate(template, contact) {
     if (!template) return '';
     let msg = template;
-    const replacements = [
+    const reps = [
       ['{name}',       contact.name       || ''],
       ['[name]',       contact.name       || ''],
       ['{phone}',      contact.phone      || ''],
@@ -246,61 +183,95 @@
       ['{custom}',     contact.custom     || ''],
       ['[custom]',     contact.custom     || ''],
     ];
-    for (const [placeholder, value] of replacements) {
-      msg = msg.split(placeholder).join(value);
-    }
-    // Highlight unresolved variables
-    msg = msg.replace(/[\{\[][a-zA-Z_][a-zA-Z0-9_]*[\}\]]/g,
-      '<span class="var-unresolved" style="background:var(--red-bg);color:var(--red);border-radius:2px;padding:0 1px;">$&</span>');
+    for (const [ph, val] of reps) msg = msg.split(ph).join(val);
     return msg;
   }
 
-  function highlightVarsInText(text) {
-    return text.replace(/[\{\[][a-zA-Z_][a-zA-Z0-9_]*[\}\]]/g,
-      '<span class="var-resolved">$&</span>');
+  function highlightVars(text) {
+    return text.replace(/[\{\[][a-zA-Z_]\w*[\}\]]/g,
+      '<span class="var-ch">$&</span>');
   }
 
-  /* ────────────────────────────────────────────────────────
-     Contact row rendering
-     ──────────────────────────────────────────────────────── */
-  function renderContactRow(c) {
-    const tr = document.createElement('div');
-    tr.className = 'contact-row' + (c.deduped ? ' deduped' : '');
-    tr.dataset.id = c.id;
+  // ── Render contact table ────────────────────────────
+  function renderContacts() {
+    contactBody.innerHTML = '';
+    const valid = contacts.filter(c => !dedupedIds.has(c.id));
 
-    const hasPhone = c.phone.trim().length > 0 && isValidPhone(c.phone);
-    const displayName = c.name.trim() || '—';
+    if (valid.length === 0) {
+      contactEmpty.style.display = 'flex';
+      return;
+    }
+    contactEmpty.style.display = 'none';
 
-    tr.innerHTML = `
-      <div class="td td-no">
-        <div class="td-check ${c.sent ? 'checked' : ''}" data-action="toggle-sent"></div>
-      </div>
-      <div class="td td-phone ${hasPhone ? '' : 'missing'}">${c.phone || '—'}</div>
-      <div class="td td-name" title="${escapeAttr(displayName)}">${escapeHtml(displayName)}</div>
-      <div class="td td-greet" title="${(c.greetings||'').replace(/"/g,'&quot;')}">${(c.greetings||'').trim() || '—'}</div>
-      <div class="td td-company" title="${(c.company||'').replace(/"/g,'&quot;');}">${(c.company||'').trim() || '—'}</div>
-      <div class="td td-custom" title="${(c.custom||'').replace(/"/g,'&quot;');}">${(c.custom||'').trim() ? escapeHtml(c.custom.trim()) : '—'}</div>
-      <div class="td td-del" data-action="delete" title="Remove row">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </div>
-    `;
+    for (let i = 0; i < valid.length; i++) {
+      const c = valid[i];
+      const tr = document.createElement('div');
+      tr.className = 'contact-row' + (dedupedIds.has(c.id) ? ' deduped' : '');
+      tr.dataset.id = c.id;
 
-    // Events
-    tr.querySelector('[data-action="delete"]').addEventListener('click', () => deleteContact(c.id));
-    tr.querySelector('[data-action="toggle-sent"]').addEventListener('click', () => toggleSent(c.id));
+      const hasPhone = c.phone.trim() && isValidPhone(c.phone);
 
-    // Editable: click on name/greet/company/custom to edit inline
-    ['name', 'greetings', 'company', 'custom'].forEach(key => {
-      const el = tr.querySelector(`.td-${key === 'name' ? 'name' : key === 'greetings' ? 'greet' : key === 'company' ? 'company' : 'custom'}`);
-      if (el) {
-        el.style.cursor = 'text';
-        el.addEventListener('dblclick', () => startInlineEdit(c, key, el));
-      }
+      tr.innerHTML = `
+        <div class="td td-num">
+          <div class="td-check ${c.sent ? 'checked' : ''}" data-act="toggle"></div>
+        </div>
+        <div class="td td-phone ${hasPhone ? '' : 'missing'}" title="${escapeAttr(c.phone)}">${c.phone || '—'}</div>
+        <div class="td td-name" title="${escapeAttr(c.name)}">${c.name || '—'}</div>
+        <div class="td td-greet" title="${escapeAttr(c.greetings)}">${c.greetings || '—'}</div>
+        <div class="td td-company" title="${escapeAttr(c.company)}">${c.company || '—'}</div>
+        <div class="td td-custom" title="${escapeAttr(c.custom)}">${c.custom ? escapeHtml(c.custom) : '—'}</div>
+        <div class="td td-del" data-act="delete" title="Remove">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+      `;
+
+      tr.querySelector('[data-act="delete"]').addEventListener('click', () => {
+        contacts = contacts.filter(x => x.id !== c.id);
+        dedupedIds.delete(c.id);
+        applyDedup();
+        renderAll();
+        saveContacts();
+      });
+
+      tr.querySelector('[data-act="toggle"]').addEventListener('click', () => {
+        c.sent = !c.sent;
+        renderAll();
+      });
+
+      // Double-click to edit
+      ['name','greetings','company','custom'].forEach(key => {
+        const el = tr.querySelector(`.td-${key === 'name' ? 'name' : key === 'greetings' ? 'greet' : key === 'company' ? 'company' : 'custom'}`);
+        el.addEventListener('dblclick', () => startEdit(c, key, el));
+      });
+
+      contactBody.appendChild(tr);
+    }
+  }
+
+  function startEdit(c, key, tdEl) {
+    const cur = c[key] || '';
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.value = cur;
+    inp.className = 'inline-input';
+    tdEl.textContent = '';
+    tdEl.appendChild(inp);
+    inp.focus();
+    inp.select();
+
+    const commit = () => {
+      c[key] = inp.value.trim();
+      tdEl.textContent = c[key] || '—';
+      tdEl.style.cursor = 'text';
+      inp.remove();
+      renderAll();
+      saveContacts();
+    };
+    inp.addEventListener('blur', commit);
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); inp.blur(); }
+      if (e.key === 'Escape') { e.preventDefault(); tdEl.textContent = cur || '—'; tdEl.style.cursor = 'text'; inp.remove(); }
     });
-
-    return tr;
   }
 
   function escapeHtml(s) {
@@ -310,366 +281,305 @@
     return String(s).replace(/"/g,'&quot;').replace(/&/g,'&amp;');
   }
 
-  /* ────────────────────────────────────────────────────────
-     Inline editing
-     ──────────────────────────────────────────────────────── */
-  function startInlineEdit(c, key, tdEl) {
-    const current = c[key] || '';
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.value = current;
-    input.className = 'inline-edit-input';
-    input.style.cssText = `
-      width:100%; background:var(--bg-field); border:1px solid var(--green-line);
-      color:var(--text); padding:2px 4px; font-size:11px; font-family:inherit;
-      border-radius:3px; outline:none; font-family:'Cascadia Code',Consolas,monospace;
-    `;
-    tdEl.textContent = '';
-    tdEl.appendChild(input);
-    input.focus();
-    input.select();
-
-    const commit = () => {
-      const val = input.value.trim();
-      c[key] = val;
-      tdEl.textContent = val || '—';
-      tdEl.style.cursor = 'text';
-      input.remove();
-      updateStats();
-      renderPreview();
-      saveContactsToStorage();
-    };
-    input.addEventListener('blur', commit);
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
-      if (e.key === 'Escape') { e.preventDefault(); tdEl.textContent = current || '—'; tdEl.style.cursor='text'; input.remove(); }
-    });
-  }
-
-  /* ────────────────────────────────────────────────────────
-     Contact CRUD
-     ──────────────────────────────────────────────────────── */
-  function addContactRow(phone, name, greetings, company, custom) {
-    const c = {
-      id:           nextId++,
-      phone:        String(phone || '').trim(),
-      name:         String(name  || '').trim(),
-      greetings:    String(greetings || '').trim(),
-      company:      String(company || '').trim(),
-      custom:       String(custom  || '').trim(),
-      deduped:      false,
-      sent:         false,
-    };
-    contacts.push(c);
-    originalContactIds.push(c.id);
-    applyDedup();
-    renderAll();
-    saveContactsToStorage();
-    return c;
-  }
-
-  function deleteContact(id) {
-    contacts = contacts.filter(c => c.id !== id);
-    dedupedIds.delete(id);
-    applyDedup();
-    renderAll();
-    saveContactsToStorage();
-  }
-
-  function toggleSent(id) {
-    const c = contacts.find(x => x.id === id);
-    if (c) { c.sent = !c.sent; renderAll(); }
-  }
-
-  function clearAllContacts() {
-    if (contacts.length === 0) return;
-    if (!confirm('Remove all ' + contacts.length + ' contacts?')) return;
-    contacts = [];
-    nextId = 1;
-    dedupedIds = new Set();
-    applyDedup();
-    renderAll();
-    saveContactsToStorage();
-  }
-
-  /* ────────────────────────────────────────────────────────
-     CSV import
-     ──────────────────────────────────────────────────────── */
+  // ── CSV import ───────────────────────────────────────
   function parseCsv(text) {
     if (!text || !text.trim()) return [];
-    const rows = [];
     const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+    const rows = [];
     for (const line of lines) {
-      // Handle quoted CSV
       const cells = [];
-      let cur = '';
-      let inQuote = false;
+      let cur = '', inQ = false;
       for (const ch of line) {
-        if (ch === '"') { inQuote = !inQuote; continue; }
-        if (ch === ',' && !inQuote) { cells.push(cur.trim()); cur = ''; continue; }
+        if (ch === '"') { inQ = !inQ; continue; }
+        if (ch === ',' && !inQ) { cells.push(cur.trim()); cur = ''; continue; }
         cur += ch;
       }
       cells.push(cur.trim());
-      if (cells.length > 0 && cells.some(c => c.length > 0)) {
-        rows.push(cells);
-      }
+      if (cells.some(c => c.length > 0)) rows.push(cells);
     }
     return rows;
   }
 
-  function importCsvFromText(text) {
+  function importCsv(text) {
     const rows = parseCsv(text);
-    if (rows.length === 0) return 0;
-
-    // First row = header?
-    let startIdx = 0;
-    const firstRowLower = rows[0].map(c => c.toLowerCase());
-    const hasHeader = firstRowLower.some(c =>
-      ['phone','name','greetings','company','custom','msg','message'].includes(c)
-    );
-    if (hasHeader) startIdx = 1;
-
-    let imported = 0;
-    for (let i = startIdx; i < rows.length; i++) {
+    if (!rows.length) return 0;
+    let start = 0;
+    const first = rows[0].map(c => c.toLowerCase());
+    if (first.some(c => ['phone','name','greetings','company','custom','msg'].includes(c))) start = 1;
+    let count = 0;
+    for (let i = start; i < rows.length; i++) {
       const cells = rows[i];
-      if (cells.length === 0 || cells.every(c => c.length === 0)) continue;
-      const phone  = cells[0] || '';
-      const name   = cells[1] || '';
-      const greet  = cells[2] || '';
-      const comp   = cells[3] || '';
-      const cust   = cells[4] || '';
-      if (phone.trim().length === 0) continue;
-      addContactRow(phone, name, greet, comp, cust);
-      imported++;
+      const phone = cells[0] || '';
+      if (!phone.trim()) continue;
+      addContact(
+        phone,
+        cells[1] || '',
+        cells[2] || '',
+        cells[3] || '',
+        cells[4] || ''
+      );
+      count++;
     }
-    return imported;
+    return count;
   }
 
-  function handleCsvFile(file) {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const text = e.target.result;
-      const count = importCsvFromText(text);
-      if (count > 0) {
-        flashMessage(`Imported ${count} contacts from CSV`);
-      } else {
-        flashMessage('CSV imported but no valid rows found', 'warning');
-      }
+  // ── Contacts CRUD ───────────────────────────────────
+  function addContact(phone, name, greetings, company, custom) {
+    const c = {
+      id:        nextId++,
+      phone:     String(phone || '').trim(),
+      name:      String(name  || '').trim(),
+      greetings: String(greetings || '').trim(),
+      company:   String(company || '').trim(),
+      custom:    String(custom  || '').trim(),
+      sent:      false,
     };
-    reader.readAsText(file);
+    contacts.push(c);
+    originalIds.push(c.id);
+    applyDedup();
+    renderAll();
+    saveContacts();
+    return c;
   }
 
-  /* ────────────────────────────────────────────────────────
-     Deduplication
-     ──────────────────────────────────────────────────────── */
-  function applyDedup() {
-    dedupMap = {};
-    dedupedIds = new Set();
+  function clearAllContacts() {
+    if (!contacts.length) return;
+    if (!confirm(`Remove all ${contacts.length} contacts?`)) return;
+    contacts = [];
+    nextId = 1;
+    dedupedIds.clear();
+    applyDedup();
+    renderAll();
+    saveContacts();
+  }
 
-    // Group by normalized phone
+  function applyDedup() {
+    dedupedIds.clear();
+    const seen = new Map();
     for (const c of contacts) {
       const key = c.phone.trim().length > 0 ? normalizePhone(c.phone) : '';
       if (!key) continue;
-      if (!dedupMap[key]) dedupMap[key] = [];
-      dedupMap[key].push(c.id);
-    }
-
-    // Mark duplicates
-    for (const [key, ids] of Object.entries(dedupMap)) {
-      if (ids.length > 1) {
-        // Keep first, mark rest as deduped
-        for (let i = 1; i < ids.length; i++) {
-          const c = contacts.find(x => x.id === ids[i]);
-          if (c) { c.deduped = true; dedupedIds.add(c.id); }
-        }
+      if (seen.has(key)) {
+        dedupedIds.add(c.id);
+      } else {
+        seen.set(key, c.id);
       }
     }
-
-    originalContactIds = contacts.map(c => c.id);
+    originalIds = contacts.map(c => c.id);
   }
 
   function undoDedup() {
-    for (const c of contacts) c.deduped = false;
-    dedupedIds = new Set();
+    dedupedIds.clear();
     renderAll();
   }
 
-  /* ────────────────────────────────────────────────────────
-     Stats update
-     ──────────────────────────────────────────────────────── */
+  // ── Stats ───────────────────────────────────────────
   function updateStats() {
-    const total       = contacts.length;
-    const withPhone   = contacts.filter(c => c.phone.trim().length > 0 && isValidPhone(c.phone)).length;
-    const dups        = dedupedIds.size;
-    const ready       = withPhone - dups;
-
+    const total = contacts.length;
+    const withPhone = contacts.filter(c => c.phone.trim() && isValidPhone(c.phone)).length;
+    const dups = dedupedIds.size;
+    const ready = Math.max(0, withPhone - dups);
     statTotal.textContent     = total;
     statWithPhone.textContent = withPhone;
-    statDuplicates.textContent= dups;
-
-    if (ready > 0) {
-      statReady.classList.remove('hidden');
-      statReadyCount.textContent = ready;
-    } else {
-      statReady.classList.add('hidden');
-    }
-
-    // Dedup bar
+    statReady.textContent     = ready;
+    contactCount.textContent  = total + ' contact' + (total !== 1 ? 's' : '');
     if (dups > 0) {
-      dedupBar.classList.remove('hidden');
-      dedupBar.querySelector('.dedup-info span').innerHTML =
-        `<strong>${dups} duplicate${dups > 1 ? 's' : ''}</strong> found and removed · <strong>${ready} unique</strong> contact${ready !== 1 ? 's' : ''} remain`;
+      dedupNotice.classList.remove('hidden');
+      dedupMsg.textContent = `${dups} duplicate${dups > 1 ? 's' : ''} removed · ${ready} unique contact${ready !== 1 ? 's' : ''} remain`;
     } else {
-      dedupBar.classList.add('hidden');
+      dedupNotice.classList.add('hidden');
     }
   }
 
-  /* ────────────────────────────────────────────────────────
-     Render all
-     ──────────────────────────────────────────────────────── */
+  // ── Render all ──────────────────────────────────────
   function renderAll() {
-    renderContactTable();
+    renderContacts();
     updateStats();
     renderPreview();
-    updateSendSummary();
+    updateSendPanel();
   }
 
-  function renderContactTable() {
-    tbody.innerHTML = '';
-    const valid = contacts.filter(c => !c.deduped);
-
-    if (valid.length === 0) {
-      contactEmpty.style.display = 'block';
-      return;
-    }
-    contactEmpty.style.display = 'none';
-
-    for (let i = 0; i < valid.length; i++) {
-      const c = valid[i];
-      const row = renderContactRow(c);
-      tbody.appendChild(row);
-    }
-  }
-
-  /* ────────────────────────────────────────────────────────
-     Preview
-     ──────────────────────────────────────────────────────── */
+  // ── Preview ─────────────────────────────────────────
   function renderPreview() {
     const template = msgTemplate.value;
-
     if (!template) {
-      livePreview.innerHTML = '<p class="preview-placeholder">Type a message template above to see a live preview here.</p>';
+      livePreview.innerHTML = '<p class="preview-empty">Type a message template to see a preview here.</p>';
+      return;
+    }
+    const vars = parseVars(template);
+    if (!vars.length) {
+      livePreview.innerHTML = '<p class="preview-empty">No variables detected. Use {name}, [phone], etc.</p>';
       return;
     }
 
-    const vars = parseTemplateVars(template);
-    if (vars.length === 0) {
-      livePreview.innerHTML = `<span style="color:var(--text-3)">No variables detected in template. Type using {name}, [phone], etc.</span>`;
-      return;
-    }
-
-    // Find first contact with some data
-    const first = contacts.filter(c => !c.deduped && c.phone.trim().length > 0).find(c =>
-      c.name.trim() || c.greetings.trim() || c.company.trim() || c.custom.trim()
-    );
+    const first = contacts.filter(c => !dedupedIds.has(c.id) && isValidPhone(c.phone))
+      .find(c => c.name || c.greetings || c.company || c.custom);
 
     if (!first) {
-      livePreview.innerHTML = `<p class="preview-placeholder">Add contacts with names or details in the <strong>Contacts</strong> tab to see a preview here.</p>`;
+      livePreview.innerHTML = '<p class="preview-empty">Add a contact with name/details to see a preview.</p>';
       return;
     }
 
-    // Check if custom override exists
     const hasCustom = first.custom.trim().length > 0;
-    const resolved = resolveTemplate(template, first);
+    const resolved = renderTemplate(template, first);
 
-    let html = '';
+    let html;
     if (hasCustom) {
-      html +=
-        `<span class="custom-marker">CUSTOM OVERRIDE</span><br>` +
-        `<span class="var-resolved">${escapeHtml(first.custom.trim())}</span>`;
-      html += `<div style="margin-top:6px;font-size:10px;color:var(--text-3);border-top:1px solid var(--border);padding-top:4px;">— Template would resolve to: —</div>`;
-      html += resolved;
+      html = `<span class="custom-tag">CUSTOM OVERRIDE</span><br><span class="var-ch">${escapeHtml(first.custom.trim())}</span>`;
+      html += `<div style="margin-top:5px;font-size:10px;color:var(--text-dim);border-top:1px solid var(--border-soft);padding-top:3px;">Template resolves to:</div>`;
+      html += highlightVars(escapeHtml(resolved));
     } else {
-      html = resolved;
+      html = highlightVars(escapeHtml(resolved));
     }
-
     livePreview.innerHTML = html;
   }
 
-  /* ────────────────────────────────────────────────────────
-     Send summary (Send tab)
-     ──────────────────────────────────────────────────────── */
-  function updateSendSummary() {
-    const valid = contacts.filter(c => !c.deduped && isValidPhone(c.phone));
+  // ── Variable chips ──────────────────────────────────
+  function updateVarChips() {
+    const vars = parseVars(msgTemplate.value);
+    if (!vars.length) {
+      varChips.innerHTML = '<span class="no-vars">No variables detected</span>';
+      return;
+    }
+    varChips.innerHTML = vars.map(v => {
+      const def = VAR_DEFS.find(d => d.name === v);
+      return `<span class="var-chip" title="${def ? def.desc : v}">{${v}}</span>`;
+    }).join('');
+  }
+
+  // ── Variable reference panel ───────────────────────
+  function buildVarRef() {
+    varRefGrid.innerHTML = VAR_DEFS.map(v => `
+      <div class="var-ref-item">
+        <code class="var-ref-code">{${v.name}}</code>
+        <code class="var-ref-code">[${v.name}]</code>
+        <span class="var-ref-eq">or</span>
+        <span class="var-ref-desc">${v.desc}</span>
+      </div>
+    `).join('');
+  }
+
+  // ── Greeting presets ────────────────────────────────
+  function buildPresets() {
+    presetsGrid.innerHTML = GREETINGS.map(g =>
+      `<button class="greet-btn" data-greet="${escapeAttr(g)}">${g}</button>`
+    ).join('');
+  }
+  presetsGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.greet-btn');
+    if (!btn) return;
+    const greet = btn.dataset.greet;
+    const cur = msgTemplate.value;
+    msgTemplate.value = cur ? (cur.endsWith('\n') ? greet : '\n' + greet) : greet;
+    msgTemplate.focus();
+    renderPreview();
+    updateVarChips();
+    updateSendPanel();
+  });
+
+  // ── Send panel ──────────────────────────────────────
+  function updateSendPanel() {
+    const valid = contacts.filter(c => !dedupedIds.has(c.id) && isValidPhone(c.phone));
     const count = sendMode === 'test' ? Math.min(valid.length, testLimit) : valid.length;
 
-    sumContacts.textContent   = count;
-    sumWithMedia.textContent  = mediaBase64 ? count : 0;
-    sumVars.textContent       = parseTemplateVars(msgTemplate.value).length || 0;
-    sumDelay.textContent      = (parseInt(delaySlider.value, 10)) + 's';
+    sumContacts.textContent = count;
+    sumMedia.textContent    = mediaBase64 ? count : 0;
+    sumVars.textContent     = parseVars(msgTemplate.value).length || 0;
+    sumDelay.textContent    = delayRange.value + 's';
 
     if (sendMode === 'test') {
-      testModeControls.classList.remove('hidden');
-      sendModeSummary.classList.add('hidden');
-      renderTestPreviewList();
+      testPanel.classList.remove('hidden');
+      sendSummary.classList.add('hidden');
+      renderTestPreview();
     } else {
-      testModeControls.classList.add('hidden');
-      sendModeSummary.classList.remove('hidden');
+      testPanel.classList.add('hidden');
+      sendSummary.classList.remove('hidden');
     }
   }
 
-  function renderTestPreviewList() {
+  function renderTestPreview() {
     testPreviewList.innerHTML = '';
-    const valid = contacts.filter(c => !c.deduped && isValidPhone(c.phone));
+    const valid = contacts.filter(c => !dedupedIds.has(c.id) && isValidPhone(c.phone));
     const list  = sendMode === 'test' ? valid.slice(0, testLimit) : valid;
 
-    if (list.length === 0) {
-      testPreviewList.innerHTML =
-        '<div style="padding:12px;color:var(--text-3);font-size:11.5px;text-align:center;">No contacts to preview. Add contacts first.</div>';
+    if (!list.length) {
+      testPreviewList.innerHTML = '<div style="padding:10px;color:var(--text-mute);font-size:11px;text-align:center;">No contacts to preview. Add contacts first.</div>';
       return;
     }
 
     for (const c of list) {
       const hasCustom = c.custom.trim().length > 0;
       const template  = msgTemplate.value;
-      const body      = hasCustom ? c.custom.trim() : (template ? resolveTemplate(template, c) : '');
+      const body      = hasCustom ? c.custom.trim() : (template ? renderTemplate(template, c) : '');
 
       const item = document.createElement('div');
-      item.className = 'test-preview-item';
+      item.className = 'test-item';
       item.innerHTML = `
-        <div class="test-pi-phone" title="${escapeAttr(c.phone)}">${c.phone}</div>
-        <div class="test-pi-body">
-          <div class="test-pi-name">${escapeHtml(c.name || 'no name')} · ${escapeHtml(c.greetings || '')} · ${escapeHtml(c.company || '')}</div>
-          <div class="test-pi-msg">${hasCustom
+        <div class="test-phone" title="${escapeAttr(c.phone)}">${c.phone}</div>
+        <div class="test-body">
+          <div class="test-name-row">${escapeHtml(c.name || 'no name')} · ${escapeHtml(c.greetings || '')} · ${escapeHtml(c.company || '')}</div>
+          <div class="test-msg">${hasCustom
             ? escapeHtml(c.custom.trim()) + '<span class="custom-badge">custom</span>'
-            : highlightVarsInText(escapeHtml(body))
+            : highlightVars(escapeHtml(body))
           }</div>
         </div>
-        <div class="test-pi-status">${hasCustom ? 'override' : 'template'}</div>
+        <div class="test-status">${hasCustom ? 'override' : 'template'}</div>
       `;
       testPreviewList.appendChild(item);
     }
   }
 
-  /* ────────────────────────────────────────────────────────
-     Media handling
-     ──────────────────────────────────────────────────────── */
+  // ── Tab switching ──────────────────────────────────
+  function switchTab(tabId) {
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    Object.entries(panels).forEach(([id, el]) => {
+      el.classList.toggle('hidden', id !== tabId);
+    });
+    if (tabId === 'message') renderPreview();
+    if (tabId === 'send')    updateSendPanel();
+  }
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // ── Mode toggle ────────────────────────────────────
+  modeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      sendMode = btn.dataset.mode;
+      modeBtns.forEach(b => b.classList.toggle('active', b === btn));
+      updateSendPanel();
+    });
+  });
+
+  testLimitInput.addEventListener('input', () => {
+    testLimit = Math.max(1, Math.min(999, parseInt(testLimitInput.value, 10) || 3));
+    testLimitInput.value = testLimit;
+    updateSendPanel();
+  });
+
+  // ── Delay ──────────────────────────────────────────
+  delayRange.addEventListener('input', () => {
+    delayVal.textContent = delayRange.value + ' s';
+    updateSendPanel();
+  });
+
+  // ── Media ──────────────────────────────────────────
   function handleMediaFile(file) {
     if (!file.type.startsWith('image/')) {
-      flashMessage('Please select an image file (PNG, JPG, WebP)', 'warning');
+      flashMsg('Please select an image file (PNG, JPG, WebP)', 'warn');
       return;
     }
-    if (file.size > MAX_FILE_SIZE_BYTES) {
-      flashMessage(`File too large (max ${MAX_FILE_SIZE_MB} MB)`, 'warning');
+    if (file.size > MAX_MEDIA_BYTES) {
+      flashMsg(`File too large (max ${MAX_MEDIA_MB} MB)`, 'warn');
       return;
     }
-
     const reader = new FileReader();
     reader.onload = (e) => {
       mediaBase64   = e.target.result;
       mediaFileName = file.name;
       mediaFileSize = file.size;
       showMediaPreview();
+      saveMedia();
     };
     reader.readAsDataURL(file);
   }
@@ -679,157 +589,82 @@
     mediaPreview.classList.remove('hidden');
     mediaImg.src = mediaBase64;
     mediaName.textContent = mediaFileName || 'image';
-    const sizeKB = (mediaFileSize / 1024).toFixed(1);
-    mediaSize.textContent = sizeKB > 1024 ? (mediaFileSize / (1024*1024)).toFixed(2) + ' MB' : sizeKB + ' KB';
-    mediaArea.classList.remove('drag-over');
+    const kb = (mediaFileSize / 1024).toFixed(1);
+    mediaSize.textContent = kb > 1024
+      ? (mediaFileSize / (1024*1024)).toFixed(2) + ' MB'
+      : kb + ' KB';
+    mediaZone.classList.remove('drag-over');
   }
 
   function removeMedia() {
-    mediaBase64   = null;
-    mediaFileName = null;
-    mediaFileSize = null;
-    mediaImg.src  = '';
+    mediaBase64 = mediaFileName = mediaFileSize = null;
+    mediaImg.src = '';
     mediaPreview.classList.add('hidden');
     mediaEmpty.classList.remove('hidden');
-    chromeStorageRemove('wbs_media').catch(() => {});
+    storageRm('wbs_media').catch(() => {});
   }
 
-  function saveMediaToStorage() {
-    if (!mediaBase64) return chromeStorageRemove('wbs_media');
-    return chromeStorageSet({
+  function saveMedia() {
+    if (!mediaBase64) return storageRm('wbs_media');
+    return storageSet({
       wbs_media:      mediaBase64,
       wbs_media_name: mediaFileName,
       wbs_media_size: mediaFileSize,
     });
   }
 
-  function loadMediaFromStorage() {
-    chromeStorageGet('wbs_media').then((data) => {
-      if (data && typeof data === 'string' && data.startsWith('data:')) {
-        mediaBase64   = data;
-        mediaFileName = '';
-        mediaFileSize = 0;
-        showMediaPreview();
-      }
-    });
-  }
-
-  /* ────────────────────────────────────────────────────────
-     Flash message (toast)
-     ──────────────────────────────────────────────────────── */
-  function flashMessage(msg, type) {
-    type = type || 'info';
-    const existing = document.querySelector('.toast-msg');
-    if (existing) existing.remove();
-
-    const toast = document.createElement('div');
-    toast.className = 'toast-msg';
-    toast.style.cssText = `
-      position:fixed; bottom:14px; left:50%; transform:translateX(-50%);
-      background:${type === 'warning' ? 'var(--yellow)' : 'var(--green)'};
-      color:#000; padding:8px 16px; border-radius:20px; font-size:12px;
-      font-weight:600; z-index:1000; box-shadow:0 4px 16px rgba(0,0,0,0.5);
-      animation:toastIn 0.25s ease; max-width:380px; text-align:center;
-    `;
-    toast.textContent = msg;
-    document.body.appendChild(toast);
-    setTimeout(() => {
-      toast.style.transition = 'opacity 0.3s';
-      toast.style.opacity = '0';
-      setTimeout(() => toast.remove(), 300);
-    }, 2500);
-  }
-
-  /* ────────────────────────────────────────────────────────
-     Tab switching
-     ──────────────────────────────────────────────────────── */
-  function switchTab(tabId) {
-    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-    Object.entries(panels).forEach(([id, el]) => {
-      el.classList.toggle('hidden', id !== tabId);
-    });
-    if (tabId === 'message') renderPreview();
-    if (tabId === 'send')    updateSendSummary();
-  }
-
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-  });
-
-  /* ────────────────────────────────────────────────────────
-     Tab watchdog polling
-     ──────────────────────────────────────────────────────── */
-  setInterval(checkWhatsAppTab, 8000);
-  checkWhatsAppTab();
-
-  /* ────────────────────────────────────────────────────────
-     Greeting preset buttons
-     ──────────────────────────────────────────────────────── */
-  greetBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const greet = btn.dataset.greet;
-      const cur   = msgTemplate.value;
-      const append = cur ? (cur.endsWith('\n') ? greet : '\n' + greet) : greet;
-      msgTemplate.value = cur ? cur + '\n' + greet : greet;
-      msgTemplate.focus();
-      renderPreview();
-    });
-  });
-
-  /* ────────────────────────────────────────────────────────
-     Template → variable chips + preview
-     ──────────────────────────────────────────────────────── */
-  msgTemplate.addEventListener('input', () => {
-    const vars = parseTemplateVars(msgTemplate.value);
-    renderVarChips(vars);
-    renderPreview();
-    updateSendSummary();
-  });
-
-  /* ────────────────────────────────────────────────────────
-     CSV zone events
-     ──────────────────────────────────────────────────────── */
-  btnImportCsv.addEventListener('click', () => {
-    const text = csvText.value.trim();
-    if (!text) { flashMessage('Paste a CSV first', 'warning'); return; }
-    const count = importCsvFromText(text);
-    csvText.value = '';
-    if (count > 0) flashMessage(`Imported ${count} contacts`);
-    else flashMessage('No valid rows found', 'warning');
-  });
-
-  csvFileInput.addEventListener('change', (e) => {
-    if (e.target.files.length > 0) handleCsvFile(e.target.files[0]);
-    e.target.value = '';
-  });
-
-  // Drag-and-drop on CSV zone
-  csvZone.addEventListener('dragover', (e) => { e.preventDefault(); csvZone.style.borderColor = 'var(--green)'; });
-  csvZone.addEventListener('dragleave', () => { csvZone.style.borderColor = ''; });
-  csvZone.addEventListener('drop', (e) => {
-    e.preventDefault();
-    csvZone.style.borderColor = '';
-    const files = e.dataTransfer.files;
-    if (files.length > 0 && files[0].type === '' || files[0].name.endsWith('.csv') || files[0].name.endsWith('.tsv')) {
-      handleCsvFile(files[0]);
-    } else {
-      flashMessage('Please drop a .csv file', 'warning');
+  // Load persisted media
+  storageGet('wbs_media').then(data => {
+    if (data && typeof data === 'string' && data.startsWith('data:')) {
+      mediaBase64 = data;
+      showMediaPreview();
     }
   });
 
-  /* ────────────────────────────────────────────────────────
-     Add row / Clear
-     ──────────────────────────────────────────────────────── */
-  btnAddRow.addEventListener('click', () => {
-    addContactRow('', '', '', '', '');
-    flashMessage('Row added — fill in phone number');
+  // Media file inputs
+  const mediaChooseLabel = document.querySelector('.media-actions .tb-upload');
+  if (mediaChooseLabel) {
+    const inp = mediaChooseLabel.querySelector('input[type="file"]');
+    if (inp) inp.addEventListener('change', (e) => {
+      if (e.target.files[0]) handleMediaFile(e.target.files[0]);
+    });
+  }
+  mediaFileInput.addEventListener('change', (e) => {
+    if (e.target.files[0]) handleMediaFile(e.target.files[0]);
   });
 
-  btnClearContacts.addEventListener('click', clearAllContacts);
+  // Drag-and-drop on media zone
+  mediaZone.addEventListener('dragover', (e) => { e.preventDefault(); mediaZone.classList.add('drag-over'); });
+  mediaZone.addEventListener('dragleave', () => { mediaZone.classList.remove('drag-over'); });
+  mediaZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    mediaZone.classList.remove('drag-over');
+    if (e.dataTransfer.files[0]) handleMediaFile(e.dataTransfer.files[0]);
+  });
 
-  /* ────────────────────────────────────────────────────────
-     CSV textarea — Enter to import
-     ──────────────────────────────────────────────────────── */
+  btnRemoveMedia.addEventListener('click', removeMedia);
+
+  // ── CSV import events ─────────────────────────────
+  btnImportCsv.addEventListener('click', () => {
+    const text = csvText.value.trim();
+    if (!text) { flashMsg('Paste CSV text first', 'warn'); return; }
+    const count = importCsv(text);
+    csvText.value = '';
+    flashMsg(count > 0 ? `Imported ${count} contacts` : 'No valid rows found', count > 0 ? 'ok' : 'warn');
+  });
+
+  csvFileInput.addEventListener('change', (e) => {
+    if (e.target.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const count = importCsv(ev.target.result);
+        flashMsg(count > 0 ? `Imported ${count} contacts from file` : 'No valid rows', count > 0 ? 'ok' : 'warn');
+      };
+      reader.readAsText(e.target.files[0]);
+    }
+    e.target.value = '';
+  });
+
   csvText.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
@@ -837,387 +672,319 @@
     }
   });
 
-  /* ────────────────────────────────────────────────────────
-     Dedup undo
-     ──────────────────────────────────────────────────────── */
-  btnUncheckDedup.addEventListener('click', undoDedup);
+  // Drag-and-drop on CSV zone
+  const csvZone = $('#csvZone');
+  csvZone.addEventListener('dragover', (e) => { e.preventDefault(); e.target.style.borderColor = 'var(--green)'; });
+  csvZone.addEventListener('dragleave', () => { e.target.style.borderColor = ''; });
+  csvZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    e.target.style.borderColor = '';
+    if (e.dataTransfer.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const count = importCsv(ev.target.result);
+        flashMsg(count > 0 ? `Imported ${count} contacts from file` : 'No valid rows', count > 0 ? 'ok' : 'warn');
+      };
+      reader.readAsText(e.dataTransfer.files[0]);
+    }
+  });
 
-  /* ────────────────────────────────────────────────────────
-     Media panel events
-     ──────────────────────────────────────────────────────── */
-  // Choose image button
-  const chooseImgLabel = document.querySelector('.media-actions .btn-upload');
-  if (chooseImgLabel) {
-    const input = chooseImgLabel.querySelector('input[type="file"]');
-    if (input) input.addEventListener('change', (e) => {
-      if (e.target.files.length > 0) handleMediaFile(e.target.files[0]);
-    });
+  // ── Add row / Clear ───────────────────────────────
+  btnAddRow.addEventListener('click', () => {
+    addContact('', '', '', '', '');
+    flashMsg('Row added — fill in phone number');
+  });
+
+  btnClearAll.addEventListener('click', clearAllContacts);
+
+  // ── Dedup undo ────────────────────────────────────
+  btnUndoDedup.addEventListener('click', undoDedup);
+
+  // ── Flash message ─────────────────────────────────
+  function flashMsg(msg, type) {
+    type = type || 'info';
+    const old = document.querySelector('.flash-msg');
+    if (old) old.remove();
+    const el = document.createElement('div');
+    el.className = 'flash-msg';
+    el.style.cssText = `
+      position:fixed; bottom:12px; left:50%; transform:translateX(-50%);
+      background:${type === 'warn' ? 'var(--yellow)' : 'var(--green)'};
+      color:#000; padding:7px 14px; border-radius:20px;
+      font-size:12px; font-weight:600; z-index:9999;
+      box-shadow:0 4px 16px rgba(0,0,0,0.5);
+      animation:toastIn 0.25s ease; max-width:370px; text-align:center;
+    `;
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => {
+      el.style.transition = 'opacity 0.3s';
+      el.style.opacity = '0';
+      setTimeout(() => el.remove(), 300);
+    }, 2500);
   }
 
-  // Main media file input
-  mediaFileInput.addEventListener('change', (e) => {
-    if (e.target.files.length > 0) handleMediaFile(e.target.files[0]);
-  });
-
-  // Drag-and-drop on media area
-  mediaArea.addEventListener('dragover', (e) => { e.preventDefault(); mediaArea.classList.add('drag-over'); });
-  mediaArea.addEventListener('dragleave', () => { mediaArea.classList.remove('drag-over'); });
-  mediaArea.addEventListener('drop', (e) => {
-    e.preventDefault();
-    mediaArea.classList.remove('drag-over');
-    const files = e.dataTransfer.files;
-    if (files.length > 0) handleMediaFile(files[0]);
-  });
-
-  // Remove media
-  btnRemoveMedia.addEventListener('click', removeMedia);
-
-  /* ────────────────────────────────────────────────────────
-     Delay slider
-     ──────────────────────────────────────────────────────── */
-  delaySlider.addEventListener('input', () => {
-    delayDisplay.textContent = delaySlider.value + ' s';
-    updateSendSummary();
-  });
-
-  /* ────────────────────────────────────────────────────────
-     Mode toggle
-     ──────────────────────────────────────────────────────── */
-  modeAllBtn.addEventListener('click', () => {
-    sendMode = 'sendall';
-    modeAllBtn.classList.add('active');
-    modeTestBtn.classList.remove('active');
-    updateSendSummary();
-  });
-
-  modeTestBtn.addEventListener('click', () => {
-    sendMode = 'test';
-    modeTestBtn.classList.add('active');
-    modeAllBtn.classList.remove('active');
-    updateSendSummary();
-  });
-
-  testLimitInput.addEventListener('input', () => {
-    testLimit = Math.max(1, Math.min(999, parseInt(testLimitInput.value, 10) || 3));
-    testLimitInput.value = testLimit;
-    updateSendSummary();
-  });
-
-  /* ────────────────────────────────────────────────────────
-     Start Send
-     ──────────────────────────────────────────────────────── */
+  // ── Start Send ─────────────────────────────────────
   btnStartSend.addEventListener('click', async () => {
     if (isSending) return;
 
-    // Validate
     const template = msgTemplate.value.trim();
     if (!template) {
-      progressStatus.textContent = '⚠  Type a message template first';
-      progressStatus.className  = 'progress-status err';
+      progStatus.textContent = '⚠  Type a message template first';
+      progStatus.className  = 'prog-status err';
       progressArea.classList.remove('hidden');
-      progressFill.style.width = '0%';
-      progressCurrent.textContent = '0 / 0';
-      progressSuccess.textContent = '✓ 0 sent';
-      progressFailed.classList.add('hidden');
+      progFill.style.width = '0%';
+      progCount.textContent = '0 / 0';
+      progOk.textContent = '✓ 0 sent';
+      progFail.classList.add('hidden');
       return;
     }
 
-    const valid = contacts.filter(c => !c.deduped && isValidPhone(c.phone));
-    if (valid.length === 0) {
-      progressStatus.textContent = '⚠  No valid contacts. Add phone numbers in the Contacts tab.';
-      progressStatus.className  = 'progress-status err';
+    const valid = contacts.filter(c => !dedupedIds.has(c.id) && isValidPhone(c.phone));
+    if (!valid.length) {
+      progStatus.textContent = '⚠  No valid contacts. Add phone numbers in the Contacts tab.';
+      progStatus.className  = 'prog-status err';
       progressArea.classList.remove('hidden');
-      progressFill.style.width = '0%';
-      progressCurrent.textContent = '0 / 0';
-      progressSuccess.textContent = '✓ 0 sent';
-      progressFailed.classList.add('hidden');
+      progFill.style.width = '0%';
+      progCount.textContent = '0 / 0';
+      progOk.textContent = '✓ 0 sent';
+      progFail.classList.add('hidden');
       return;
     }
 
-    // Build contacts list for sending
-    const sendList = sendMode === 'test'
-      ? valid.slice(0, testLimit)
-      : valid;
+    const sendList = sendMode === 'test' ? valid.slice(0, testLimit) : valid;
 
-    // Check media — for media, contacts must have phone saved as WhatsApp contact
-    if (mediaBase64 && sendMode === 'sendall' && sendList.length > 0) {
-      // Proceed — media will be attached per message
-    }
-
-    // Clear previous state
-    sendAbort = false;
+    sendCancelled = false;
     isSending = true;
-    completionLog.classList.add('hidden');
+    logPanel.classList.add('hidden');
     progressArea.classList.remove('hidden');
-    completionLog.classList.add('hidden');
-    progressStatus.className = 'progress-status';
-    progressStatus.textContent = 'Connecting to WhatsApp Web…';
-    progressFill.style.width = '0%';
-    progressPct.textContent = '0%';
-    progressCurrent.textContent = `0 / ${sendList.length}`;
-    progressSuccess.textContent = '✓ 0 sent';
-    progressFailed.classList.add('hidden');
+    progStatus.className = 'prog-status';
+    progStatus.textContent = 'Connecting to WhatsApp Web…';
+    progFill.style.width = '0%';
+    progPct.textContent = '0%';
+    progCount.textContent = `0 / ${sendList.length}`;
+    progOk.textContent = '✓ 0 sent';
+    progFail.classList.add('hidden');
     btnStartSend.disabled = true;
     btnStartSend.innerHTML =
-      '<span class="btn-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 4V1L4 5l8 4V6c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></span>Sending…';
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 4V1L4 5l8 4V6c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg> Sending…';
     btnCancel.disabled = false;
 
-    // Save media to storage for content script
-    await saveMediaToStorage();
+    await saveMedia();
 
-    // Build the payload
-    const vars = parseTemplateVars(template);
+    const vars = parseVars(template);
 
-    // Build log accumulator
-    const log = { sent: [], failed: [], skipped: [] };
-
-    // Send to content script
-    const payload = {
-      type:            'wbs_start',
-      contacts:        sendList.map(c => ({
-        id:        c.id,
-        phone:     normalizePhone(c.phone),
-        name:      c.name.trim(),
-        greetings:c.greetings.trim(),
-        company:   c.company.trim(),
-        custom:    hasCustomOverride(c) ? c.custom.trim() : '',
-      })),
-      template:        template,
-      vars:            vars,
-      mediaBase64:     mediaBase64 || null,
-      delayMs:         parseInt(delaySlider.value, 10) * 1000,
-      mode:            sendMode,
-      testLimit:       testLimit,
-    };
+    // Save send state for content script
+    await storageSet({
+      wbs_send_state: {
+        contacts:  sendList.map(c => ({
+          id:        c.id,
+          phone:     normalizePhone(c.phone),
+          name:      c.name.trim(),
+          greetings:c.greetings.trim(),
+          company:   c.company.trim(),
+          custom:    c.custom.trim(),
+        })),
+        template,
+        vars,
+        mediaBase64,
+        delayMs: parseInt(delayRange.value, 10) * 1000,
+      },
+      wbs_cancel: false,
+    });
 
     try {
-      const response = await chrome.runtime.sendMessage(payload);
+      const response = await chrome.runtime.sendMessage({
+        type: 'wbs_start',
+        fromPopup: true,
+      });
 
       if (response && response.type === 'wbs_error') {
-        progressStatus.textContent = '⚠  ' + response.error;
-        progressStatus.className  = 'progress-status err';
+        progStatus.textContent = '⚠  ' + response.error;
+        progStatus.className  = 'prog-status err';
         isSending = false;
         btnStartSend.disabled = false;
         btnStartSend.innerHTML =
-          '<span class="btn-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></span>Start Sending';
+          '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> Start Sending';
         btnCancel.disabled = true;
         return;
       }
     } catch (err) {
-      progressStatus.textContent = '⚠  Could not connect to WhatsApp Web. Is the tab open?';
-      progressStatus.className  = 'progress-status err';
+      progStatus.textContent = '⚠  Cannot connect to WhatsApp Web. Is the tab open?';
+      progStatus.className  = 'prog-status err';
       isSending = false;
       btnStartSend.disabled = false;
       btnStartSend.innerHTML =
-        '<span class="btn-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></span>Start Sending';
+        '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> Start Sending';
       btnCancel.disabled = true;
       return;
     }
   });
 
-  function hasCustomOverride(c) {
-    return c.custom && c.custom.trim().length > 0;
-  }
-
-  /* ────────────────────────────────────────────────────────
-     Cancel
-     ──────────────────────────────────────────────────────── */
+  // ── Cancel ─────────────────────────────────────────
   btnCancel.addEventListener('click', () => {
     if (!isSending) return;
-    sendAbort = true;
-    chromeStorageSet({ wbs_cancel: true }).catch(() => {});
+    sendCancelled = true;
+    storageSet({ wbs_cancel: true }).catch(() => {});
     btnCancel.disabled = true;
     btnCancel.textContent = 'Cancelling…';
-    progressStatus.textContent = 'Cancelling…';
-    progressStatus.className = 'progress-status err';
+    progStatus.textContent = 'Cancelling…';
+    progStatus.className = 'prog-status err';
   });
 
-  /* ────────────────────────────────────────────────────────
-     Progress listener (from content script)
-     ──────────────────────────────────────────────────────── */
-  chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  // ── Progress listener ─────────────────────────────
+  chrome.runtime.onMessage.addListener((msg) => {
     if (!msg || msg.type !== 'wbs_progress') return;
 
-    const current = msg.current   || 0;
-    const total   = msg.total     || 0;
-    const done    = msg.done;
-    const status  = msg.status;
-    const success = msg.successCount || current;
-    const failed  = msg.failedCount  || 0;
-    const contact = msg.contact;
+    const cur    = msg.current   || 0;
+    const total  = msg.total     || 0;
+    const done   = msg.done;
+    const status = msg.status;
+    const ok     = msg.successCount || 0;
+    const err    = msg.failedCount  || 0;
+    const skip   = msg.skippedCount || 0;
+    const contact= msg.contact;
+    const log    = msg.log || [];
 
-    // Update progress bar
-    const pct = total > 0 ? (current / total) * 100 : 0;
-    progressFill.style.width        = pct + '%';
-    progressPct.textContent          = Math.round(pct) + '%';
-    progressCurrent.textContent     = `${current} / ${total}`;
-    progressSuccess.textContent     = `✓ ${success} sent`;
-    if (failed > 0) {
-      progressFailed.classList.remove('hidden');
-      progressFailed.textContent = `✗ ${failed} failed`;
+    const pct = total > 0 ? (cur / total) * 100 : 0;
+    progFill.style.width        = pct + '%';
+    progPct.textContent          = Math.round(pct) + '%';
+    progCount.textContent       = `${cur} / ${total}`;
+    progOk.textContent          = `✓ ${ok} sent`;
+    if (err > 0) {
+      progFail.classList.remove('hidden');
+      progFail.textContent = `✗ ${err} failed`;
     }
 
     if (status) {
-      progressStatus.textContent = status;
-      progressStatus.className   = status.startsWith('⛔')
-        ? 'progress-status err'
+      progStatus.textContent = status;
+      progStatus.className   = status.startsWith('⛔')
+        ? 'prog-status err'
         : status.startsWith('✅')
-          ? 'progress-status done'
-          : 'progress-status';
+          ? 'prog-status done'
+          : 'prog-status';
     }
 
     if (contact) {
-      progressContact.textContent = contact.name || contact.phone || '—';
+      progContact.textContent = contact.name || contact.phone || '—';
     }
 
     if (done === true) {
-      // Completion
-      const ok  = msg.successCount || 0;
-      const err = msg.failedCount  || 0;
-      const skip = msg.skippedCount || 0;
-
-      progressFill.style.width     = '100%';
-      progressPct.textContent       = '100%';
-      progressStatus.textContent    = ok === total
-        ? `✅  All ${ok} message${ok !== 1 ? 's' : ''} sent!`
+      progFill.style.width     = '100%';
+      progPct.textContent       = '100%';
+      progStatus.textContent    = ok === total
+        ? `✅  All ${ok} messages sent!`
         : `✅  Done — ${ok} sent, ${err} failed, ${skip} skipped`;
-      progressStatus.className      = 'progress-status done';
+      progStatus.className      = 'prog-status done';
 
       isSending = false;
       btnStartSend.disabled = false;
       btnStartSend.innerHTML =
-        '<span class="btn-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></span>Start Sending';
+        '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> Start Sending';
       btnCancel.disabled = true;
+      storageRm('wbs_cancel').catch(() => {});
+      storageRm('wbs_send_state').catch(() => {});
 
-      // Show completion log
-      showCompletionLog(msg.log || [], ok, err, skip, total);
+      // Show log
+      logEntries.innerHTML = '';
+      logStats.innerHTML = '';
 
-      chromeStorageRemove('wbs_cancel').catch(() => {});
+      const statsItems = [
+        { cls: 'total', num: total,  label: 'Total' },
+        { cls: 'ok',    num: ok,     label: 'Sent ✓' },
+        { cls: 'err',   num: err,    label: 'Failed ✗' },
+        { cls: 'skip',  num: skip,   label: 'Skipped ⇢' },
+      ];
+      for (const s of statsItems) {
+        const el = document.createElement('div');
+        el.className = 'log-stat ' + s.cls;
+        el.innerHTML = `<div class="ls-num">${s.num}</div><div class="ls-lab">${s.label}</div>`;
+        logStats.appendChild(el);
+      }
+
+      if (!log.length) {
+        logEntries.innerHTML = '<div style="padding:8px;color:var(--text-mute);font-size:11px;text-align:center;">No detailed log.</div>';
+      } else {
+        for (const entry of log) {
+          const div = document.createElement('div');
+          div.className = 'log-entry ' + (entry.status === 'sent' ? 'sent' : entry.status === 'failed' ? 'failed' : 'skipped');
+          div.innerHTML = `
+            <div class="le-icon">
+              ${entry.status === 'sent'
+                ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
+                : entry.status === 'failed'
+                  ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+                  : '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+              }
+            </div>
+            <div class="le-body">
+              <div class="le-phone">${entry.phone}</div>
+              <div class="le-info">${escapeHtml(entry.name || '')} · ${escapeHtml(entry.reason || '')}</div>
+              <div class="le-msg">${escapeHtml(entry.message || '')}</div>
+            </div>
+          `;
+          logEntries.appendChild(div);
+        }
+      }
+
+      logPanel.classList.remove('hidden');
+      logPanel.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
 
     if (done === false && status && status.startsWith('⛔')) {
       isSending = false;
       btnStartSend.disabled = false;
       btnStartSend.innerHTML =
-        '<span class="btn-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></span>Start Sending';
+        '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> Start Sending';
       btnCancel.disabled = true;
-      chromeStorageRemove('wbs_cancel').catch(() => {});
+      storageRm('wbs_cancel').catch(() => {});
+      storageRm('wbs_send_state').catch(() => {});
     }
   });
 
-  /* ────────────────────────────────────────────────────────
-     Completion log
-     ──────────────────────────────────────────────────────── */
-  function showCompletionLog(entries, ok, err, skip, total) {
-    logEntries.innerHTML = '';
-    logStatsGrid.innerHTML = '';
-
-    // Stats
-    const stats = [
-      { cls: 'total', num: total,    label: 'Total' },
-      { cls: 'ok',    num: ok,       label: 'Sent ✓' },
-      { cls: 'err',   num: err,      label: 'Failed ✗' },
-      { cls: 'skip',  num: skip,     label: 'Skipped ⇢' },
-    ];
-    for (const s of stats) {
-      const el = document.createElement('div');
-      el.className = 'log-stat ' + s.cls;
-      el.innerHTML = `<div class="ls-num">${s.num}</div><div class="ls-label">${s.label}</div>`;
-      logStatsGrid.appendChild(el);
-    }
-
-    if (entries.length === 0) {
-      logEntries.innerHTML =
-        '<div style="padding:12px;color:var(--text-3);text-align:center;font-size:11.5px;">No detailed log entries.</div>';
-    } else {
-      for (const e of entries) {
-        const div = document.createElement('div');
-        div.className = 'log-entry ' + (e.status === 'sent' ? 'sent' : e.status === 'failed' ? 'failed' : 'skipped');
-        div.innerHTML = `
-          <div class="le-icon">
-            ${e.status === 'sent'
-              ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
-              : e.status === 'failed'
-                ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
-                : '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
-            }
-          </div>
-          <div class="le-body">
-            <div class="le-phone">${e.phone}</div>
-            <div class="le-name">${escapeHtml(e.name || '')} · ${escapeHtml(e.reason || '')}</div>
-            <div class="le-msg">${escapeHtml(e.message || '')}</div>
-          </div>
-        `;
-        logEntries.appendChild(div);
-      }
-    }
-
-    completionLog.classList.remove('hidden');
-    completionLog.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }
-
-  /* ────────────────────────────────────────────────────────
-     Copy log
-     ──────────────────────────────────────────────────────── */
+  // ── Log panel actions ─────────────────────────────
   btnCopyLog.addEventListener('click', () => {
     const text = logEntries.innerText;
     navigator.clipboard.writeText(text).then(
-      () => flashMessage('Log copied to clipboard'),
-      () => flashMessage('Could not copy', 'warning')
+      () => flashMsg('Log copied'),
+      () => flashMsg('Could not copy', 'warn')
     );
   });
 
   btnCloseLog.addEventListener('click', () => {
-    completionLog.classList.add('hidden');
+    logPanel.classList.add('hidden');
   });
 
-  /* ────────────────────────────────────────────────────────
-     Load persisted state on open
-     ──────────────────────────────────────────────────────── */
-  function loadPersistedState() {
-    // Load media
-    loadMediaFromStorage();
-
-    // Contacts saved to storage
-    chromeStorageGet('wbs_contacts').then((data) => {
-      if (data && Array.isArray(data) && data.length > 0) {
-        contacts = data.map(c => ({
-          id:        c.id        || nextId++,
-          phone:     c.phone     || '',
-          name:      c.name      || '',
-          greetings: c.greetings || '',
-          company:   c.company   || '',
-          custom:    c.custom    || '',
-          deduped:   c.deduped   || false,
-          sent:      c.sent      || false,
-        }));
-        // Fix nextId to avoid collisions
-        const maxId = contacts.reduce((m, c) => Math.max(m, c.id), 0);
-        nextId = maxId + 1;
-        originalContactIds = contacts.map(c => c.id);
-        applyDedup();
-        renderAll();
-      }
-    });
+  // ── Persist contacts ──────────────────────────────
+  function saveContacts() {
+    storageSet({ wbs_contacts: contacts }).catch(() => {});
   }
 
-  loadPersistedState();
+  // ── Load persisted contacts ───────────────────────
+  storageGet('wbs_contacts').then(data => {
+    if (data && Array.isArray(data) && data.length) {
+      contacts = data.map(c => ({
+        id:        c.id        || nextId++,
+        phone:     c.phone     || '',
+        name:      c.name      || '',
+        greetings: c.greetings || '',
+        company:   c.company   || '',
+        custom:    c.custom    || '',
+        sent:      c.sent      || false,
+      }));
+      const maxId = contacts.reduce((m, c) => Math.max(m, c.id), 0);
+      nextId = maxId + 1;
+      originalIds = contacts.map(c => c.id);
+      applyDedup();
+      renderAll();
+    }
+  });
 
-  /* ────────────────────────────────────────────────────────
-     Save contacts to storage (debounced)
-     ──────────────────────────────────────────────────────── */
-  let saveTimer = null;
-  function saveContactsToStorage() {
-    if (saveTimer) clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
-      chromeStorageSet({ wbs_contacts: contacts }).catch(() => {});
-    }, 300);
-  }
-
-  /* ────────────────────────────────────────────────────────
-     Initial render
-     ──────────────────────────────────────────────────────── */
-  renderVarChips(parseTemplateVars(msgTemplate.value));
-  updateSendSummary();
+  // ── Initial render ────────────────────────────────
+  buildVarRef();
+  buildPresets();
+  updateVarChips();
+  updateSendPanel();
+  renderPreview();
 
 })();

@@ -1,99 +1,28 @@
 /* ============================================================
-   WhatsApp Bulk Sender Pro — Content Script (v2.2)
+   WhatsApp Bulk Sender v3 — Content Script
    Injected into https://web.whatsapp.com/*
-
-   Fixed: v2.1 had a critical bug — window.location.replace()
-   destroys the content script context, so the Promise from
-   openChatViaUrl() hangs forever and the new script instance
-   doesn't know a send operation is pending.
-
-   v2.2 fixes this with chrome.storage-based state transfer:
-   - Before URL navigation, save full pending op to storage
-   - After page reload, new script instance detects it and resumes
-   - Sidebar search fallback properly resets WhatsApp Web state
-
    ============================================================ */
-
 (function () {
   'use strict';
+  const LOG  = (...a) => console.log('[WBS]', ...a);
+  const LOGW = (...a) => console.warn('[WBS]', ...a);
+  const LOGE = (...a) => console.error('[WBS]', ...a);
 
-  // ─── Logging ────────────────────────────────────────────
-  const LOG = (...args) => console.log('[WBS]', ...args);
-  const LOGW = (...args) => console.warn('[WBS]', ...args);
-  const LOGE = (...args) => console.error('[WBS]', ...args);
-
-  // ─── Storage keys ───────────────────────────────────────
-  const STORE = {
-    pendingOp:  'wbs_pending_op',   // pending send operation (for URL nav recovery)
-    cancel:     'wbs_cancel',
-    media:      'wbs_media',
+  // ── Storage keys ──────────────────────────────────
+  const SK = {
+    pendingOp: 'wbs_pending_op',
+    cancel:    'wbs_cancel',
+    sendState: 'wbs_send_state',
+    media:     'wbs_media',
   };
 
-  // ─── WhatsApp Web DOM selectors ─────────────────────────
+  // ── WhatsApp Web DOM selectors ─────────────────────
   const SEL = {
-    // "Open chat" / "Start chat" button (intermediate screen)
-    // Appears when WhatsApp Web loads with ?phone= and number
-    // is not a saved contact.
-    openChatButton: () => {
-      // Strategy 1: buttons with relevant text
-      const candidates = document.querySelectorAll(
-        'button, [role="button"], div[role="button"], ' +
-        'span[role="button"], a[role="button"]'
-      );
-      for (const el of candidates) {
-        if (!el.offsetParent) continue;
-        const txt = (el.innerText || '').trim().toLowerCase();
-        if (txt.length === 0) continue;
-        if (txt.includes('open') ||
-            txt.includes('start chat') ||
-            txt.includes('chat with') ||
-            txt.includes('new chat') ||
-            txt.includes('message')) {
-          // Exclude buttons that are clearly NOT the open button
-          // (e.g. "Cancel", "Skip", logo buttons)
-          if (txt.includes('cancel') || txt.includes('skip') ||
-              txt.includes('later') || txt.includes('not now')) continue;
-          LOG('Found open-chat button by text:', txt);
-          return el;
-        }
-      }
-
-      // Strategy 2: CSS selectors for known button patterns
-      const selectors = [
-        'div[class*="action"] button',
-        'div[class*="action"] div[role="button"]',
-        '[data-testid="chat-open-button"]',
-        '[data-testid="try-another-way"]',
-        '[data-testid="action-button"]',
-        '[data-testid="confirm-chat-open"]',
-        '._3jG6Q button',
-        '._2lQ5Y button',
-        'div[class*="two"] button',   // two-button confirmation UI
-        'div[class*="footer"] button', // fallback in footer area
-      ];
-      for (const sel of selectors) {
-        const el = document.querySelector(sel);
-        if (el && el.offsetParent) {
-          LOG('Found open-chat button by selector:', sel);
-          return el;
-        }
-      }
-
-      return null;
-    },
-
-    // Banner / overlay that appears with the open button
-    openChatOverlay: () =>
-      document.querySelector('[class*="action"]') ||
-      document.querySelector('[class*="confirm"]') ||
-      document.querySelector('[class*="overlay"]'),
-
-    // Sidebar search input
+    // Search input in sidebar
     searchInput: () =>
       document.querySelector('[contenteditable="true"][data-testid="search"]') ||
-      document.querySelector('div[contenteditable="true"] ._2EZ_l') ||
-      document.querySelector('input[placeholder*="Search"]') ||
-      document.querySelector('div[contenteditable="true"][data-testid="chat-search"]'),
+      document.querySelector('div[contenteditable="true"][data-testid*="search"]') ||
+      document.querySelector('div[contenteditable="true"] ._2EZ_l'),
 
     // Message input in chat footer
     msgInput: () =>
@@ -106,61 +35,109 @@
     sendButton: () =>
       document.querySelector('span[data-testid="send"]') ||
       document.querySelector('.FooterButtons ._2lqcY') ||
-      document.querySelector('[data-testid="send-button"]') ||
-      document.querySelector('button[data-testid="send"]'),
+      document.querySelector('[data-testid="send-button"]'),
 
     // Attach button
     attachButton: () =>
       document.querySelector('span[data-testid="attach"]') ||
-      document.querySelector('[data-testid="attach-menu-button"]') ||
-      document.querySelector('button[data-testid="attach"]'),
+      document.querySelector('[data-testid="attach-menu-button"]'),
 
     // Media/gallery option in attach menu
-    mediaOption: () =>
-      document.querySelector('div[data-testid="media"]') ||
-      document.querySelector('[data-testid="media-attach-button"]') ||
-      document.querySelector('div[data-testid="menu-item"] div div span:contains("Gallery")'),
+    mediaOption: () => {
+      const items = document.querySelectorAll('[data-testid="menu-item"]');
+      for (const item of items) {
+        if (item.innerText && item.innerText.toLowerCase().includes('gallery')) return item;
+        const span = item.querySelector('span');
+        if (span && span.innerText && span.innerText.toLowerCase().includes('gallery')) return item;
+      }
+      return document.querySelector('div[data-testid="media"]') ||
+             document.querySelector('[data-testid="media-attach-button"]') ||
+             null;
+    },
 
     // Hidden file input
     fileInput: () =>
       document.querySelector('input[type="file"][accept*="image"]') ||
       document.querySelector('input[type="file"]'),
 
-    // Attach preview (uploaded image shows here)
+    // Attach preview area
     attachPreview: () =>
       document.querySelector('[data-testid="attach-preview"]') ||
       document.querySelector('.WV6FTt') ||
       document.querySelector('[class*="preview"]'),
 
-    // Sidebar container
+    // Sidebar
     sidebar: () => document.querySelector('[data-testid="sidebar"]'),
 
-    // Chat panel (to confirm we're in a chat)
-    chatPanel: () =>
-      document.querySelector('[data-testid="chat-panel"]') ||
-      document.querySelector('[class*="chat-panel"]') ||
-      document.querySelector('[class*="chat"]'),
+    // Footer (visible when chat is open)
+    footer: () =>
+      document.querySelector('[data-testid="footer"]') ||
+      document.querySelector('.footer') ||
+      document.querySelector('[class*="footer"]'),
 
-    // Footer (present when chat is open)
-    footer: () => document.querySelector('[data-testid="footer"]') ||
-                   document.querySelector('.footer') ||
-                   document.querySelector('[class*="footer"]'),
+    // "Open chat" / "Start chat" button (intermediate screen)
+    openChatButton: () => {
+      // Strategy 1: scan buttons for relevant text
+      const els = document.querySelectorAll(
+        'button, [role="button"], div[role="button"], span[role="button"], a[role="button"], div[class*="action"] button'
+      );
+      for (const el of els) {
+        if (!el.offsetParent) continue;
+        const txt = (el.innerText || '').trim().toLowerCase();
+        if (!txt) continue;
+        if (txt.includes('cancel') || txt.includes('skip') || txt.includes('later') || txt.includes('not now') || txt.includes('close')) continue;
+        if (txt.includes('open') || txt.includes('start chat') || txt.includes('chat with') || txt.includes('new chat') || txt.includes('message') || txt.length < 2) {
+          LOG('Found open-chat button by text:', txt);
+          return el;
+        }
+      }
+      // Strategy 2: specific selectors
+      const selectors = [
+        'div[class*="action"] button',
+        'div[class*="action"] div[role="button"]',
+        '[data-testid="chat-open-button"]',
+        '[data-testid="try-another-way"]',
+        '[data-testid="action-button"]',
+        '[data-testid="confirm-chat-open"]',
+        '._3jG6Q button',
+        '._2lQ5Y button',
+        'div[class*="two"] button',
+      ];
+      for (const sel of selectors) {
+        const el = document.querySelector(sel);
+        if (el && el.offsetParent) {
+          LOG('Found open-chat button by selector:', sel);
+          return el;
+        }
+      }
+      return null;
+    },
+
+    // The overlay/banner containing the open button
+    openChatOverlay: () =>
+      document.querySelector('[class*="action"]') ||
+      document.querySelector('[class*="confirm"]') ||
+      document.querySelector('[class*="overlay"]'),
   };
 
-  // ─── State ─────────────────────────────────────────────
-  let state         = null;
-  let currentIndex  = 0;
-  let successCount  = 0;
-  let failedCount   = 0;
-  let skippedCount  = 0;
-  let logEntries    = [];
-  let cancelled     = false;
+  // ── State ──────────────────────────────────────────
+  let state        = null;
+  let currentIndex = 0;
+  let successCount = 0;
+  let failedCount  = 0;
+  let skippedCount = 0;
+  let logEntries   = [];
+  let cancelled    = false;
 
-  // Flag: set true after we've already tried the URL method
-  // for the first contact. Prevents retrying URL method on resume.
-  let urlMethodTried = false;
+  // ── Flags ──────────────────────────────────────────
+  let urlMethodUsed = false;   // set true after URL method attempted for first contact
 
-  // ─── Utilities ─────────────────────────────────────────
+  // ── Utilities ──────────────────────────────────────
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+  function rand(min, max) { return min + Math.random() * (max - min); }
+
+  function isCancelled() { return cancelled || (state && state.cancelled); }
+
   function waitFor(fn, intervalMs, timeoutMs) {
     intervalMs = intervalMs || 150;
     timeoutMs  = timeoutMs  || 15000;
@@ -177,30 +154,17 @@
     });
   }
 
-  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-  function rand(min, max) { return min + Math.random() * (max - min); }
-
-  function isCancelled() { return cancelled || state?.cancelled; }
-
-  function phoneForUrl(raw) {
-    return String(raw || '').replace(/[^+0-9]/g, '').replace(/^\+/, '');
-  }
-
-  function encodeMsg(msg) {
-    return encodeURIComponent(msg).replace(/%20/g, '+');
-  }
-
-  // ─── Cancel handling ───────────────────────────────────
+  // ── Cancel handling ───────────────────────────────
   function initCancelListener() {
     chrome.storage.onChanged.addListener((changes) => {
-      if (changes[STORE.cancel]) cancelled = true;
+      if (changes[SK.cancel]) cancelled = true;
     });
-    chrome.storage.local.get(STORE.cancel, (d) => {
-      if (d[STORE.cancel]) cancelled = true;
+    chrome.storage.local.get(SK.cancel, (d) => {
+      if (d[SK.cancel]) cancelled = true;
     });
   }
 
-  // ─── Progress reporting ────────────────────────────────
+  // ── Progress reporting ────────────────────────────
   function reportProgress(current, total, done, status, ok, err, skip, contact, log) {
     if (!state) return;
     try {
@@ -217,133 +181,114 @@
     } catch (e) { /* ignore */ }
   }
 
-  // ────────────────────────────────────────────────────────
-  // chrome.storage-based pending operation state
-  // Used to transfer state across the page reload caused by
-  // window.location.replace() in openChatViaUrl().
+  // ────────────────────────────────────────────────────
+  // chrome.storage-based pending operation state transfer
+  // Used to survive the page reload caused by
+  // window.location.replace() in tryUrlChatOpen().
   //
   // Flow:
-  //   1. Old script: save pendingOp to storage → window.location.replace()
-  //   2. Page reloads → new script injected
-  //   3. New script: check storage for pendingOp on init
-  //   4. If found → resume send loop from saved currentIndex
-  // ────────────────────────────────────────────────────────
-
+  //   1. This script: save pendingOp → window.location.replace(url)
+  //   2. Page reloads → this script is destroyed
+  //   3. New script injected → handlePendingOp() → restore state → resume
+  // ────────────────────────────────────────────────────
   function savePendingOp(data) {
-    chrome.storage.local.set({ [STORE.pendingOp]: data }).catch((e) => {
-      LOGE('Failed to save pending op:', e);
-    });
+    chrome.storage.local.set({ [SK.pendingOp]: data }).catch(e => LOGE('savePendingOp failed:', e));
   }
 
   function clearPendingOp() {
-    chrome.storage.local.remove(STORE.pendingOp).catch(() => {});
+    chrome.storage.local.remove(SK.pendingOp).catch(() => {});
   }
 
   function getPendingOp() {
     return new Promise((resolve) => {
-      chrome.storage.local.get(STORE.pendingOp, (d) => {
-        resolve(d[STORE.pendingOp] || null);
+      chrome.storage.local.get(SK.pendingOp, (d) => {
+        resolve(d[SK.pendingOp] || null);
       });
     });
   }
 
-  // ────────────────────────────────────────────────────────
-  // Detect if we're in the main screen (not a chat)
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
+  // Detect if we're on the WhatsApp Web main screen
+  // ────────────────────────────────────────────────────
   function isMainScreen() {
-    // In main screen: sidebar is visible, no chat panel, no footer
     const sidebar = SEL.sidebar();
-    const chatPanel = SEL.chatPanel();
-    const footer = SEL.footer();
-
+    const footer  = SEL.footer();
+    const input   = SEL.msgInput();
     const hasSidebar = sidebar && sidebar.offsetParent !== null;
-    const hasChatPanel = chatPanel && chatPanel.offsetParent !== null;
-    const hasFooter = footer && footer.offsetParent !== null;
-
-    // Main screen has sidebar and NO chat panel/footer
-    if (hasSidebar && !hasChatPanel && !hasFooter) return true;
-
-    // If chat panel and footer are visible, we're in a chat
-    if (hasChatPanel || hasFooter) return false;
-
-    // Ambiguous — check for search input (present in main screen)
+    const hasFooter  = footer  && footer.offsetParent  !== null;
+    const hasInput   = input   && input.offsetParent   !== null;
+    // Main screen: sidebar present, no footer/input
+    if (hasSidebar && !hasFooter && !hasInput) return true;
+    // Chat screen: footer/input present
+    if (hasFooter || hasInput) return false;
+    // Fallback: check if search input is present (main screen)
     const search = SEL.searchInput();
     if (search && search.offsetParent !== null) return true;
-
     return false;
   }
 
-  // ────────────────────────────────────────────────────────
-  // Wait until we're on the main screen (after history.back())
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
+  // Wait until back on main screen (after history.back())
+  // ────────────────────────────────────────────────────
   function waitForMainScreen(timeoutMs) {
     timeoutMs = timeoutMs || 10000;
     return new Promise((resolve) => {
       const start = Date.now();
       const poll = setInterval(() => {
         if (isCancelled()) { clearInterval(poll); resolve(false); return; }
-        if (isMainScreen()) {
-          clearInterval(poll);
-          LOG('Back to main screen');
-          resolve(true);
-          return;
-        }
+        if (isMainScreen()) { clearInterval(poll); LOG('Back to main screen'); resolve(true); return; }
         if (Date.now() - start > timeoutMs) {
           clearInterval(poll);
           LOG('waitForMainScreen timed out');
           resolve(false);
         }
-      }, 300);
+      }, 250);
     });
   }
 
-  // ────────────────────────────────────────────────────────
-  // URL-based chat opening
+  // ────────────────────────────────────────────────────
+  // Build WhatsApp Web URL for a phone number
+  // Format: https://web.whatsapp.com/?phone=919876543210&text=Hello%20there
+  // WhatsApp Web strips the + from phone param.
+  // ────────────────────────────────────────────────────
+  function buildChatUrl(phone, message) {
+    const digits = String(phone || '')
+      .replace(/[^+\d]/g, '')
+      .replace(/^\+/, '');
+    if (!digits || digits.length < 7) return null;
+    const textParam = message ? '&text=' + encodeURIComponent(message).replace(/%20/g, '+') : '';
+    return 'https://web.whatsapp.com/?phone=' + digits + textParam;
+  }
+
+  // ────────────────────────────────────────────────────
+  // Try to open chat via URL navigation.
   //
-  // Navigates WhatsApp Web to:
-  //   https://web.whatsapp.com/?phone=919876543210&text=Hello%20there
+  // 1. Save pending operation state to storage
+  // 2. Navigate WhatsApp Web to ?phone=XXX&text=YYY
+  // 3. This script is destroyed on page reload
+  // 4. New script: detect pending op → click "Open chat" button → send
   //
-  // WhatsApp Web processes the ?phone= param on page load:
-  //   - Saved contact  → opens chat directly
-  //   - Not saved      → shows "Open chat" button
-  //
-  // CRITICAL: window.location.replace() destroys this script.
-  // We save the pending operation to chrome.storage BEFORE
-  // navigating, so the new script instance (after reload) can
-  // pick up where we left off.
-  // ────────────────────────────────────────────────────────
-  function openChatViaUrl(phone, preFilledMessage) {
+  // Returns true if chat was opened (handled by new script instance).
+  // Returns false if navigation didn't happen (rare edge case).
+  // ────────────────────────────────────────────────────
+  function tryUrlChatOpen(phone, message) {
     return new Promise((resolve) => {
       if (isCancelled()) { resolve(false); return; }
 
-      const phoneDigits = phoneForUrl(phone);
-      if (!phoneDigits || phoneDigits.length < 7) {
+      const url = buildChatUrl(phone, message);
+      if (!url) {
         LOGE('Invalid phone for URL:', phone);
         resolve(false);
         return;
       }
 
-      const textParam = preFilledMessage
-        ? '&text=' + encodeMsg(preFilledMessage)
-        : '';
+      LOG('📌 tryUrlChatOpen: navigating to', url);
 
-      const url = 'https://web.whatsapp.com/?phone=' + phoneDigits + textParam;
-
-      LOG('Navigating to URL:', url);
-
-      // Report initial status
-      reportProgress(
-        0, state ? state.contacts.length : 1, false,
-        '→  Opening chat via URL for ' + phone + '…',
-        0, 0, 0, { phone, name: '' }, []
-      );
-
-      // ── Save pending operation to storage ─────────────
-      // This is picked up by the new script instance after reload
+      // Save pending operation for new script instance
       const pendingOp = {
         type:        'url_op',
         phone:       phone,
-        message:     preFilledMessage || '',
+        message:     message || '',
         index:       state ? state.currentIndex : 0,
         total:       state ? state.contacts.length : 1,
         successCount: state ? state.successCount : 0,
@@ -359,7 +304,7 @@
       savePendingOp(pendingOp);
       LOG('Saved pending op to storage, index:', pendingOp.index);
 
-      // ── Navigate ──────────────────────────────────────
+      // Navigate — this destroys this script instance
       try {
         window.location.replace(url);
       } catch (e) {
@@ -371,88 +316,67 @@
         }
       }
 
-      // If we reach here, navigation didn't happen (rare)
-      // Resolve with failure — fallback will be attempted
-      LOG('URL navigation did not trigger (no reload)');
+      // If we reach here, navigation didn't occur (rare)
+      LOG('Navigation did not trigger — resolving false');
       resolve(false);
     });
   }
 
-  // ────────────────────────────────────────────────────────
-  // Wait for either:
-  //   a) Chat already open  →  return 'chat_open'
-  //   b) "Open chat" button →  return 'open_button'
-  //
+  // ────────────────────────────────────────────────────
+  // Wait for either chat to open OR "Open chat" button to appear.
   // Called by the NEW script instance after page reload.
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   function waitForChatOrOpenButton(timeoutMs) {
-    timeoutMs = timeoutMs || 15000;  // increased from 12s
+    timeoutMs = timeoutMs || 15000;
     return new Promise((resolve, reject) => {
       const start = Date.now();
-
       const poll = setInterval(() => {
-        if (isCancelled()) {
-          clearInterval(poll);
-          reject(new Error('cancelled'));
-          return;
-        }
+        if (isCancelled()) { clearInterval(poll); reject(new Error('cancelled')); return; }
 
-        // Check (a): chat open?
-        const input = SEL.msgInput();
+        // Check: chat already open?
+        const input   = SEL.msgInput();
         const hasInput = input && input.offsetParent !== null;
-        const hasChatPanel = SEL.chatPanel() && SEL.chatPanel().offsetParent !== null;
-        const hasFooter = SEL.footer() && SEL.footer().offsetParent !== null;
+        const footer  = SEL.footer();
+        const hasFooter = footer && footer.offsetParent !== null;
+        const sidebar = SEL.sidebar();
+        const hasSidebar = sidebar && sidebar.offsetParent !== null;
 
-        if (hasInput && (hasChatPanel || hasFooter)) {
+        if (hasInput && hasFooter && !hasSidebar) {
           clearInterval(poll);
-          LOG('Chat is open (msg input + chat panel/footer detected)');
+          LOG('Chat is open (input + footer, no sidebar)');
           resolve('chat_open');
           return;
         }
 
-        // Also check: if sidebar is gone and we have a chat-like header
-        const chatHeader = document.querySelector(
-          '[class*="chat-header"] h1, ' +
-          '[data-testid="chat-header"] h1, ' +
-          'header[class*="chat"] h1'
-        );
-        if (chatHeader && !SEL.sidebar()) {
-          clearInterval(poll);
-          LOG('Chat header detected, no sidebar — chat open');
-          resolve('chat_open');
-          return;
-        }
-
-        // Check (b): "Open chat" button visible?
+        // Check: "Open chat" button visible?
         const btn = SEL.openChatButton();
         if (btn && btn.offsetParent !== null) {
-          const text = (btn.innerText || '').trim().toLowerCase();
-          if (text.length > 0) {
+          const txt = (btn.innerText || '').trim().toLowerCase();
+          if (txt.length > 0) {
             clearInterval(poll);
-            LOG('Open chat button found:', text);
+            LOG('Open chat button found:', txt);
             resolve('open_button');
             return;
           }
         }
 
-        // Timeout
         if (Date.now() - start > timeoutMs) {
           clearInterval(poll);
-          LOG('waitForChatOrOpenButton timed out after ' + timeoutMs + 'ms');
+          LOG('waitForChatOrOpenButton timed out');
           reject(new Error('Timeout'));
         }
       }, 200);
     });
   }
 
-  // ────────────────────────────────────────────────────────
-  // Click the "Open chat" button using multiple strategies
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
+  // Click the "Open chat" button with multiple strategies
+  // ────────────────────────────────────────────────────
   function clickOpenChatButton() {
     return new Promise((resolve) => {
       const btn = SEL.openChatButton();
       if (!btn) {
-        LOGE('No open chat button found to click');
+        LOGE('No open chat button found');
         resolve(false);
         return;
       }
@@ -465,9 +389,7 @@
         LOG('Clicked via .click()');
         resolve(true);
         return;
-      } catch (e) {
-        LOGW('btn.click() failed:', e);
-      }
+      } catch (e) { LOGW('btn.click() failed:', e); }
 
       // Strategy 2: dispatch click event
       try {
@@ -478,59 +400,151 @@
         LOG('Clicked via dispatchEvent');
         resolve(true);
         return;
-      } catch (e) {
-        LOGW('dispatchEvent failed:', e);
-      }
+      } catch (e) { LOGW('dispatchEvent failed:', e); }
 
-      // Strategy 3: full pointer sequence with coordinates
+      // Strategy 3: full pointer sequence
       try {
         const rect = btn.getBoundingClientRect();
         const cx = rect.left + rect.width  / 2;
         const cy = rect.top  + rect.height / 2;
 
-        const mkMouseEvent = (type) => new MouseEvent(type, {
+        const mkEv = (type) => new MouseEvent(type, {
           bubbles: true, cancelable: true, view: window,
-          clientX: cx, clientY: cy,
-          button: 0, detail: 1,
+          clientX: cx, clientY: cy, button: 0, detail: 1,
         });
 
-        btn.dispatchEvent(mkMouseEvent('mousedown'));
+        btn.dispatchEvent(mkEv('mousedown'));
         sleep(30).then(() => {
-          btn.dispatchEvent(mkMouseEvent('mouseup'));
+          btn.dispatchEvent(mkEv('mouseup'));
           sleep(30).then(() => {
-            btn.dispatchEvent(mkMouseEvent('click'));
-            LOG('Clicked via full pointer sequence');
+            btn.dispatchEvent(mkEv('click'));
+            LOG('Clicked via pointer sequence');
             resolve(true);
           }).catch(() => resolve(false));
         }).catch(() => resolve(false));
         return;
-      } catch (e) {
-        LOGE('Pointer sequence failed:', e);
-      }
+      } catch (e) { LOGE('Pointer sequence failed:', e); }
 
       resolve(false);
     });
   }
 
-  // ────────────────────────────────────────────────────────
-  // Sidebar search: open chat for a phone number
-  // ────────────────────────────────────────────────────────
-  function searchContact(phone) {
-    return new Promise(async (resolve) => {
-      if (isCancelled()) { resolve(false); return; }
+  // ────────────────────────────────────────────────────
+  // Handle pending operation (called by new script instance
+  // after page reload from URL navigation).
+  // ────────────────────────────────────────────────────
+  async function handlePendingOp() {
+    const pending = await getPendingOp();
+    if (!pending) return false;
 
-      LOG('Searching for:', phone);
+    LOG('📌 handlePendingOp: found pending operation, resuming...');
+    LOG('   index:', pending.index, '/', pending.total,
+        'success:', pending.successCount, 'failed:', pending.failedCount);
 
-      try {
-        // Step 1: open search box
-        const input = await openSearchBox();
-        if (!input || isCancelled()) {
-          LOGE('Could not open search box');
-          resolve(false);
+    // Restore state
+    state = {
+      contacts:    pending.contacts    || [],
+      template:    pending.template    || '',
+      vars:        pending.vars        || [],
+      mediaBase64: pending.mediaBase64  || null,
+      delayMs:     pending.delayMs     || 3000,
+      currentIndex: pending.index      || 0,
+      successCount: pending.successCount || 0,
+      failedCount:  pending.failedCount  || 0,
+      skippedCount: pending.skippedCount || 0,
+      logEntries:   pending.logEntries   || [],
+      cancelled:   false,
+    };
+
+    // Set flag so sendLoop knows URL method was already tried
+    urlMethodUsed = true;
+
+    // Clear pending op
+    clearPendingOp();
+    LOG('Cleared pending op, urlMethodUsed=true, state restored');
+
+    // Send initial progress
+    reportProgress(
+      state.currentIndex, state.contacts.length, false,
+      'Resuming after URL navigation…',
+      state.successCount, state.failedCount, state.skippedCount,
+      null, state.logEntries
+    );
+
+    // Resume send loop
+    sendLoop();
+    return true;
+  }
+
+  // ────────────────────────────────────────────────────
+  // Open sidebar search box
+  // ────────────────────────────────────────────────────
+  function openSearchBox() {
+    return new Promise((resolve, reject) => {
+      const timeout = Date.now() + 10000;
+      const poll = setInterval(() => {
+        if (isCancelled()) { clearInterval(poll); resolve(false); return; }
+
+        let input = SEL.searchInput();
+        if (input && input.offsetParent !== null) {
+          clearInterval(poll);
+          input.focus();
+          const sel = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(input);
+          range.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(range);
+          LOG('Search box opened and focused');
+          resolve(input);
           return;
         }
 
-        // Step 2: clear existing text and type the phone number
+        // Try clicking search icon
+        const searchIcon = document.querySelector(
+          '[data-testid="search"] + div button,' +
+          '[data-testid="search-icon"],' +
+          '[data-testid="sidebar"] button[aria-label*="search" i]'
+        );
+        if (searchIcon && !input) { try { searchIcon.click(); } catch (e) {} }
+
+        // Try clicking sidebar search placeholder
+        const sidebarSearch = document.querySelector(
+          '[data-testid="sidebar"] [contenteditable], ' +
+          '[data-testid="sidebar"] ._3jG6Q'
+        );
+        if (sidebarSearch && !input) { try { sidebarSearch.click(); } catch (e) {} }
+
+        // Try keyboard shortcut (Cmd+K / Ctrl+K for search)
+        if (!input) {
+          try {
+            document.dispatchEvent(new KeyboardEvent('keydown', {
+              key: 'k', ctrlKey: true, bubbles: true,
+            }));
+          } catch (e) {}
+        }
+
+        if (Date.now() > timeout) {
+          clearInterval(poll);
+          reject(new Error('Could not open search box'));
+        }
+      }, 200);
+    });
+  }
+
+  // ────────────────────────────────────────────────────
+  // Sidebar search for a contact
+  // ────────────────────────────────────────────────────
+  function searchContact(phone) {
+    return new Promise(async (resolve) => {
+      if (isCancelled()) { resolve(false); return; }
+      LOG('Searching sidebar for:', phone);
+
+      try {
+        const input = await openSearchBox();
+        if (!input || isCancelled()) { resolve(false); return; }
+
+        // Clear and type phone number
         input.focus();
         const sel = window.getSelection();
         const range = document.createRange();
@@ -557,41 +571,37 @@
         };
         typeChars();
 
-        await new Promise((r) => {
+        await new Promise(r => {
           const check = setInterval(() => {
-            if (idx >= chars.length || isCancelled()) {
-              clearInterval(check); r();
-            }
+            if (idx >= chars.length || isCancelled()) { clearInterval(check); r(); }
           }, 20);
         });
 
         if (isCancelled()) { resolve(false); return; }
 
         LOG('Typed phone, waiting for results...');
-        await sleep(rand(400, 800));
+        await sleep(rand(300, 600));
 
-        // Step 3: press Enter to select first result
+        // Press Enter
         const ev = new KeyboardEvent('keydown', {
           key: 'Enter', code: 'Enter', keyCode: 13, which: 13,
           bubbles: true, cancelable: true,
         });
         input.dispatchEvent(ev);
-        await sleep(rand(200, 500));
+        await sleep(rand(200, 400));
 
-        // Step 4: also try clicking first search result
+        // Try clicking first search result
         const firstResult = document.querySelector(
           '[data-testid="search"] + div div[role="option"],' +
-          '[data-testid="search"] + div div[role="listbox"] div[role="option"],' +
-          '._3xXR7 div[role="option"],' +
-          'div[role="listbox"] div[role="option"]'
+          'div[role="listbox"] div[role="option"],' +
+          '._3xXR7 div[role="option"]'
         );
         if (firstResult && firstResult.offsetParent && !isCancelled()) {
           LOG('Clicking first search result');
           try { firstResult.click(); } catch (e) {}
-          await sleep(rand(300, 600));
+          await sleep(rand(200, 500));
         }
 
-        // Step 5: wait for chat to open
         const chatOpen = await waitForChatOpen(rand(8000, 12000));
         LOG('searchContact result:', chatOpen);
         resolve(chatOpen);
@@ -602,71 +612,9 @@
     });
   }
 
-  // ────────────────────────────────────────────────────────
-  // Open the sidebar search box
-  // ────────────────────────────────────────────────────────
-  function openSearchBox() {
-    return new Promise((resolve, reject) => {
-      const timeout = Date.now() + 10000;
-      const poll = setInterval(() => {
-        if (isCancelled()) { clearInterval(poll); resolve(false); return; }
-
-        let input = SEL.searchInput();
-        if (input && input.offsetParent !== null) {
-          clearInterval(poll);
-          input.focus();
-          const sel = window.getSelection();
-          const range = document.createRange();
-          range.selectNodeContents(input);
-          range.collapse(true);
-          sel.removeAllRanges();
-          sel.addRange(range);
-          LOG('Search box opened and focused');
-          resolve(input);
-          return;
-        }
-
-        // Try clicking the search icon/button
-        const searchIcon = document.querySelector(
-          '[data-testid="search"] + div button,' +
-          '[data-testid="search-icon"],' +
-          '._2EZ_l + div button,' +
-          '[data-testid="sidebar"] button[aria-label="Search"]'
-        );
-        if (searchIcon && !input) {
-          try { searchIcon.click(); } catch (e) {}
-        }
-
-        // Try clicking the sidebar search placeholder
-        const sidebarSearch = document.querySelector(
-          '[data-testid="sidebar"] ._3jG6Q,' +
-          '[data-testid="sidebar"] [contenteditable]'
-        );
-        if (sidebarSearch && !input) {
-          try { sidebarSearch.click(); } catch (e) {}
-        }
-
-        // Try keyboard shortcut: focus search with Ctrl+F / Cmd+K
-        if (!input) {
-          try {
-            document.dispatchEvent(new KeyboardEvent('keydown', {
-              key: 'k', ctrlKey: true, metaKey: false,
-              bubbles: true,
-            }));
-          } catch (e) {}
-        }
-
-        if (Date.now() > timeout) {
-          clearInterval(poll);
-          reject(new Error('Could not open search box within 10s'));
-        }
-      }, 200);
-    });
-  }
-
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   // Wait for chat panel to be open
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   function waitForChatOpen(timeoutMs) {
     timeoutMs = timeoutMs || 10000;
     return new Promise((resolve) => {
@@ -674,22 +622,24 @@
       const poll = setInterval(() => {
         if (isCancelled()) { clearInterval(poll); resolve(false); return; }
 
-        const input = SEL.msgInput();
+        const input   = SEL.msgInput();
         const hasInput = input && input.offsetParent !== null;
-        const hasChatPanel = SEL.chatPanel() && SEL.chatPanel().offsetParent !== null;
-        const hasFooter = SEL.footer() && SEL.footer().offsetParent !== null;
+        const footer  = SEL.footer();
+        const hasFooter = footer && footer.offsetParent !== null;
+        const sidebar = SEL.sidebar();
+        const hasSidebar = sidebar && sidebar.offsetParent !== null;
 
-        if (hasInput && (hasChatPanel || hasFooter)) {
+        if (hasInput && (hasFooter || !hasSidebar)) {
           clearInterval(poll);
           resolve(true);
           return;
         }
 
-        // Sidebar search input gone = chat might be open
+        // Search input gone = chat might be open
         const search = SEL.searchInput();
         if (!search || search.offsetParent === null) {
-          const input2 = SEL.msgInput();
-          if (input2 && input2.offsetParent !== null) {
+          const inp2 = SEL.msgInput();
+          if (inp2 && inp2.offsetParent !== null) {
             clearInterval(poll);
             resolve(true);
             return;
@@ -704,9 +654,9 @@
     });
   }
 
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   // Type into a contenteditable using execCommand
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   function typeText(el, text) {
     if (!el || isCancelled()) return Promise.resolve(false);
 
@@ -724,12 +674,8 @@
 
       const chars = String(text).split('');
       let idx = 0;
-
       const typeNext = () => {
-        if (isCancelled() || idx >= chars.length) {
-          resolve(idx >= chars.length);
-          return;
-        }
+        if (isCancelled() || idx >= chars.length) { resolve(idx >= chars.length); return; }
         try {
           document.execCommand('insertText', false, chars[idx]);
           idx++;
@@ -743,9 +689,9 @@
     });
   }
 
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   // Safe click
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   function safeClick(el) {
     return new Promise((resolve) => {
       if (!el) { resolve(false); return; }
@@ -761,33 +707,28 @@
     });
   }
 
-  // ────────────────────────────────────────────────────────
-  // Send text message in an open chat
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
+  // Send text message in open chat
+  // ────────────────────────────────────────────────────
   function sendTextMessage(message) {
     return new Promise(async (resolve) => {
       if (isCancelled()) { resolve(false); return; }
 
       const input = SEL.msgInput();
       if (!input) {
-        LOGE('msgInput not found when trying to send');
+        LOGE('msgInput not found');
         resolve(false);
         return;
       }
 
-      LOG('Typing message, length:', message.length);
-
-      await sleep(rand(200, 500));
+      LOG('Typing message, len:', message.length);
+      await sleep(rand(200, 400));
       if (isCancelled()) { resolve(false); return; }
 
       const typed = await typeText(input, message);
-      if (!typed || isCancelled()) {
-        LOGE('Failed to type message');
-        resolve(false);
-        return;
-      }
+      if (!typed || isCancelled()) { resolve(false); return; }
 
-      await sleep(rand(200, 500));
+      await sleep(rand(200, 400));
       if (isCancelled()) { resolve(false); return; }
 
       const btn = SEL.sendButton();
@@ -798,14 +739,14 @@
       }
 
       const clicked = await safeClick(btn);
-      if (clicked) await sleep(rand(100, 300));
+      if (clicked) await sleep(rand(100, 250));
       resolve(clicked);
     });
   }
 
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   // Attach image + send message
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   function attachAndSendImage(imageDataUrl, message) {
     return new Promise(async (resolve) => {
       if (isCancelled()) { resolve(false); return; }
@@ -822,7 +763,7 @@
         // Step 1: Click attach button
         const attachBtn = SEL.attachButton();
         if (!attachBtn) {
-          LOGW('Attach button not found, falling back to text-only');
+          LOGW('Attach button not found, sending text-only');
           resolve(await sendTextMessage(message));
           return;
         }
@@ -830,19 +771,14 @@
         await sleep(rand(300, 600));
         if (isCancelled()) { resolve(false); return; }
 
-        // Step 2: Open media/gallery submenu
+        // Step 2: Open media/gallery
         const mediaOpt = SEL.mediaOption();
         if (mediaOpt) {
           await safeClick(mediaOpt);
           await sleep(rand(400, 700));
         } else {
-          // Try to find gallery option by text
-          const galleryEl = document.querySelector(
-            'div[data-testid="menu-item"] div div span'
-          );
-          // Iterate through menu items to find "Gallery"
-          const menuItems = document.querySelectorAll('[data-testid="menu-item"]');
-          for (const item of menuItems) {
+          const items = document.querySelectorAll('[data-testid="menu-item"]');
+          for (const item of items) {
             if (item.innerText && item.innerText.toLowerCase().includes('gallery')) {
               await safeClick(item);
               await sleep(rand(400, 700));
@@ -907,18 +843,18 @@
 
         const btn = SEL.sendButton();
         const clicked = await safeClick(btn);
-        await sleep(rand(200, 400));
+        await sleep(rand(200, 300));
         resolve(clicked);
       } catch (e) {
-        LOGE('attachAndSendImage error, falling back to text:', e);
+        LOGE('attachAndSendImage error, fallback to text:', e);
         resolve(await sendTextMessage(message));
       }
     });
   }
 
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   // Data URL → Blob
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   function dataURLToBlob(dataUrl) {
     const parts = dataUrl.split(',');
     if (parts.length < 2) return new Blob();
@@ -930,9 +866,9 @@
     return new Blob([ab], { type: mime });
   }
 
-  // ────────────────────────────────────────────────────────
-  // Template variable resolution
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
+  // Template resolution
+  // ────────────────────────────────────────────────────
   function resolveForContact(template, contact) {
     if (!template) return '';
     let msg = template;
@@ -952,55 +888,9 @@
     return msg;
   }
 
-  // ────────────────────────────────────────────────────────
-  // ── HANDLE PENDING OPERATION (after page reload) ───────
-  //
-  // When the content script is re-injected after a URL navigation
-  // (window.location.replace in openChatViaUrl), it checks
-  // chrome.storage for a pending operation and resumes it.
-  //
-  // IMPORTANT: When resuming, we're already on the WhatsApp URL page
-  // with an "Open chat" button showing. We should NOT call the URL
-  // method again — instead, detect and click the button directly.
-  // ────────────────────────────────────────────────────────
-  async function handlePendingOp() {
-    const pending = await getPendingOp();
-    if (!pending) return false;
-
-    LOG('📌 Found pending operation in storage, resuming...');
-    LOG('   Index:', pending.index, '/', pending.total, 'success:', pending.successCount, 'failed:', pending.failedCount);
-
-    // Restore state from pending op
-    state = {
-      contacts:    pending.contacts    || [],
-      template:    pending.template    || '',
-      vars:        pending.vars        || [],
-      mediaBase64: pending.mediaBase64  || null,
-      delayMs:     pending.delayMs     || 3000,
-      currentIndex: pending.index      || 0,
-      successCount: pending.successCount || 0,
-      failedCount:  pending.failedCount  || 0,
-      skippedCount: pending.skippedCount || 0,
-      logEntries:   pending.logEntries   || [],
-      cancelled:   false,
-    };
-
-    // Set flag so sendLoop knows NOT to try URL method again
-    // (we're already on the URL page with the button showing)
-    urlMethodTried = true;
-
-    // Clear the pending flag — we're handling it now
-    clearPendingOp();
-    LOG('✅ Cleared pending op, state restored, starting send loop from index:', state.currentIndex);
-
-    // Resume the send loop
-    sendLoop();
-    return true;
-  }
-
-  // ────────────────────────────────────────────────────────
-  // ── MAIN SEND LOOP ──────────────────────────────────────
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
+  // ── MAIN SEND LOOP ──────────────────────────────────
+  // ────────────────────────────────────────────────────
   async function sendLoop() {
     if (!state) return;
 
@@ -1010,11 +900,11 @@
       return;
     }
 
-    LOG('Send loop starting, total:', total, 'from index:', state.currentIndex, 'urlMethodTried:', urlMethodTried);
+    LOG('sendLoop: total contacts:', total, 'starting from index:', state.currentIndex, 'urlMethodUsed:', urlMethodUsed);
 
     reportProgress(
       state.currentIndex, total, false,
-      'Starting...' + (state.currentIndex > 0 ? ' (resuming after navigation)' : ''),
+      state.currentIndex > 0 ? 'Resuming…' : 'Starting…',
       state.successCount, state.failedCount, state.skippedCount,
       null, state.logEntries
     );
@@ -1023,7 +913,7 @@
       if (isCancelled()) {
         LOG('Cancelled at contact', i + 1);
         reportProgress(i, total, false,
-          '⛔  Sending cancelled.', state.successCount, state.failedCount, state.skippedCount,
+          '⛔  Cancelled.', state.successCount, state.failedCount, state.skippedCount,
           null, state.logEntries);
         return;
       }
@@ -1036,45 +926,36 @@
         ? contact.custom.trim()
         : resolveForContact(state.template, contact, state.vars);
 
-      LOG('Contact', i + 1, '/', total, ':', contact.phone, '| custom:', hasCustom, '| msg_len:', msg.length);
+      LOG('Contact', i + 1, '/', total, ':', contact.phone,
+          '| custom:', hasCustom, '| msg_len:', msg.length);
 
       reportProgress(i + 1, total, false,
-        `→  ${i+1}/${total}: ${contact.phone}${contact.name ? ' (' + contact.name + ')' : ''}`,
+        `${i+1}/${total}: ${contact.phone}${contact.name ? ' (' + contact.name + ')' : ''}`,
         state.successCount, state.failedCount, state.skippedCount,
         { phone: contact.phone, name: contact.name || '' },
         state.logEntries);
 
-      // ── Step A: Open chat ─────────────────────────────
+      // ── Step A: Open chat ──────────────────────────
       let chatOpen = false;
 
-      // Determine if we need to use the URL method.
-      // Use URL method ONLY for the first contact when:
-      //   - We haven't tried it yet (urlMethodTried === false)
-      //   - AND we're on the main screen (not on the URL page already)
-      //
-      // When resuming from a pending op (after page reload), we're
-      // already on the WhatsApp URL page — check for the "Open chat"
-      // button first, don't call URL method again.
-
-      const onMainScreen = isMainScreen();
+      // Determine current screen state
+      const onMain = isMainScreen();
       const openBtnNow = SEL.openChatButton();
-      const hasOpenBtn = openBtnNow && openBtnNow.offsetParent !== null;
+      const hasBtn = openBtnNow && openBtnNow.offsetParent !== null;
 
-      LOG('State: onMainScreen=', onMainScreen, 'hasOpenBtn=', hasOpenBtn, 'urlMethodTried=', urlMethodTried);
+      LOG('Screen state: onMain=', onMain, 'hasOpenBtn=', hasBtn, 'urlMethodUsed=', urlMethodUsed);
 
-      if (!urlMethodTried && onMainScreen && i === state.currentIndex - 1) {
-        // ── Use URL method for first contact ────────────
+      // ── Use URL method for first contact if on main screen ──
+      if (!urlMethodUsed && onMain && i === 0) {
         LOG('Trying URL method for first contact');
-        chatOpen = await openChatViaUrl(contact.phone, msg);
-        urlMethodTried = true;
+        chatOpen = await tryUrlChatOpen(contact.phone, msg);
+        urlMethodUsed = true;
 
-        // After navigate, the script is destroyed. If we get here,
-        // it means navigation didn't happen (edge case).
-        // Check if we're now on the URL page with an "Open chat" button.
+        // If tryUrlChatOpen returned (didn't navigate), try to handle button
         if (!chatOpen) {
-          const btnAfterNav = SEL.openChatButton();
-          if (btnAfterNav && btnAfterNav.offsetParent !== null) {
-            LOG('After URL nav, found open button — clicking');
+          const btnAfter = SEL.openChatButton();
+          if (btnAfter && btnAfter.offsetParent !== null) {
+            LOG('After URL nav, button found — clicking');
             const clicked = await clickOpenChatButton();
             if (clicked) {
               await sleep(rand(500, 1000));
@@ -1084,29 +965,25 @@
         }
       }
 
-      // ── If still no chat open, handle via button or fallback ──
+      // ── If still no chat, handle based on current screen ──
       if (!chatOpen && !isCancelled()) {
-        // Check if we're on the "Open chat" intermediate screen
-        const btnNow = SEL.openChatButton();
-        if (btnNow && btnNow.offsetParent !== null) {
-          const btnText = (btnNow.innerText || '').trim().toLowerCase();
-          LOG('On intermediate screen, button text:', btnText);
+        // Are we on the "Open chat" intermediate screen?
+        if (hasBtn) {
+          LOG('On intermediate screen, clicking open button');
           const clicked = await clickOpenChatButton();
           if (clicked) {
-            await sleep(rand(600, 1200));
+            await sleep(rand(500, 1000));
             chatOpen = await waitForChatOpen(rand(10000, 15000));
           }
         }
 
-        // Fallback: sidebar search
+        // Fallback: sidebar search (need to be on main screen)
         if (!chatOpen && !isCancelled()) {
-          // Make sure we're on the main screen for sidebar search
-          if (!isMainScreen()) {
+          if (!onMain) {
             LOG('Not on main screen, navigating back...');
             try { window.history.back(); } catch (e) {}
-            await sleep(rand(800, 1500));
-
-            const backOk = await waitForMainScreen(rand(8000, 12000));
+            await sleep(rand(600, 1200));
+            const backOk = await waitForMainScreen(rand(8000, 10000));
             if (!backOk) {
               LOG('history.back failed, reloading...');
               try { window.location.reload(); } catch (e) {}
@@ -1115,20 +992,18 @@
           }
 
           if (!isCancelled() && isMainScreen()) {
-            LOG('Using sidebar search fallback for:', contact.phone);
+            LOG('Sidebar search fallback for:', contact.phone);
             const searchOk = await searchContact(contact.phone);
             chatOpen = searchOk;
           }
         }
       }
 
-      // ── Handle failure to open chat ───────────────────
+      // ── Handle failure ─────────────────────────────
       if (!chatOpen || isCancelled()) {
         if (!isCancelled()) {
           state.failedCount++;
-          const reason = hasOpenBtn
-            ? 'Open chat button not clickable'
-            : 'Could not open chat (URL failed, search failed)';
+          const reason = hasBtn ? 'Open button not clickable' : 'Could not open chat';
           state.logEntries.push({
             phone:   contact.phone,
             name:    contact.name || '',
@@ -1146,7 +1021,7 @@
 
       if (isCancelled()) continue;
 
-      // ── Step B: Send message ──────────────────────────
+      // ── Step B: Send message ───────────────────────
       reportProgress(i + 1, total, false,
         '✓  Sending to ' + contact.phone,
         state.successCount, state.failedCount, state.skippedCount,
@@ -1158,14 +1033,14 @@
 
       const sendOk = await attachAndSendImage(state.mediaBase64, sendMsg);
 
-      // ── Step C: Delay with jitter ─────────────────────
+      // ── Step C: Delay with jitter ──────────────────
       if (!isCancelled()) {
         const jitter = Math.round(state.delayMs * (0.8 + Math.random() * 0.4));
         LOG('Jitter delay:', jitter, 'ms');
         await sleep(jitter);
       }
 
-      // ── Record result ────────────────────────────────
+      // ── Record result ──────────────────────────────
       if (sendOk && !isCancelled()) {
         state.successCount++;
         state.logEntries.push({
@@ -1173,7 +1048,7 @@
           name:    contact.name || '',
           message: sendMsg.length > 80 ? sendMsg.slice(0, 80) + '…' : sendMsg,
           status:  'sent',
-          reason:  hasCustom ? 'custom override' : 'template',
+          reason:  hasCustom ? 'custom' : 'template',
         });
         reportProgress(i + 1, total, false,
           '✓  Sent to ' + contact.phone,
@@ -1186,7 +1061,7 @@
           name:    contact.name || '',
           message: sendMsg.length > 60 ? sendMsg.slice(0, 60) + '…' : sendMsg,
           status:  'failed',
-          reason:  'Send failed or chat closed',
+          reason:  'Send failed',
         });
         reportProgress(i + 1, total, false,
           '✗  Failed to send to ' + contact.phone,
@@ -1195,15 +1070,15 @@
       }
     }
 
-    // ── Done ──────────────────────────────────────────────
+    // ── Done ─────────────────────────────────────────
     cancelled = false;
     clearPendingOp();
-    LOG('Send loop DONE. ✅', state.successCount, '✗', state.failedCount, '⇢', state.skippedCount);
+    LOG('sendLoop DONE: ✅', state.successCount, '✗', state.failedCount, '⇢', state.skippedCount);
 
     reportProgress(
       state.successCount, total, true,
       state.successCount === total
-        ? '✅  All ' + state.successCount + ' messages sent!'
+        ? `✅  All ${state.successCount} messages sent!`
         : `✅  Done — ${state.successCount} sent, ${state.failedCount} failed, ${state.skippedCount} skipped`,
       state.successCount, state.failedCount, state.skippedCount,
       null, state.logEntries
@@ -1212,67 +1087,68 @@
     state = null;
   }
 
-  // ────────────────────────────────────────────────────────
-  // ── MESSAGING ───────────────────────────────────────────
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
+  // ── MESSAGE HANDLING ───────────────────────────────
+  // ────────────────────────────────────────────────────
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (!msg || msg.type !== 'wbs_start') return;
 
-    const { contacts, template, vars, mediaBase64, delayMs } = msg;
+    // Load send state from storage (set by popup)
+    chrome.storage.local.get(SK.sendState, (sendStateData) => {
+      const ss = sendStateData[SK.sendState];
+      if (!ss || !ss.contacts || !ss.contacts.length) {
+        sendResponse({ type: 'wbs_error', error: 'No contacts provided.' });
+        return;
+      }
+      if (!ss.template || !ss.template.trim()) {
+        sendResponse({ type: 'wbs_error', error: 'No message template.' });
+        return;
+      }
 
-    LOG('Received wbs_start. Contacts:', contacts?.length, 'Template length:', template?.length);
+      LOG('wbs_start received. Contacts:', ss.contacts.length, 'Template:', ss.template.slice(0, 40));
 
-    if (!contacts || contacts.length === 0) {
-      sendResponse({ type: 'wbs_error', error: 'No contacts provided.' });
-      return;
-    }
-    if (!template || template.trim().length === 0) {
-      sendResponse({ type: 'wbs_error', error: 'No message template provided.' });
-      return;
-    }
+      initCancelListener();
 
-    initCancelListener();
+      state = {
+        contacts:    ss.contacts,
+        template:    ss.template,
+        vars:        ss.vars        || [],
+        mediaBase64: ss.mediaBase64  || null,
+        delayMs:     ss.delayMs     || 3000,
+        currentIndex: 0,
+        successCount: 0,
+        failedCount:  0,
+        skippedCount: 0,
+        logEntries:   [],
+        cancelled:   false,
+      };
 
-    state = {
-      contacts,
-      template,
-      vars       : vars || [],
-      mediaBase64: mediaBase64 || null,
-      delayMs    : delayMs || 3000,
-      currentIndex: 0,
-      successCount: 0,
-      failedCount : 0,
-      skippedCount: 0,
-      logEntries  : [],
-      cancelled   : false,
-    };
+      LOG('State initialized, starting send loop...');
+      sendResponse({ type: 'wbs_ok' });
 
-    sendResponse({ type: 'wbs_ok' });
-    LOG('Send accepted, starting loop...');
-
-    // Small delay so popup can update UI
-    setTimeout(() => { sendLoop(); }, 300);
+      // Brief delay for popup to update UI
+      setTimeout(() => { sendLoop(); }, 200);
+    });
   });
 
-  // ────────────────────────────────────────────────────────
-  // ── INIT ────────────────────────────────────────────────
-  // ────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────────
+  // ── INIT ───────────────────────────────────────────
+  // ────────────────────────────────────────────────────
   (async () => {
-    LOG('Content script initialized');
+    LOG('Content script v3 initialized on', window.location.href);
 
-    // Check for pending operation (from URL navigation by previous instance)
+    // Check for pending operation from previous script instance
+    // (after URL navigation page reload)
     const pendingHandled = await handlePendingOp();
     if (pendingHandled) {
-      LOG('Handled pending operation, send loop started');
+      LOG('Pending operation handled, send loop running');
     } else {
-      LOG('No pending operation, waiting for wbs_start message');
+      LOG('No pending operation. Waiting for wbs_start message.');
     }
 
-    // Also check media (in case it was stored by popup)
-    chrome.storage.local.get(STORE.media, (d) => {
-      if (d[STORE.media]) {
-        LOG('Media found in storage, size:', d[STORE.media].length);
-      }
+    // Check media
+    chrome.storage.local.get(SK.media, (d) => {
+      if (d[SK.media]) LOG('Media found in storage, size:', d[SK.media].length);
     });
   })();
 

@@ -3,472 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WhatsApp Bulk Sender Pro</title>
+  <title>WhatsApp Bulk Sender</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════════════════════
-       HEADER
-       ═══════════════════════════════════════════════════════ -->
-  <div class="header">
-    <div class="header-icon">
-      <svg viewBox="0 0 24 24" width="26" height="26">
-        <path d="M17.15 1.55c-.56.31-1.14.66-1.73 1.05-.62.43-1.29.89-1.96 1.37-.67.48-1.34.97-1.98 1.48-.64.5-1.24 1.03-1.7 1.56-.46.53-.77 1.1-.93 1.68-.17.58-.2 1.17-.13 1.76.07.59.27 1.15.57 1.65.3.5.66.96 1.07 1.38.4.43.86.8 1.37 1.11.51.32 1.06.59 1.62.77.57.18 1.15.28 1.74.29.59.02 1.18-.04 1.76-.22.58-.18 1.1-.5 1.53-.92.43-.42.77-.91 1.01-1.44.23-.53.35-1.1.34-1.66-.01-.56-.18-1.11-.45-1.6-.27-.49-.62-.94-.99-1.33-.37-.39-.77-.75-1.2-.99-.43-.24-.88-.43-1.33-.54-.45-.12-.92-.17-1.38-.14-.46.03-.91.15-1.32.35-.41.2-.77.48-1.05.8-.28.32-.47.68-.54 1.05-.07.37-.03.74.09 1.09.12.35.33.68.6 1.01.27.33.62.62.99.86.37.24.78.43 1.2.56.42.13.86.17 1.3.14.44-.02.88-.13 1.28-.34.4-.21.75-.5 1.02-.82.27-.32.44-.69.51-1.09.07-.4.01-.81-.15-1.18-.16-.37-.42-.7-.75-.96s-.7-.48-1.08-.63c-.38-.15-.77-.24-1.16-.28-.39-.03-.78-.01-1.16.05-.38.07-.74.21-1.06.4-.32.19-.59.43-.81.7-.22.27-.34.57-.38.89-.04.32.01.65.1.97.09.32.26.63.49.91s.54.5.86.71c.32.21.67.37 1.03.49.36.12.73.19 1.1.22.37.03.74.01 1.1.03z" fill="#25D366"/>
-      </svg>
+  <!-- ═══ HEADER ═══ -->
+  <header class="app-header">
+    <div class="app-logo">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M17.15 1.55c-.56.31-1.14.66-1.73 1.05-.62.43-1.29.89-1.96 1.37-.67.48-1.34.97-1.98 1.48-.64.5-1.24 1.03-1.7 1.56-.46.53-.77 1.1-.93 1.68-.17.58-.2 1.17-.13 1.76.07.59.27 1.15.57 1.65.3.5.66.96 1.07 1.38.4.43.86.8 1.37 1.11.51.32 1.06.59 1.62.77.57.18 1.15.28 1.74.29.59.02 1.18-.04 1.76-.22.58-.18 1.1-.5 1.53-.92.43-.42.77-.91 1.01-1.44.23-.53.35-1.1.34-1.66-.01-.56-.18-1.11-.45-1.6-.27-.49-.62-.94-.99-1.33-.37-.39-.77-.75-1.2-.99-.43-.24-.88-.43-1.33-.54-.45-.12-.92-.17-1.38-.14-.46.03-.91.15-1.32.35-.41.2-.77.48-1.05.8-.28.32-.47.68-.54 1.05-.07.37-.03.74.09 1.09.12.35.33.68.6 1.01.27.33.62.62.99.86.37.24.78.43 1.2.56.42.13.86.17 1.3.14.44-.02.88-.13 1.28-.34.4-.21.75-.5 1.02-.82.27-.32.44-.69.51-1.09.07-.4.01-.81-.15-1.18-.16-.37-.42-.7-.75-.96s-.7-.48-1.08-.63c-.38-.15-.77-.24-1.16-.28-.39-.03-.78-.01-1.16.05-.38.07-.74.21-1.06.4-.32.19-.59.43-.81.7-.22.27-.34.57-.38.89-.04.32.01.65.1.97.09.32.26.63.49.91s.54.5.86.71c.32.21.67.37 1.03.49.36.12.73.19 1.1.22.37.03.74.01 1.1.03z" fill="#25D366"/></svg>
     </div>
-    <div class="header-text">
-      <h1>Bulk Sender Pro</h1>
-      <p class="header-sub">WhatsApp Web · v2.0 · Personal Use</p>
+    <div class="app-title">
+      <h1>Bulk Sender</h1>
+      <p class="app-sub">WhatsApp Web · v3.0</p>
     </div>
-    <div class="header-badge" id="tab-watchdog" title="WhatsApp Web tab status">
-      <span class="badge-dot" id="watchdog-dot"></span>
-      <span id="watchdog-text">Checking…</span>
+    <div class="status-badge" id="statusBadge" title="WhatsApp Web connection status">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Checking…</span>
     </div>
-  </div>
+  </header>
 
-  <!-- ═══════════════════════════════════════════════════════
-       TAB BAR
-       ═══════════════════════════════════════════════════════ -->
-  <div class="tab-bar">
+  <!-- ═══ TAB BAR ═══ -->
+  <nav class="tab-bar" id="tabBar">
     <button class="tab-btn active" data-tab="contacts">
-      <span class="tab-icon">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="3" width="18" height="18" rx="2"/>
-          <line x1="3" y1="9" x2="21" y2="9"/>
-          <line x1="9" y1="3" x2="9" y2="21"/>
-        </svg>
-      </span>
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
       Contacts
     </button>
     <button class="tab-btn" data-tab="message">
-      <span class="tab-icon">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-        </svg>
-      </span>
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       Message
     </button>
     <button class="tab-btn" data-tab="media">
-      <span class="tab-icon">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="3" width="18" height="18" rx="2"/>
-          <circle cx="8.5" cy="8.5" r="1.5"/>
-          <path d="M21 15l-5-5L5 21"/>
-        </svg>
-      </span>
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><path d="M21 15l-5-5L5 21"/></svg>
       Media
     </button>
     <button class="tab-btn" data-tab="send">
-      <span class="tab-icon">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="22" y1="2" x2="11" y2="13"/>
-          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-        </svg>
-      </span>
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       Send
     </button>
-  </div>
+  </nav>
 
-  <!-- ═══════════════════════════════════════════════════════
-       PANEL: CONTACTS
-       ═══════════════════════════════════════════════════════ -->
-  <div class="panel" id="panel-contacts">
-
-    <!-- Import row -->
-    <div class="import-row">
-      <div class="import-methods">
-        <button id="btn-add-row" class="btn-ghost" title="Add one empty row">
-          <span class="ic">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5">
-              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-            </svg>
-          </span>
-          Add Row
-        </button>
-        <label class="btn-ghost btn-upload" title="Upload CSV file">
-          <span class="ic">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-          </span>
-          Upload CSV
-          <input type="file" id="csv-file-input" accept=".csv,.tsv,.txt" hidden />
-        </label>
-        <button id="btn-clear-contacts" class="btn-ghost btn-warn" title="Remove all contacts">
-          <span class="ic">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-            </svg>
-          </span>
-          Clear All
-        </button>
-      </div>
-      <p class="import-hint">Paste CSV below, drag a <code>.csv</code> file onto this area, or add rows manually.</p>
+  <!-- ═══ PANEL: CONTACTS ═══ -->
+  <section class="panel" id="panelContacts">
+    <div class="panel-head">
+      <h2>Contacts</h2>
+      <p class="panel-hint">Add contacts manually or import a CSV file</p>
     </div>
 
-    <!-- CSV paste / drop zone -->
-    <div id="csv-zone" class="csv-zone">
-      <textarea id="csv-text" class="csv-text" placeholder="phone,name,greetings,company,custom&#10;+919876543210,Amir,Good morning,Acme Corp,Welcome to our service!&#10;+919876543211,Sara,Hi there,TechInc,Enjoy your trial!"></textarea>
+    <div class="toolbar">
+      <button id="btnAddRow" class="tb-btn" title="Add an empty row">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Row
+      </button>
+      <label class="tb-btn tb-upload" title="Upload CSV file">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload CSV
+        <input type="file" id="csvFileInput" accept=".csv,.tsv,.txt" hidden />
+      </label>
+      <button id="btnClearAll" class="tb-btn tb-warn" title="Remove all contacts">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        Clear All
+      </button>
+      <div class="toolbar-spacer"></div>
+      <span class="contact-count" id="contactCount">0 contacts</span>
+    </div>
+
+    <div class="csv-zone" id="csvZone">
+      <textarea id="csvText" class="csv-text" placeholder="Paste CSV here — first row = headers (optional)&#10;phone,name,greetings,company,custom&#10;+919876543210,Amir,Good morning,Acme Corp,Welcome!&#10;+919876543211,Sara,Hi,TechInc,Your trial starts today."></textarea>
       <div class="csv-actions">
-        <button id="btn-import-csv" class="btn-ghost">
-          <span class="ic">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </span>
+        <button id="btnImportCsv" class="tb-btn">
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
           Import CSV
         </button>
-        <span class="csv-sep">·</span>
-        <span class="csv-format-hint">Format: <code>phone,name,greetings,company,custom</code></span>
+        <span class="csv-note">or press <kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>
       </div>
     </div>
 
-    <!-- Contact table -->
     <div class="table-wrap">
-      <div class="table-header">
-        <div class="th th-no">#</div>
-        <div class="th th-phone">Phone <span class="req">*</span></div>
-        <div class="th">Name</div>
-        <div class="th">Greetings</div>
-        <div class="th">Company</div>
-        <div class="th th-custom">Custom Msg <span class="opt">(overrides template)</span></div>
-        <div class="th th-del"></div>
+      <div class="table-head-row">
+        <span class="th th-num">#</span>
+        <span class="th th-phone">Phone <span class="req">*</span></span>
+        <span class="th th-name">Name</span>
+        <span class="th th-greet">Greetings</span>
+        <span class="th th-company">Company</span>
+        <span class="th th-custom">Custom Msg <span class="opt">(overrides template)</span></span>
+        <span class="th th-del"></span>
       </div>
-      <div id="contact-tbody" class="contact-tbody"></div>
-      <div id="contact-empty" class="contact-empty">
+      <div id="contactBody" class="contact-body"></div>
+      <div id="contactEmpty" class="contact-empty">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <p>No contacts yet. Add rows above or paste a CSV.</p>
       </div>
     </div>
 
-    <!-- Deduplication bar -->
-    <div id="dedup-bar" class="dedup-bar hidden">
-      <div class="dedup-info">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-        <span><strong>2 duplicates</strong> found and removed · <strong>12 unique</strong> contacts remain</span>
-      </div>
-      <button id="btn-uncheck-dedup" class="btn-link">Undo</button>
+    <div id="dedupNotice" class="dedup-notice hidden">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="dedupMsg"></span>
+      <button id="btnUndoDedup" class="link-btn">Undo</button>
     </div>
 
-    <!-- Stats -->
-    <div class="contacts-stats" id="contacts-stats">
-      <span><strong id="stat-total">0</strong> total</span>
+    <div class="stats-row" id="statsRow">
+      <span class="stat"><strong id="statTotal">0</strong> total</span>
       <span class="stat-sep">·</span>
-      <span><strong id="stat-with-phone">0</strong> with phone</span>
+      <span class="stat"><strong id="statWithPhone">0</strong> with phone</span>
       <span class="stat-sep">·</span>
-      <span><strong id="stat-duplicates">0</strong> duplicates</span>
-      <span class="stat-sep">·</span>
-      <span id="stat-ready" class="stat-ready hidden">✅ <span id="stat-ready-count">0</span> ready to send</span>
+      <span class="stat" id="statReadyStat"><strong id="statReady">0</strong> ready</span>
     </div>
-  </div>
+  </section>
 
-  <!-- ═══════════════════════════════════════════════════════
-       PANEL: MESSAGE
-       ═══════════════════════════════════════════════════════ -->
-  <div class="panel hidden" id="panel-message">
+  <!-- ═══ PANEL: MESSAGE ═══ -->
+  <section class="panel hidden" id="panelMessage">
+    <div class="panel-head">
+      <h2>Message Template</h2>
+      <p class="panel-hint">Use <code>{name}</code> or <code>[phone]</code> — resolved per contact</p>
+    </div>
 
-    <div class="section-block">
-      <div class="section-label">
-        <label>Message Template</label>
-        <span class="template-hint">Use <code>{name}</code> or <code>[phone]</code> — they auto-resolve per contact</span>
-      </div>
-      <textarea id="msg-template" class="template-editor" placeholder="Hi {name}! {greetings} from [company].&#10;&#10;Your registered phone: {phone}&#10;&#10;{custom}&#10;&#10;Best regards,&#10;The Team"></textarea>
-      <div class="var-highlight-row" id="var-highlight">
-        <span class="vhl-label">Detected variables:</span>
-        <span id="var-list" class="var-list">—</span>
+    <div class="template-section">
+      <textarea id="msgTemplate" class="template-text" placeholder="Hi {name}!&#10;{greetings} from {company}.&#10;&#10;Your phone: {phone}&#10;&#10;{custom}&#10;&#10;Best regards,&#10;The Team"></textarea>
+      <div class="var-row" id="varRow">
+        <span class="var-label">Detected:</span>
+        <span id="varChips"><span class="no-vars">Type a template to see variables</span></span>
       </div>
     </div>
 
-    <!-- Greeting presets -->
-    <div class="section-block">
-      <div class="section-label">
-        <label>Greeting Presets</label>
-        <span class="greet-hint">Click to append to template</span>
-      </div>
-      <div class="greet-grid">
-        <button class="greet-btn" data-greet="Hello">Hello</button>
-        <button class="greet-btn" data-greet="Good morning">Good morning</button>
-        <button class="greet-btn" data-greet="Good afternoon">Good afternoon</button>
-        <button class="greet-btn" data-greet="Good evening">Good evening</button>
-        <button class="greet-btn" data-greet="Hi there">Hi there</button>
-        <button class="greet-btn" data-greet="Hey">Hey</button>
-        <button class="greet-btn" data-greet="Welcome">Welcome</button>
-        <button class="greet-btn" data-greet="Happy holidays">Happy holidays</button>
+    <div class="presets-section">
+      <div class="presets-label">Greeting Presets <span class="presets-hint">click to append</span></div>
+      <div class="presets-grid" id="presetsGrid"></div>
+    </div>
+
+    <div class="preview-section">
+      <div class="preview-label">Live Preview <span class="opt">(first contact with data)</span></div>
+      <div id="livePreview" class="preview-box">
+        <p class="preview-empty">Add contacts and type a template to see a preview here.</p>
       </div>
     </div>
 
-    <!-- Live preview for first contact -->
-    <div class="section-block" id="preview-block">
-      <div class="section-label">
-        <label>Preview <span class="opt">(first contact with data)</span></label>
-        <span class="preview-hint">Variables are highlighted in <span class="hl-green">green</span></span>
-      </div>
-      <div id="live-preview" class="live-preview">
-        <p class="preview-placeholder">Add contacts in the Contacts tab and type a template to see a preview here.</p>
-      </div>
+    <div class="var-ref">
+      <div class="var-ref-title">Available Variables</div>
+      <div class="var-ref-grid" id="varRefGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══ PANEL: MEDIA ═══ -->
+  <section class="panel hidden" id="panelMedia">
+    <div class="panel-head">
+      <h2>Image Attachment</h2>
+      <p class="panel-hint">One image sent with every message (max 5 MB)</p>
     </div>
 
-    <!-- Variable reference -->
-    <div class="section-block">
-      <div class="section-label"><span>Available Variables</span></div>
-      <div class="var-ref-grid">
-        <div class="var-ref-item">
-          <code class="vr-code">{name}</code> <span class="vr-eq">or</span> <code class="vr-code">[name]</code>
-          <span class="vr-desc">Contact's name</span>
-        </div>
-        <div class="var-ref-item">
-          <code class="vr-code">{phone}</code> <span class="vr-eq">or</span> <code class="vr-code">[phone]</code>
-          <span class="vr-desc">Phone number (normalized)</span>
-        </div>
-        <div class="var-ref-item">
-          <code class="vr-code">{greetings}</code> <span class="vr-eq">or</span> <code class="vr-code">[greetings]</code>
-          <span class="vr-desc">Greetings column value</span>
-        </div>
-        <div class="var-ref-item">
-          <code class="vr-code">{company}</code> <span class="vr-eq">or</span> <code class="vr-code">[company]</code>
-          <span class="vr-desc">Company column value</span>
-        </div>
-        <div class="var-ref-item">
-          <code class="vr-code">{custom}</code> <span class="vr-eq">or</span> <code class="vr-code">[custom]</code>
-          <span class="vr-desc">Custom column / override</span>
-        </div>
+    <div id="mediaDropZone" class="media-zone">
+      <div id="mediaEmpty" class="media-empty">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><path d="M21 15l-5-5L5 21"/></svg>
+        <p>No image selected</p>
+        <span>Click "Choose Image" or drag &amp; drop a PNG / JPG / WebP file</span>
       </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════
-       PANEL: MEDIA
-       ═══════════════════════════════════════════════════════ -->
-  <div class="panel hidden" id="panel-media">
-
-    <div class="section-block">
-      <div class="section-label">
-        <label>Image Attachment</label>
-        <span class="media-hint">One image sent with every message</span>
-      </div>
-      <div id="media-area" class="media-area">
-        <div id="media-empty" class="media-empty">
-          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" class="media-icon">
-            <rect x="3" y="3" width="18" height="18" rx="2"/>
-            <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/>
-            <path d="M21 15l-5-5L5 21"/>
-          </svg>
-          <p><strong>No image selected</strong></p>
-          <span>Click "Choose Image" or drag &amp; drop a <code>.png</code> / <code>.jpg</code> / <code>.webp</code> file here</span>
+      <div id="mediaPreview" class="media-preview hidden">
+        <img id="mediaImg" src="" alt="Attached image" />
+        <div class="media-meta">
+          <span id="mediaName" class="media-name"></span>
+          <span id="mediaSize" class="media-size"></span>
         </div>
-        <div id="media-preview" class="media-preview hidden">
-          <img id="media-img" src="" alt="Attached image preview" />
-          <div class="media-preview-meta">
-            <span id="media-name" class="media-name"></span>
-            <span id="media-size" class="media-size"></span>
-          </div>
-          <button id="btn-remove-media" class="btn-link btn-remove-media">Remove</button>
-        </div>
-        <input type="file" id="media-file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+        <button id="btnRemoveMedia" class="link-btn link-red">Remove</button>
       </div>
-      <div class="media-actions">
-        <label class="btn-ghost btn-upload">
-          <span class="ic">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-          </span>
-          Choose Image
-          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
-        </label>
-        <span class="media-limit">Max 5 MB · WhatsApp may compress large images</span>
-      </div>
+      <input type="file" id="mediaFileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
     </div>
 
-    <div class="section-block">
-      <div class="section-label"><span>How It Works</span></div>
-      <div class="how-grid">
-        <div class="how-step">
-          <div class="how-num">1</div>
-          <div><strong>Upload</strong> your image in this panel</div>
-        </div>
+    <div class="media-actions">
+      <label class="tb-btn tb-upload">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Choose Image
+        <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+      </label>
+      <span class="media-note">Max 5 MB — WhatsApp may compress larger images</span>
+    </div>
+
+    <div class="how-section">
+      <div class="how-title">How It Works</div>
+      <div class="how-steps">
+        <div class="how-step"><span class="how-num">1</span><div>Upload your image in this panel</div></div>
         <div class="how-arrow">→</div>
-        <div class="how-step">
-          <div class="how-num">2</div>
-          <div>Image is stored locally as base64 in <strong>chrome.storage</strong></div>
-        </div>
+        <div class="how-step"><span class="how-num">2</span><div>Stored locally as base64 in your browser</div></div>
         <div class="how-arrow">→</div>
-        <div class="how-step">
-          <div class="how-num">3</div>
-          <div>When you click Send, the content script injects the image into WhatsApp Web's attach dialog via DOM</div>
-        </div>
+        <div class="how-step"><span class="how-num">3</span><div>When sending, content script opens WhatsApp Web's attach dialog</div></div>
         <div class="how-arrow">→</div>
-        <div class="how-step">
-          <div class="how-num">4</div>
-          <div>WhatsApp uploads it, shows the preview, then your message is typed and sent</div>
-        </div>
+        <div class="how-step"><span class="how-num">4</span><div>Image uploads, preview appears, then your message is sent</div></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ═══════════════════════════════════════════════════════
-       PANEL: SEND
-       ═══════════════════════════════════════════════════════ -->
-  <div class="panel hidden" id="panel-send">
+  <!-- ═══ PANEL: SEND ═══ -->
+  <section class="panel hidden" id="panelSend">
+    <div class="panel-head">
+      <h2>Send</h2>
+      <p class="panel-hint">Open WhatsApp Web tab before clicking Start Sending</p>
+    </div>
 
-    <!-- Mode selector -->
-    <div class="section-block">
-      <div class="section-label">Send Mode</div>
-      <div class="mode-toggle" id="mode-toggle">
+    <div class="mode-section">
+      <div class="mode-label">Send Mode</div>
+      <div class="mode-toggle" id="modeToggle">
         <button class="mode-btn active" data-mode="sendall">
-          <span class="mode-ic">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-              <polyline points="22 4 12 14.01 9 11.01"/>
-            </svg>
-          </span>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           Send All
         </button>
         <button class="mode-btn" data-mode="test">
-          <span class="mode-ic">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="8" x2="12" y2="12"/>
-              <line x1="12" y1="16" x2="12.01" y2="16"/>
-            </svg>
-          </span>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           Test / Preview
         </button>
       </div>
     </div>
 
-    <!-- Test mode: limit + show all -->
-    <div id="test-mode-controls" class="section-block">
-      <div class="section-label">
-        <label>Test: Send to first</label>
-        <span class="test-hint">Review the preview below before switching to Send All</span>
+    <div id="testPanel" class="test-panel">
+      <div class="test-head">
+        <div class="test-label">Preview — First <input type="number" id="testLimitInput" value="3" min="1" max="999" class="test-limit-input" /> contacts</div>
+        <span class="test-hint">Review before switching to Send All</span>
       </div>
-      <div class="test-limit-row">
-        <input type="number" id="test-limit" min="1" max="999" value="3" class="test-limit-input" />
-        <span class="test-limit-unit">contacts only</span>
-      </div>
-      <div id="test-preview-list" class="test-preview-list"></div>
+      <div id="testPreviewList" class="test-list"></div>
     </div>
 
-    <!-- Send mode: summary -->
-    <div id="send-mode-summary" class="section-block hidden">
-      <div class="section-label">
-        <label>Send Summary</label>
-        <span class="summary-hint">Review before clicking Start Sending</span>
-      </div>
-      <div class="summary-grid" id="summary-grid">
-        <div class="sum-item">
-          <div class="sum-num" id="sum-contacts">0</div>
-          <div class="sum-label">Contacts</div>
-        </div>
-        <div class="sum-item">
-          <div class="sum-num" id="sum-with-media">0</div>
-          <div class="sum-label">With image</div>
-        </div>
-        <div class="sum-item">
-          <div class="sum-num" id="sum-vars">0</div>
-          <div class="sum-label">Variables used</div>
-        </div>
-        <div class="sum-item">
-          <div class="sum-num" id="sum-delay">0s</div>
-          <div class="sum-label">Delay (base)</div>
-        </div>
+    <div id="sendSummary" class="send-summary hidden">
+      <div class="sum-grid">
+        <div class="sum-card"><div class="sum-num" id="sumContacts">0</div><div class="sum-lab">Contacts</div></div>
+        <div class="sum-card"><div class="sum-num" id="sumMedia">0</div><div class="sum-lab">With Image</div></div>
+        <div class="sum-card"><div class="sum-num" id="sumVars">0</div><div class="sum-lab">Variables</div></div>
+        <div class="sum-card"><div class="sum-num" id="sumDelay">3s</div><div class="sum-lab">Delay (base)</div></div>
       </div>
     </div>
 
-    <!-- Delay -->
-    <div class="section-block">
-      <div class="section-label">
-        <label>Delay Between Messages</label>
-        <span id="delay-display" class="delay-val">3 s</span>
+    <div class="delay-section">
+      <div class="delay-row">
+        <label class="delay-label">Delay Between Messages</label>
+        <span class="delay-val" id="delayVal">3 s</span>
       </div>
-      <input type="range" id="delay-slider" min="1" max="15" step="1" value="3" class="delay-slider" />
-      <div class="slider-range-labels">
+      <input type="range" id="delayRange" min="1" max="15" step="1" value="3" class="delay-range" />
+      <div class="delay-rail">
         <span>1 s</span>
-        <span class="slider-jitter-hint">+ random jitter (±20%)</span>
+        <span class="delay-jitter">+ random jitter (±20%) per message</span>
         <span>15 s</span>
       </div>
     </div>
 
-    <!-- Action buttons -->
-    <div class="section-block action-block">
-      <button id="btn-start-send" class="btn-primary">
-        <span class="btn-ic">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-          </svg>
-        </span>
+    <div class="action-section">
+      <button id="btnStartSend" class="btn-primary">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         <span>Start Sending</span>
       </button>
-      <button id="btn-cancel" class="btn-secondary" disabled>
-        <span class="btn-ic">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <path d="M6 6h12v12H6z"/>
-          </svg>
-        </span>
+      <button id="btnCancel" class="btn-secondary" disabled>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 6h12v12H6z"/></svg>
         Cancel
       </button>
     </div>
 
-    <!-- Progress -->
-    <div id="progress-area" class="progress-area hidden">
-      <div class="progress-status-row">
-        <span id="progress-status" class="progress-status">Initializing…</span>
-        <span id="progress-percentage" class="progress-pct">0%</span>
+    <div id="progressArea" class="progress-area hidden">
+      <div class="prog-head">
+        <span id="progStatus" class="prog-status">Starting…</span>
+        <span id="progPct" class="prog-pct">0%</span>
       </div>
-      <div class="progress-track">
-        <div id="progress-fill" class="progress-fill"></div>
+      <div class="prog-track">
+        <div id="progFill" class="prog-fill"></div>
       </div>
-      <div class="progress-stats-row">
-        <span id="progress-current">0 / 0</span>
-        <span id="progress-success" class="progress-ok">✓ 0 sent</span>
-        <span id="progress-failed" class="progress-err hidden">✗ 0 failed</span>
+      <div class="prog-foot">
+        <span id="progCount">0 / 0</span>
+        <span id="progOk" class="prog-ok">✓ 0 sent</span>
+        <span id="progFail" class="prog-err hidden">✗ 0 failed</span>
       </div>
-      <div id="progress-current-contact" class="progress-contact">
-        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-          <circle cx="12" cy="7" r="4"/>
-        </svg>
-        <span id="progress-contact-name">—</span>
+      <div id="progContact" class="prog-contact">
+        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="progContactName">—</span>
       </div>
     </div>
 
-    <!-- Completion log -->
-    <div id="completion-log" class="completion-log hidden">
-      <div class="log-header">
+    <div id="logPanel" class="log-panel hidden">
+      <div class="log-head">
         <h3>Send Complete</h3>
-        <button id="btn-copy-log" class="btn-link">Copy Log</button>
-        <button id="btn-close-log" class="btn-link">Close</button>
+        <div class="log-head-actions">
+          <button id="btnCopyLog" class="link-btn">Copy Log</button>
+          <button id="btnCloseLog" class="link-btn">Close</button>
+        </div>
       </div>
-      <div class="log-stats-grid" id="log-stats-grid"></div>
-      <div class="log-entries" id="log-entries"></div>
+      <div class="log-stats" id="logStats"></div>
+      <div class="log-entries" id="logEntries"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- ═══════════════════════════════════════════════════════
-       FOOTER
-       ═══════════════════════════════════════════════════════ -->
-  <div class="footer">
-    <div class="footer-row">
-      <span class="footer-warn">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <line x1="12" y1="8" x2="12" y2="12"/>
-          <line x1="12" y1="16" x2="12.01" y2="16"/>
-        </svg>
-        WhatsApp automation may violate their Terms of Service. Use responsibly.
-      </span>
+  <footer class="app-footer">
+    <div class="footer-warn">
+      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>Automation may violate WhatsApp ToS. Use responsibly for personal, consensual messaging only.</span>
     </div>
-    <div class="footer-row footer-hint">
-      <span>💡 Pin the WhatsApp Web tab before sending · Read the <a href="#" id="footer-readme">README</a> for details</span>
+    <div class="footer-hint">
+      💡 Pin the WhatsApp Web tab before sending · See
+      <a href="https://github.com/superfastquizfun-bit/TA/tree/arena/3edb8c07-ta/whatsapp-bulk-sender" target="_blank" rel="noopener">README</a>
     </div>
-  </div>
+  </footer>
 
   <script src="popup.js"></script>
 </body>

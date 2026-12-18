@@ -1,154 +1,50 @@
-# WhatsApp Bulk Sender Pro
+# WhatsApp Bulk Sender v3
 
-A feature-rich browser extension for `web.whatsapp.com` that sends custom messages with variables, media attachments, and contact management — fully offline, no WhatsApp contacts needed.
+A modern browser extension for `web.whatsapp.com` that sends bulk messages with variable templates, media attachments, CSV import, and contact management. Fully offline.
 
-**Version:** 2.1.0  
+**Version:** 3.0.0  
 **Manifest:** V3 (Chrome/Edge/Brave/Chromium)
 
 ---
 
 ## ⚠️ Disclaimer
 
-Automating WhatsApp Web may violate WhatsApp's Terms of Service. Use only for personal, consensual messaging at a reasonable pace. The developer assumes no responsibility for account restrictions or bans.
+Automating WhatsApp Web may violate WhatsApp's Terms of Service. Use only for personal, consensual messaging. The developer assumes no responsibility for account restrictions or bans.
 
 ---
 
-## What's New in v2.1
+## What's New in v3
 
-**URL-based chat opening** — the extension now opens chats by navigating WhatsApp Web to `https://web.whatsapp.com/?phone=NUMBER&text=MESSAGE`. This works **without needing numbers saved as WhatsApp contacts**. The previous sidebar-search fallback is still there as a backup.
-
----
-
-## Features
-
-| Feature | Description |
-|---|---|
-| **URL-based chat open** | Opens any phone number's chat via `?phone=` URL — no saved contact needed |
-| **"Open chat" button auto-click** | Detects and clicks WhatsApp Web's intermediate "Open" button programmatically |
-| **Sidebar search fallback** | If URL method fails, falls back to sidebar search (needs saved contact) |
-| **Contact table** | Add contacts manually row-by-row with inline editing (double-click to edit) |
-| **CSV import** | Paste CSV text or drag-and-drop a `.csv` file — auto-detects headers |
-| **Dual variable syntax** | Both `{name}` and `[name]` styles supported in templates |
-| **5 variables** | `{name}`, `{phone}`, `{greetings}`, `{company}`, `{custom}` |
-| **Per-contact override** | Each contact row has a `Custom Msg` column that overrides the template |
-| **Image attachment** | Upload PNG/JPG/WebP/GIF — sent with every message via WhatsApp Web attach dialog |
-| **Auto-dedup** | Normalizes phone numbers and removes duplicates; shows count in UI |
-| **Test / Preview mode** | See all resolved messages before sending |
-| **Send limit** | Send to first N contacts as a dry-run safety check |
-| **Random jitter** | ±20% random delay added to base delay to appear human |
-| **Live preview** | Template variables highlighted in green; updates as you type |
-| **Variable chips** | Detected variables shown as chips below the template editor |
-| **Greeting presets** | 8 quick-insert greeting buttons |
-| **Send stats** | Success / failed / skipped counts + per-contact completion log |
-| **Tab watchdog** | Header badge shows WhatsApp Web tab status (green dot = tab open) |
-| **Cancel anytime** | Cancel button + storage-based cancel (works even if popup closed) |
-| **Persistent state** | Contacts saved to `chrome.storage.local` — survive popup close |
+- **Complete UI redesign** — clean dark theme, 4-tab interface (Contacts · Message · Media · Send)
+- **Fixed URL navigation state bug** — v2 had a critical bug where `window.location.replace()` destroyed the content script with no state recovery. v3 uses `chrome.storage`-based state transfer so the send loop resumes correctly after page reload
+- **Robust "Open chat" button detection** — three detection strategies + three click strategies
+- **Proper fallback chain** — URL method → "Open chat" button click → sidebar search fallback → history.back() to reset state
+- **Improved sidebar search** — more selector fallbacks, more robust type-in logic
+- **Better error handling and console logging** — every step is logged with `[WBS]` prefix
 
 ---
 
-## File Structure
+## Files
 
 ```
-whatsapp-bulk-sender-pro/
-├── manifest.json      ← Extension config (MV3)
-├── popup.html         ← 4-tab popup UI (Contacts · Message · Media · Send)
-├── popup.css          ← Full dark-theme stylesheet (1,290 lines)
-├── popup.js           ← Popup controller (1,223 lines)
-├── content.js         ← DOM automation + URL-based chat opening (740 lines)
-└── README.md          ← This file
+whatsapp-bulk-sender/
+├── manifest.json      ← MV3 manifest (correct permissions)
+├── popup.html         ← 4-tab modern dark-theme UI
+├── popup.css          ← 285-line clean stylesheet
+├── popup.js           ← 990-line popup controller
+├── content.js         ← 1155-line content script + URL nav state fix
+└── README.md          ← this file
 ```
-
----
-
-## How the URL-Based Chat Opening Works
-
-### The Problem It Solves
-
-Before v2.1, the extension relied on WhatsApp Web's sidebar search to find contacts. This required each phone number to be **already saved as a WhatsApp contact** — a major limitation.
-
-### The Solution: `?phone=` URL Redirect
-
-The content script now navigates WhatsApp Web to:
-
-```
-https://web.whatsapp.com/?phone=919876543210&text=Hello%20there
-```
-
-WhatsApp Web reacts to this URL in one of two ways:
-
-1. **Number is a WhatsApp contact** → chat opens directly (no intermediate screen)
-2. **Number is NOT a WhatsApp contact** → WhatsApp Web shows an "Open chat" / "Start chat" button before opening the chat
-
-The extension handles both cases:
-
-```
-popup (popup.js)
-  │
-  │  chrome.runtime.sendMessage({ type:'wbs_start', contacts, template, ... })
-  ▼
-content script (content.js)
-  │
-  │  For each contact:
-  │    1. Resolve template → msg (per-contact message)
-  │    2. Build URL: https://web.whatsapp.com/?phone=<digits>&text=<encoded_msg>
-  │    3. window.location.replace(url)  ← navigates WhatsApp Web
-  │    4. Wait 5–12s for either:
-  │         a) Chat panel opens → proceed to send
-  │         b) "Open chat" button appears → click it programmatically
-  │    5. If (a) or (b) succeeds → send message
-  │    6. If both fail → fallback to sidebar search (needs saved contact)
-  │
-  ▼
-Popup receives progress updates in real time
-```
-
-### URL Format Details
-
-| Parameter | Value | Notes |
-|---|---|---|
-| `phone` | `919876543210` (no `+`, just digits) | WhatsApp Web expects plain digits |
-| `text` | `Hello%20there` (URL-encoded) | Pre-fills the message input |
-
-**Example URLs the extension generates:**
-```
-https://web.whatsapp.com/?phone=919876543210&text=Hi%20Amir%21%20Good%20morning
-https://web.whatsapp.com/?phone=12025551234&text=Your%20order%20has%20shipped
-```
-
-The `text` parameter is encoded with `encodeURIComponent()` and spaces are converted to `+` (WhatsApp Web's preferred format).
-
-### "Open Chat" Button Auto-Click
-
-When WhatsApp Web shows the intermediate "Open chat" / "Start chat" button for an unsaved number, the content script:
-
-1. **Detects** the button by scanning all visible buttons for text containing "open", "start chat", "chat with", or "new chat"
-2. **Clicks** it using one of three strategies (tried in order):
-   - `element.click()`
-   - `dispatchEvent(new MouseEvent('click'))`
-   - Full `mousedown → mouseup → click` event sequence with precise coordinates
-3. **Waits** for the chat to open after clicking
-4. **Sends** the message
-
-### Sidebar Search Fallback
-
-If the URL method doesn't succeed (e.g., WhatsApp Web requires manual confirmation in your region/version), the extension falls back to the sidebar search method:
-
-1. Opens the sidebar search box
-2. Types the phone number
-3. Presses Enter / clicks the first result
-4. Waits for the chat to open
-
-This requires the number to be saved as a WhatsApp contact.
 
 ---
 
 ## Installation
 
-### Chrome / Edge / Brave / Chromium
+### Chrome / Edge / Brave
 
 1. Open `chrome://extensions/`
-2. Enable **Developer mode** (top-right toggle)
-3. Click **Load unpacked** → select the `whatsapp-bulk-sender-pro/` folder
+2. Enable **Developer mode** (top-right)
+3. Click **Load unpacked** → select the `whatsapp-bulk-sender/` folder
 4. Pin the extension to the toolbar
 
 ### Firefox
@@ -161,38 +57,39 @@ Change `manifest_version` to `2` in `manifest.json` and replace `action` with `b
 
 ### Step 1 — Open WhatsApp Web
 
-Go to `https://web.whatsapp.com`, scan the QR code, and **keep that tab open**. The watchdog dot in the header shows green when WhatsApp Web is detected.
+Go to `https://web.whatsapp.com`, scan the QR code, and **keep the tab open and pinned**. The status badge in the extension header shows green when WhatsApp Web is detected.
 
 ### Step 2 — Open the Popup
 
-Click the extension icon. Four tabs: **Contacts · Message · Media · Send**.
+Click the extension icon. Four tabs:
+
+```
+┌─────────────────────────────────────┐
+│ 💚 Bulk Sender       ● WhatsApp Web │
+├─────────────────────────────────────┤
+│ [Contacts] [Message] [Media] [Send] │
+└─────────────────────────────────────┘
+```
 
 ### Tab 1 — Contacts
 
 **Add contacts 3 ways:**
 
-**A. Row-by-row:**
-- Click **Add Row** → new row appears
-- Double-click any cell to edit inline
-- Phone column is required (with international format: `+919876543210`)
+**A. Add Row** — click "Add Row" button. Double-click any cell (Name, Greetings, Company, Custom Msg) to edit inline.
 
-**B. CSV paste:**
+**B. CSV paste** — paste CSV text into the text area:
 ```
 phone,name,greetings,company,custom
-+919876543210,Amir,Good morning,Acme Corp,Welcome to the beta!
-+12025551234,Sarah,Hi there,TechInc,Your trial is extended.
++919876543210,Amir,Good morning,Acme Corp,Welcome!
++919876543211,Sara,Hi,TechInc,Your trial starts today.
 ```
-- Click **Import CSV** or press `Ctrl+Enter`
+First row auto-detected as header. Click "Import CSV" or press `Ctrl+Enter`.
 
-**C. CSV file:**
-- Click **Upload CSV** or drag a `.csv` file onto the CSV area
+**C. CSV file** — click "Upload CSV" or drag-and-drop a `.csv` file onto the CSV area.
 
-**Deduplication:**
-- Numbers are normalized: `+91 98765 43210` → `+919876543210`
-- Duplicates are detected, marked red, and removed from the send list
-- A bar at the bottom shows duplicate count with an **Undo** button
+**Phone format:** Use international format with `+` and country code. E.g. `+919876543210`, `+12025551234`, `+447911123456`. Spaces and dashes are auto-normalised.
 
-> **URL method note:** Since v2.1, you do NOT need to save numbers as WhatsApp contacts. The URL method opens any valid phone number's chat.
+**Deduplication:** Phone numbers are normalised and duplicates are detected. Duplicate rows are dimmed in red. A notice bar shows the count with an "Undo" button.
 
 ### Tab 2 — Message
 
@@ -210,42 +107,42 @@ Your phone: {phone}
 
 **Available variables:**
 
-| Variable | Source |
-|---|---|
-| `{name}` / `[name]` | Name column |
-| `{phone}` / `[phone]` | Phone column |
-| `{greetings}` / `[greetings]` | Greetings column |
-| `{company}` / `[company]` | Company column |
-| `{custom}` / `[custom]` | Custom column |
+| Variable | Source | Example |
+|---|---|---|
+| `{name}` or `[name]` | Name column | Amir |
+| `{phone}` or `[phone]` | Phone column | +919876543210 |
+| `{greetings}` or `[greetings]` | Greetings column | Good morning |
+| `{company}` or `[company]` | Company column | Acme Corp |
+| `{custom}` or `[custom]` | Custom column | Welcome! |
+
+**Per-contact custom override:** If a contact has text in the `Custom Msg` column, that text is sent instead of the template. The `{custom}` variable in the template is filled from the custom column only if no override exists.
 
 **Features:**
-- **Live preview** panel shows the resolved message for the first contact
-- Variables in preview are highlighted in green
+- **Live preview** panel shows the resolved message for the first contact with variables highlighted in green
 - **Variable chips** below the editor show all detected variables
-- **Greeting presets** (8 buttons) append greetings to the template
-- **Per-contact custom override**: if a contact has text in the `Custom Msg` column, that replaces the template entirely
+- **Greeting presets** — 8 buttons to append greetings to the template
+- **Variable reference** panel lists all variables with descriptions
 
 ### Tab 3 — Media
 
-- Click **Choose Image** or drag-and-drop a PNG/JPG/WebP/GIF file
+- Click "Choose Image" or drag-and-drop a PNG/JPG/WebP/GIF file
 - Max 5 MB (WhatsApp compresses larger images)
 - Image stored locally as base64 — sent with every message via WhatsApp Web's attach dialog
-- Click **Remove** to clear
+- Click "Remove" to clear
 
 ### Tab 4 — Send
 
 **Send Mode:**
 - **Send All** — sends to all valid contacts
-- **Test / Preview** — shows resolved messages for first N contacts, no sending
+- **Test / Preview** — shows resolved messages for first N contacts without sending
 
 **Test mode:**
-- Set limit (default 3)
-- Preview list shows phone, name, resolved message, and whether template or custom override is used
-- Review, then switch to Send All
+- Set limit (default 3) using the number input
+- Preview list shows phone, name, resolved message with variables highlighted, and whether template or custom override is used
 
 **Delay:**
-- Slider 1–15 seconds
-- ±20% random jitter added per message
+- Slider from 1 to 15 seconds
+- ±20% random jitter added per message for natural pattern
 
 **Start Sending:**
 1. Ensure WhatsApp Web tab is open (green dot in header)
@@ -255,80 +152,68 @@ Your phone: {phone}
 5. Current contact being processed is shown
 
 **Cancel:**
-- Click **Cancel** anytime
+- Click **Cancel** at any time
 - Works via `chrome.storage` — effective even if popup is closed
 
 **Completion Log:**
 - Shows after sending: Total / Sent ✓ / Failed ✗ / Skipped ⇢
 - Per-contact entries with phone, name, message snippet, status
-- **Copy Log** button copies to clipboard
+- Click **Copy Log** to copy to clipboard
 
 ---
 
-## Technical Details
+## How the URL Method Works (v3 fix)
 
-### Content Script Architecture
+### The Problem (v2)
 
-```
-sendLoop() per contact:
-  │
-  ├─ resolveForContact(template, contact)  → msg
-  ├─ openChatViaUrl(contact.phone, msg)     → chatOpen?
-  │   │
-  │   ├─ window.location.replace(
-  │   │     'https://web.whatsapp.com/?phone=919876543210&text=Hi%20there'
-  │   │   )
-  │   │
-  │   ├─ waitForChatOrOpenButton(12000):
-  │   │   ├─ chat_input visible? → return 'chat_open'
-  │   │   └─ 'Open' button visible? → return 'open_button'
-  │   │
-  │   └─ if 'open_button' → clickOpenChatButton() → waitForChatOpen(10000)
-  │
-  ├─ if !chatOpen → searchContact(phone)  (sidebar fallback)
-  │
-  └─ attachAndSendImage(mediaBase64, msg)  or  sendTextMessage(msg)
-```
+When the content script called `window.location.replace('https://web.whatsapp.com/?phone=...')`, the WhatsApp Web page reloaded and the content script was **destroyed**. The new script instance had no knowledge of the pending send operation. The Promise from the URL method call hung forever. The extension appeared to freeze.
 
-### URL Method vs. Sidebar Search: Success Rates
+### The Fix (v3)
 
-| Scenario | URL Method | Sidebar Search |
-|---|---|---|
-| Number is a WhatsApp contact | ✅ Opens directly | ✅ Opens via search |
-| Number is NOT a WhatsApp contact | ✅ Opens via "Open chat" button | ❌ Fails (not found) |
-| WhatsApp Web regional variant blocks auto-open | ⚠️ May need manual confirm | ❌ Fails |
-| Tab is not active during navigation | ⚠️ May be interrupted | ✅ Works if sidebar accessible |
-
-**In practice, the URL method covers the most cases.** The sidebar fallback catches edge cases.
-
-### Media Attachment Flow
-
-```
-Popup: FileReader → base64 → chrome.storage.local.set({wbs_media})
-  chrome.runtime.sendMessage({ type:'wbs_start', mediaBase64, ... })
-
-Content script:
-  dataURLToBlob(dataUrl) → Blob
-  new File([blob], 'image.png', {type})
-
-  attachButton.click()
-  mediaOption.click()        → Gallery selected
-  fileInput.files = DataTransfer().add(file)
-  fileInput.dispatchEvent('change')
-
-  waitFor(attachPreview visible)
-  msgInput.focus()
-  typeText(msgInput, message)
-  sendButton.click()
-```
-
-### Delay with Jitter
+Before navigating, the content script saves the full pending operation to `chrome.storage.local` as `wbs_pending_op`:
 
 ```javascript
-baseDelay   = sliderValue × 1000   // e.g. 3 → 3000ms
-jitter      = baseDelay × (0.8 + random() × 0.4)   // ±20%
-actualDelay = jitter
-// Example: base 3000ms → actual between 2400ms and 3600ms
+// Before navigation
+savePendingOp({
+  type: 'url_op',
+  phone: phone,
+  message: message,
+  index: currentIndex,
+  contacts: contacts,
+  template: template,
+  // ... full state
+});
+window.location.replace(url);
+// Script destroyed here
+```
+
+After the page reloads, the new content script instance checks `chrome.storage` for `wbs_pending_op` on init:
+
+```javascript
+// New script instance (after reload)
+const pending = await getPendingOp();
+if (pending) {
+  state = restoreState(pending);
+  urlMethodUsed = true;  // Don't try URL method again
+  sendLoop();             // Resume from currentIndex
+}
+```
+
+The new script instance detects the "Open chat" button (already visible from the URL load), clicks it, and sends the message.
+
+### Fallback Chain
+
+```
+For each contact:
+  1. If first contact and on main screen → try URL method
+     → page reloads → new script detects pending op
+     → new script detects "Open chat" button → clicks it → sends message
+  2. If URL method didn't work (or we're on the intermediate screen):
+     → detect and click "Open chat" button
+  3. If still no chat:
+     → if not on main screen: history.back() → waitForMainScreen()
+     → sidebar search fallback
+  4. If sidebar search fails: contact marked as failed
 ```
 
 ---
@@ -337,27 +222,41 @@ actualDelay = jitter
 
 | Problem | Solution |
 |---|---|
-| "Could not open chat for +91..." | URL method failed; sidebar search also failed. Number may not be reachable on WhatsApp. |
-| "Open chat" button not being clicked | WhatsApp Web may have changed its button text or DOM. Check console for errors. The fallback search is tried automatically. |
-| Chat opens but message not sent | Chat opened but the message input wasn't detected in time. Increase delay or check WhatsApp Web version. |
-| Images not attaching | File size >5 MB, unsupported format, or WhatsApp Web changed the file input selector. Try without media. |
-| Extension greyed out / not active | WhatsApp Web tab is not open or not authenticated. Check watchdog dot. |
-| Variables not resolving | Verify variable names: `{name}` (lowercase). `{Name}` won't work. Both `{}` and `[]` styles work. |
-| Messages sent duplicate | If you see double messages, the URL `text` param AND the typeText both sent. This is a bug — check console logs. |
-| Send stops after a few contacts | WhatsApp Web may have reloaded or navigated. Keep the tab pinned and visible. |
+| Popup doesn't open | Check `chrome://extensions/` — is the extension enabled? Any errors shown? |
+| "Cannot connect to WhatsApp Web" | Make sure `web.whatsapp.com` tab is open and authenticated. Check the status dot in the header (green = connected). |
+| URL method shows "Open chat" button but doesn't click | Check browser console for `[WBS]` log messages. The button detection may have missed it — check if WhatsApp Web changed its DOM. |
+| Messages sent but chat not opening | Contacts may not be saved as WhatsApp contacts. The sidebar search fallback requires saved contacts. |
+| Images not attaching | Check file size (≤5 MB) and format (PNG/JPG/WebP/GIF). Try without media to isolate. |
+| Extension loads but UI is blank | Check browser console for JavaScript errors. May be a CSS issue or JS error blocking rendering. |
+| Duplicate contacts | Deduplication is automatic. Duplicates are dimmed in red with an "Undo" button. |
+| Variables not resolving | Check variable names: `{name}` (lowercase). Both `{}` and `[]` styles work. |
+
+---
+
+## Debugging
+
+Open the browser console (`F12` → Console) while the extension is running. Look for `[WBS]` log messages from the content script.
+
+Key log messages:
+- `[WBS] Content script v3 initialized on https://web.whatsapp.com/...` — content script loaded
+- `[WBS] wbs_start received. Contacts: N, Template: ...` — send started
+- `[WBS] 🔍 tryUrlChatOpen: navigating to https://web.whatsapp.com/?phone=...` — URL method triggered
+- `[WBS] 📌 handlePendingOp: found pending operation, resuming...` — new script detected pending op after reload
+- `[WBS] Open chat button found: ...` — button detected
+- `[WBS] sendLoop DONE: ✅ N ✗ M ⇢ K` — send completed
 
 ---
 
 ## Tips
 
-1. **Delay**: 3–5s base delay recommended. With jitter, actual gaps vary between ±20%.
-2. **Phone format**: Use full international format with `+`. E.g. `+12025551234`, `+919876543210`, `+447911123456`.
-3. **With v2.1 URL method**: Numbers do NOT need to be saved as WhatsApp contacts. Any valid phone number works.
-4. **Message length**: 4096 characters max per WhatsApp message.
-5. **Image size**: Under 3 MB for fastest upload.
-6. **Pin the tab**: Keep WhatsApp Web tab visible during sending.
-7. **Test first**: Use Test mode with limit 1–3 contacts before a full send.
-8. **Jitter helps**: The ±20% random delay makes the sending pattern look more human and reduces detection risk.
+1. **Delay:** 3–5s base delay recommended. With jitter, actual gaps vary.
+2. **Phone format:** Always use international format with `+`. E.g. `+12025551234`, `+919876543210`, `+447911123456`.
+3. **URL method:** Works for any valid phone number, even if not saved as a WhatsApp contact. WhatsApp Web shows an "Open chat" button for unsaved numbers.
+4. **Sidebar search fallback:** Requires the number to be saved as a WhatsApp contact.
+5. **Message length:** 4096 characters max per WhatsApp message.
+6. **Image size:** Under 3 MB for fastest upload.
+7. **Pin the tab:** Keep WhatsApp Web tab visible during sending.
+8. **Test first:** Always use Test mode with limit 1–3 contacts before a full send.
 
 ---
 

@@ -1,18 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "WhatsApp Bulk Sender Pro",
-  "version": "2.0.0",
-  "description": "Send custom messages with variables, media attachments, and contact management to multiple WhatsApp contacts from web.whatsapp.com. Personal use only.",
-  "permissions": [
-    "storage",
-    "activeTab"
-  ],
-  "host_permissions": [
-    "https://web.whatsapp.com/*"
-  ],
+  "name": "WhatsApp Bulk Sender",
+  "version": "3.0.0",
+  "description": "Send bulk messages with variables to WhatsApp contacts from web.whatsapp.com. Personal use only.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://web.whatsapp.com/*"],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "WhatsApp Bulk Sender Pro"
+    "default_title": "WhatsApp Bulk Sender"
   },
   "content_scripts": [
     {
