@@ -441,7 +441,7 @@
     LOG('   index:', pending.index, '/', pending.total,
         'success:', pending.successCount, 'failed:', pending.failedCount);
 
-    // Restore state
+    // Restore state (but don't start sendLoop yet)
     state = {
       contacts:    pending.contacts    || [],
       template:    pending.template    || '',
@@ -461,14 +461,66 @@
 
     // Clear pending op
     clearPendingOp();
-    LOG('Cleared pending op, urlMethodUsed=true, state restored');
+    LOG('Cleared pending op, state restored. Waiting for "Open chat" button...');
+
+    // ── CRITICAL: Wait for the "Open chat" button to appear ──
+    // After page reload from window.location.replace(), WhatsApp Web
+    // needs time to process the ?phone= param and render the button.
+    // We poll here for up to 15 seconds.
+    let buttonFound = false;
+    try {
+      await waitFor(
+        () => {
+          const btn = SEL.openChatButton();
+          return btn !== null && btn.offsetParent !== null;
+        },
+        300,   // poll every 300ms
+        15000  // wait up to 15 seconds
+      );
+      buttonFound = true;
+      LOG('✅ "Open chat" button detected after page reload');
+    } catch (e) {
+      LOGW('"Open chat" button did not appear within 15s:', e.message);
+    }
+
+    if (buttonFound) {
+      // Click the button
+      const btn = SEL.openChatButton();
+      if (btn && btn.offsetParent !== null) {
+        LOG('Clicking "Open chat" button, text:', (btn.innerText || '').trim());
+        const clicked = await clickOpenChatButton();
+        if (clicked) {
+          LOG('Button clicked, waiting for chat to open...');
+          // Wait for chat panel to open after clicking
+          try {
+            await waitForChatOpen(15000);
+            LOG('Chat opened successfully after button click');
+          } catch (e) {
+            LOGW('waitForChatOpen failed after click:', e.message);
+          }
+        } else {
+          LOGE('Failed to click open chat button');
+        }
+      }
+    } else {
+      LOGW('Button not found — sendLoop will attempt sidebar search fallback');
+    }
+
+    // Now start the send loop (from index 0, since button click
+    // is handled above for the first contact)
+    // Reset currentIndex to 0 so sendLoop starts from beginning
+    state.currentIndex = 0;
+    state.successCount = 0;
+    state.failedCount  = 0;
+    state.skippedCount = 0;
+    state.logEntries   = [];
 
     // Send initial progress
     reportProgress(
-      state.currentIndex, state.contacts.length, false,
+      0, state.contacts.length, false,
       'Resuming after URL navigation…',
-      state.successCount, state.failedCount, state.skippedCount,
-      null, state.logEntries
+      0, 0, 0,
+      null, []
     );
 
     // Resume send loop
@@ -902,9 +954,19 @@
 
     LOG('sendLoop: total contacts:', total, 'starting from index:', state.currentIndex, 'urlMethodUsed:', urlMethodUsed);
 
+    // Check if chat is already open (e.g. from handlePendingOp button click)
+    const chatAlreadyOpen = !isMainScreen() &&
+      (SEL.msgInput() && SEL.msgInput().offsetParent !== null) &&
+      (SEL.footer() && SEL.footer().offsetParent !== null);
+
+    if (chatAlreadyOpen && state.currentIndex === 0) {
+      LOG('Chat already open from handlePendingOp — skipping chat open for contact 0');
+      // Don't reset state, let sendLoop proceed to send for contact 0
+    }
+
     reportProgress(
       state.currentIndex, total, false,
-      state.currentIndex > 0 ? 'Resuming…' : 'Starting…',
+      state.currentIndex > 0 ? 'Resuming…' : (chatAlreadyOpen ? 'Chat open, sending…' : 'Starting…'),
       state.successCount, state.failedCount, state.skippedCount,
       null, state.logEntries
     );
@@ -938,44 +1000,53 @@
       // ── Step A: Open chat ──────────────────────────
       let chatOpen = false;
 
-      // Determine current screen state
-      const onMain = isMainScreen();
-      const openBtnNow = SEL.openChatButton();
-      const hasBtn = openBtnNow && openBtnNow.offsetParent !== null;
+      // Check if chat is already open (from handlePendingOp button click)
+      const chatAlreadyOpen = !isMainScreen() &&
+        (SEL.msgInput() && SEL.msgInput().offsetParent !== null) &&
+        (SEL.footer() && SEL.footer().offsetParent !== null);
 
-      LOG('Screen state: onMain=', onMain, 'hasOpenBtn=', hasBtn, 'urlMethodUsed=', urlMethodUsed);
+      if (chatAlreadyOpen) {
+        LOG('Chat already open (handlePendingOp handled it) — skip chat open for contact', i + 1);
+        chatOpen = true;
+      } else {
+        // Determine current screen state
+        const onMain = isMainScreen();
+        const openBtnNow = SEL.openChatButton();
+        const hasBtn = openBtnNow && openBtnNow.offsetParent !== null;
 
-      // ── Use URL method for first contact if on main screen ──
-      if (!urlMethodUsed && onMain && i === 0) {
-        LOG('Trying URL method for first contact');
-        chatOpen = await tryUrlChatOpen(contact.phone, msg);
-        urlMethodUsed = true;
+        LOG('Screen state: onMain=', onMain, 'hasOpenBtn=', hasBtn, 'urlMethodUsed=', urlMethodUsed);
 
-        // If tryUrlChatOpen returned (didn't navigate), try to handle button
-        if (!chatOpen) {
-          const btnAfter = SEL.openChatButton();
-          if (btnAfter && btnAfter.offsetParent !== null) {
-            LOG('After URL nav, button found — clicking');
+        // ── Use URL method for first contact if on main screen ──
+        if (!urlMethodUsed && onMain && i === 0) {
+          LOG('Trying URL method for first contact');
+          chatOpen = await tryUrlChatOpen(contact.phone, msg);
+          urlMethodUsed = true;
+
+          // If tryUrlChatOpen returned (didn't navigate), try to handle button
+          if (!chatOpen) {
+            const btnAfter = SEL.openChatButton();
+            if (btnAfter && btnAfter.offsetParent !== null) {
+              LOG('After URL nav, button found — clicking');
+              const clicked = await clickOpenChatButton();
+              if (clicked) {
+                await sleep(rand(500, 1000));
+                chatOpen = await waitForChatOpen(rand(10000, 15000));
+              }
+            }
+          }
+        }
+
+        // ── If still no chat, handle based on current screen ──
+        if (!chatOpen && !isCancelled()) {
+          // Are we on the "Open chat" intermediate screen?
+          if (hasBtn) {
+            LOG('On intermediate screen, clicking open button');
             const clicked = await clickOpenChatButton();
             if (clicked) {
               await sleep(rand(500, 1000));
               chatOpen = await waitForChatOpen(rand(10000, 15000));
             }
           }
-        }
-      }
-
-      // ── If still no chat, handle based on current screen ──
-      if (!chatOpen && !isCancelled()) {
-        // Are we on the "Open chat" intermediate screen?
-        if (hasBtn) {
-          LOG('On intermediate screen, clicking open button');
-          const clicked = await clickOpenChatButton();
-          if (clicked) {
-            await sleep(rand(500, 1000));
-            chatOpen = await waitForChatOpen(rand(10000, 15000));
-          }
-        }
 
         // Fallback: sidebar search (need to be on main screen)
         if (!chatOpen && !isCancelled()) {
