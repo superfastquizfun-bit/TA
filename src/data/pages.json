@@ -9,15 +9,30 @@
       "street": "Sirauli",
       "locality": "Bareilly",
       "region": "Uttar Pradesh",
-      "postal": "243001",
+      "postal": "243303",
       "country": "IN",
       "lat": "28.3670",
       "lng": "79.4304"
     },
     "area_served": [
-      "Sirauli", "Meerganj", "Shahbaad", "Ramnagar", "Aonla", "Sona",
-      "Dhinora Gauri", "Shivpuri", "Ganj", "Kesapur", "Palthha", "Gulariya",
-      "Aliganj", "Milak", "Dhaneeli", "Bara", "Bareilly", "Agra"
+      "Sirauli",
+      "Meerganj",
+      "Shahbaad",
+      "Ramnagar",
+      "Aonla",
+      "Sona",
+      "Dhinora Gauri",
+      "Shivpuri",
+      "Ganj",
+      "Kesapur",
+      "Palthha",
+      "Gulariya",
+      "Aliganj",
+      "Milak",
+      "Dhaneeli",
+      "Bara",
+      "Bareilly",
+      "Agra"
     ]
   },
   "pages": [
@@ -30,15 +45,22 @@
       "footer": "full",
       "robots": "index, follow, max-image-preview:large",
       "og_image": "https://dksfq.superfastquiz.in/library/icons/dksfq_banner.png",
-      "scripts": ["/assets/js/data.js", "/assets/js/app.js"],
+      "scripts": [
+        "/assets/js/data.js",
+        "/assets/js/app.js"
+      ],
       "schema": [
         {
           "@type": "WebPage",
           "@id": "/#webpage",
           "url": "/",
           "name": "DKSFQ Tech — Custom Software, Websites & Products",
-          "isPartOf": { "@id": "#website" },
-          "about": { "@id": "#organization" },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "about": {
+            "@id": "#organization"
+          },
           "inLanguage": "en-IN",
           "dateModified": "2026-12-19"
         },
@@ -46,9 +68,24 @@
           "@type": "ItemList",
           "name": "DKSFQ Tech products",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "School ERP", "url": "https://dksfq.superfastquiz.in/products/school-erp/" },
-            { "@type": "ListItem", "position": 2, "name": "Shop OS", "url": "https://dksfq.superfastquiz.in/products/shop-os/" },
-            { "@type": "ListItem", "position": 3, "name": "EzuQori Browser", "url": "https://dksfq.superfastquiz.in/products/ezuqori-browser/" }
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "School ERP",
+              "url": "https://dksfq.superfastquiz.in/products/school-erp/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Shop OS",
+              "url": "https://dksfq.superfastquiz.in/products/shop-os/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "EzuQori Browser",
+              "url": "https://dksfq.superfastquiz.in/products/ezuqori-browser/"
+            }
           ]
         }
       ]
@@ -62,8 +99,14 @@
       "footer": "full",
       "robots": "index, follow, max-image-preview:large",
       "breadcrumb": [
-        { "name": "Home", "url": "/" },
-        { "name": "About", "url": "/about/" }
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "About",
+          "url": "/about/"
+        }
       ],
       "schema": [
         {
@@ -72,8 +115,12 @@
           "url": "/about/",
           "name": "About DKSFQ Tech",
           "description": "Independent engineering studio in Sirauli, Bareilly, Uttar Pradesh.",
-          "isPartOf": { "@id": "#website" },
-          "about": { "@id": "#organization" },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "about": {
+            "@id": "#organization"
+          },
           "inLanguage": "en-IN"
         }
       ]
@@ -86,10 +133,18 @@
       "canonical": "/contact/",
       "footer": "full",
       "robots": "index, follow, max-image-preview:large",
-      "scripts": ["/assets/js/app.js"],
+      "scripts": [
+        "/assets/js/app.js"
+      ],
       "breadcrumb": [
-        { "name": "Home", "url": "/" },
-        { "name": "Contact", "url": "/contact/" }
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Contact",
+          "url": "/contact/"
+        }
       ],
       "schema": [
         {
@@ -97,8 +152,12 @@
           "@id": "/contact/#webpage",
           "url": "/contact/",
           "name": "Contact DKSFQ Tech",
-          "isPartOf": { "@id": "#website" },
-          "about": { "@id": "#localbusiness" },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "about": {
+            "@id": "#localbusiness"
+          },
           "inLanguage": "en-IN"
         }
       ]
@@ -112,8 +171,14 @@
       "footer": "full",
       "robots": "index, follow, max-image-preview:large",
       "breadcrumb": [
-        { "name": "Home", "url": "/" },
-        { "name": "Products", "url": "/products/" }
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Products",
+          "url": "/products/"
+        }
       ],
       "schema": [
         {
@@ -121,16 +186,33 @@
           "@id": "/products/#webpage",
           "url": "/products/",
           "name": "DKSFQ Tech Products",
-          "isPartOf": { "@id": "#website" },
+          "isPartOf": {
+            "@id": "#website"
+          },
           "inLanguage": "en-IN"
         },
         {
           "@type": "ItemList",
           "name": "DKSFQ Tech products",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "School ERP", "url": "https://dksfq.superfastquiz.in/products/school-erp/" },
-            { "@type": "ListItem", "position": 2, "name": "Shop OS", "url": "https://dksfq.superfastquiz.in/products/shop-os/" },
-            { "@type": "ListItem", "position": 3, "name": "EzuQori Browser", "url": "https://dksfq.superfastquiz.in/products/ezuqori-browser/" }
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "School ERP",
+              "url": "https://dksfq.superfastquiz.in/products/school-erp/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Shop OS",
+              "url": "https://dksfq.superfastquiz.in/products/shop-os/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "EzuQori Browser",
+              "url": "https://dksfq.superfastquiz.in/products/ezuqori-browser/"
+            }
           ]
         }
       ]
@@ -144,8 +226,14 @@
       "footer": "full",
       "robots": "index, follow, max-image-preview:large",
       "breadcrumb": [
-        { "name": "Home", "url": "/" },
-        { "name": "Services", "url": "/services/" }
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Services",
+          "url": "/services/"
+        }
       ],
       "schema": [
         {
@@ -153,7 +241,9 @@
           "@id": "/services/#webpage",
           "url": "/services/",
           "name": "DKSFQ Tech Services",
-          "isPartOf": { "@id": "#website" },
+          "isPartOf": {
+            "@id": "#website"
+          },
           "inLanguage": "en-IN"
         }
       ]
@@ -166,10 +256,19 @@
       "canonical": "/work/",
       "footer": "full",
       "robots": "index, follow, max-image-preview:large",
-      "scripts": ["/assets/js/data.js", "/assets/js/app.js"],
+      "scripts": [
+        "/assets/js/data.js",
+        "/assets/js/app.js"
+      ],
       "breadcrumb": [
-        { "name": "Home", "url": "/" },
-        { "name": "Selected Work", "url": "/work/" }
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Selected Work",
+          "url": "/work/"
+        }
       ],
       "schema": [
         {
@@ -177,7 +276,9 @@
           "@id": "/work/#webpage",
           "url": "/work/",
           "name": "DKSFQ Tech Portfolio",
-          "isPartOf": { "@id": "#website" },
+          "isPartOf": {
+            "@id": "#website"
+          },
           "inLanguage": "en-IN"
         }
       ]
@@ -190,11 +291,23 @@
       "canonical": "/products/school-erp/",
       "footer": "full",
       "robots": "index, follow, max-image-preview:large",
-      "scripts": ["/assets/js/data.js", "/assets/js/app.js"],
+      "scripts": [
+        "/assets/js/data.js",
+        "/assets/js/app.js"
+      ],
       "breadcrumb": [
-        { "name": "Home", "url": "/" },
-        { "name": "Products", "url": "/products/" },
-        { "name": "School ERP", "url": "/products/school-erp/" }
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Products",
+          "url": "/products/"
+        },
+        {
+          "name": "School ERP",
+          "url": "/products/school-erp/"
+        }
       ],
       "schema": [
         {
@@ -204,15 +317,23 @@
           "operatingSystem": "Web, Android",
           "url": "https://dksfq.superfastquiz.in/products/school-erp/",
           "description": "School management system covering fees and digital receipts, attendance, parent communication and exam practice.",
-          "offers": { "@type": "Offer", "priceCurrency": "INR", "availability": "https://schema.org/InStock" },
-          "publisher": { "@id": "#organization" }
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock"
+          },
+          "publisher": {
+            "@id": "#organization"
+          }
         },
         {
           "@type": "WebPage",
           "@id": "/products/school-erp/#webpage",
           "url": "/products/school-erp/",
           "name": "School ERP Software",
-          "isPartOf": { "@id": "#website" },
+          "isPartOf": {
+            "@id": "#website"
+          },
           "inLanguage": "en-IN"
         }
       ]
@@ -225,11 +346,23 @@
       "canonical": "/products/shop-os/",
       "footer": "full",
       "robots": "index, follow, max-image-preview:large",
-      "scripts": ["/assets/js/data.js", "/assets/js/app.js"],
+      "scripts": [
+        "/assets/js/data.js",
+        "/assets/js/app.js"
+      ],
       "breadcrumb": [
-        { "name": "Home", "url": "/" },
-        { "name": "Products", "url": "/products/" },
-        { "name": "Shop OS", "url": "/products/shop-os/" }
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Products",
+          "url": "/products/"
+        },
+        {
+          "name": "Shop OS",
+          "url": "/products/shop-os/"
+        }
       ],
       "schema": [
         {
@@ -239,15 +372,23 @@
           "operatingSystem": "Web, Android",
           "url": "https://dksfq.superfastquiz.in/products/shop-os/",
           "description": "Retail counter billing, inventory alerts and customer credit (udhaar) ledger for small shops.",
-          "offers": { "@type": "Offer", "priceCurrency": "INR", "availability": "https://schema.org/InStock" },
-          "publisher": { "@id": "#organization" }
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock"
+          },
+          "publisher": {
+            "@id": "#organization"
+          }
         },
         {
           "@type": "WebPage",
           "@id": "/products/shop-os/#webpage",
           "url": "/products/shop-os/",
           "name": "Shop OS — Retail Billing System",
-          "isPartOf": { "@id": "#website" },
+          "isPartOf": {
+            "@id": "#website"
+          },
           "inLanguage": "en-IN"
         }
       ]
@@ -262,15 +403,29 @@
       "robots": "index, follow, max-image-preview:large",
       "og_type": "product",
       "breadcrumb": [
-        { "name": "Home", "url": "/" },
-        { "name": "Products", "url": "/products/" },
-        { "name": "EzuQori Browser", "url": "/products/ezuqori-browser/" }
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Products",
+          "url": "/products/"
+        },
+        {
+          "name": "EzuQori Browser",
+          "url": "/products/ezuqori-browser/"
+        }
       ],
       "schema": [
         {
           "@type": "SoftwareApplication",
           "name": "EzuQori Browser",
-          "alternateName": ["Ezuqori Browser", "EzuQuri Browser", "Ezucori Browser", "Ezu Qori Browser"],
+          "alternateName": [
+            "Ezuqori Browser",
+            "EzuQuri Browser",
+            "Ezucori Browser",
+            "Ezu Qori Browser"
+          ],
           "applicationCategory": "UtilitiesApplication",
           "applicationSubCategory": "Web Browser",
           "operatingSystem": "Android 7+",
@@ -283,8 +438,15 @@
             "Browsing history stored on device only",
             "No advertising profile or data resale"
           ],
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock" },
-          "publisher": { "@id": "#organization" }
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock"
+          },
+          "publisher": {
+            "@id": "#organization"
+          }
         },
         {
           "@type": "FAQPage",
@@ -293,32 +455,50 @@
             {
               "@type": "Question",
               "name": "Is EzuQori a new browser engine?",
-              "acceptedAnswer": { "@type": "Answer", "text": "No. It is an Android app running on Android System WebView (Chromium-based) that adds ad blocking, tracker filtering and no-account privacy defaults." }
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It is an Android app running on Android System WebView (Chromium-based) that adds ad blocking, tracker filtering and no-account privacy defaults."
+              }
             },
             {
               "@type": "Question",
               "name": "Does EzuQori hide my IP address or work like a VPN?",
-              "acceptedAnswer": { "@type": "Answer", "text": "No. Websites still see your normal connection. EzuQori blocks ads and trackers and avoids profiling you; it does not change your network identity." }
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Websites still see your normal connection. EzuQori blocks ads and trackers and avoids profiling you; it does not change your network identity."
+              }
             },
             {
               "@type": "Question",
               "name": "Can EzuQori block ads inside WhatsApp, YouTube or other apps?",
-              "acceptedAnswer": { "@type": "Answer", "text": "No. It blocks ads and trackers inside the pages you open in EzuQori itself. Ads inside other Android apps are outside the browser's control." }
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It blocks ads and trackers inside the pages you open in EzuQori itself. Ads inside other Android apps are outside the browser's control."
+              }
             },
             {
               "@type": "Question",
               "name": "Do I need an account or phone number to use EzuQori?",
-              "acceptedAnswer": { "@type": "Answer", "text": "No. There is no sign-up, no verification and no sync server." }
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. There is no sign-up, no verification and no sync server."
+              }
             },
             {
               "@type": "Question",
               "name": "Is EzuQori Browser on the Play Store?",
-              "acceptedAnswer": { "@type": "Answer", "text": "The APK is currently shared directly while the store listing is prepared. Request it on WhatsApp and the current build is sent with install guidance." }
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The APK is currently shared directly while the store listing is prepared. Request it on WhatsApp and the current build is sent with install guidance."
+              }
             },
             {
               "@type": "Question",
               "name": "Will EzuQori slow my phone down?",
-              "acceptedAnswer": { "@type": "Answer", "text": "The app is small and uses the WebView already installed on your phone, so it does not ship a second engine. Blocking ad requests usually makes pages feel faster on mobile data." }
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The app is small and uses the WebView already installed on your phone, so it does not ship a second engine. Blocking ad requests usually makes pages feel faster on mobile data."
+              }
             }
           ]
         },
@@ -327,7 +507,9 @@
           "@id": "/products/ezuqori-browser/#webpage",
           "url": "/products/ezuqori-browser/",
           "name": "EzuQori Browser",
-          "isPartOf": { "@id": "#website" },
+          "isPartOf": {
+            "@id": "#website"
+          },
           "inLanguage": "en-IN"
         }
       ]
@@ -341,8 +523,14 @@
       "footer": "slim",
       "robots": "index, follow, max-image-preview:large",
       "breadcrumb": [
-        { "name": "Home", "url": "/" },
-        { "name": "Privacy Policy", "url": "/privacy-policy/" }
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Privacy Policy",
+          "url": "/privacy-policy/"
+        }
       ],
       "schema": [
         {
@@ -350,8 +538,12 @@
           "@id": "/privacy-policy/#webpage",
           "url": "/privacy-policy/",
           "name": "Privacy Policy — DKSFQ Tech",
-          "isPartOf": { "@id": "#website" },
-          "about": { "@id": "#organization" },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "about": {
+            "@id": "#organization"
+          },
           "dateModified": "2026-12-19",
           "inLanguage": "en-IN"
         }
@@ -366,8 +558,14 @@
       "footer": "slim",
       "robots": "index, follow, max-image-preview:large",
       "breadcrumb": [
-        { "name": "Home", "url": "/" },
-        { "name": "Terms & Conditions", "url": "/terms/" }
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Terms & Conditions",
+          "url": "/terms/"
+        }
       ],
       "schema": [
         {
@@ -375,8 +573,12 @@
           "@id": "/terms/#webpage",
           "url": "/terms/",
           "name": "Terms & Conditions — DKSFQ Tech",
-          "isPartOf": { "@id": "#website" },
-          "about": { "@id": "#organization" },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "about": {
+            "@id": "#organization"
+          },
           "dateModified": "2026-12-19",
           "inLanguage": "en-IN"
         }
@@ -401,6 +603,284 @@
       "footer": "slim",
       "robots": "noindex, follow",
       "schema": []
+    },
+    {
+      "out": "process/index.html",
+      "body": "process.html",
+      "title": "How We Build — 5-Step Process | DKSFQ Tech",
+      "description": "Our five-step build process: understand, architect, build, secure, deliver. Written scope and fixed price before any code, live previews per milestone, staff training at handover.",
+      "canonical": "/process/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Process",
+          "url": "/process/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "WebPage",
+          "@id": "/process/#webpage",
+          "url": "/process/",
+          "name": "How DKSFQ Tech builds software",
+          "description": "Five-step delivery process with written scope, milestones and handover.",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "about": {
+            "@id": "#organization"
+          },
+          "inLanguage": "en-IN",
+          "dateModified": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "out": "faq/index.html",
+      "body": "faq.html",
+      "title": "FAQs — Timelines, Pricing & NDA | DKSFQ Tech",
+      "description": "Answers on project timelines, pricing, code ownership, NDAs and data privacy for DKSFQ Tech clients — schools, shops, societies and founders across India.",
+      "canonical": "/faq/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "FAQ",
+          "url": "/faq/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "FAQPage",
+          "@id": "/faq/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What kind of work do you take on?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Custom business software, websites, domains and hosting, mobile-friendly apps, society token-access systems, digital wedding and greeting cards, School ERP and Shop OS."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you fix or upgrade an existing website or app?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We modernise slow websites, fix security gaps, add WhatsApp or Telegram automation and connect scattered spreadsheets into one system, and we say when rebuilding is cheaper than repairing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long does a website take?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Five to twelve working days from approved scope and content. Content and photos usually decide the real date."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long does School ERP take to go live?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Two to four weeks for a typical school: setup, student data import, staff training and a short parallel run with the register."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who owns the code and the domain?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Domains and hosting are registered in the client's name from day one. Custom deliverables transfer on completion as agreed in the proposal; DKSFQ products remain ours to licence."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I keep my project private?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Confidentiality applies from the first message, NDAs are signed before technical details are shared, and private systems stay off the public portfolio."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you sell or share client data?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never. No data selling, renting or trading with brokers or advertisers, for enquiries, project data or end users of systems we build."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/faq/#webpage",
+          "url": "/faq/",
+          "name": "DKSFQ Tech FAQs",
+          "description": "Timelines, pricing, ownership, NDA and privacy answers.",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "about": {
+            "@id": "#organization"
+          },
+          "inLanguage": "en-IN",
+          "dateModified": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "out": "pricing/index.html",
+      "body": "pricing.html",
+      "title": "Pricing — What Drives Your Quote | DKSFQ Tech",
+      "description": "How DKSFQ Tech prices websites, School ERP and custom software: screens, integrations, content, timeline and support. Written quote before work starts, no hidden charges.",
+      "canonical": "/pricing/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Pricing",
+          "url": "/pricing/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "WebPage",
+          "@id": "/pricing/#webpage",
+          "url": "/pricing/",
+          "name": "DKSFQ Tech pricing framework",
+          "description": "The five factors that decide a project quote, and what is never charged extra.",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "about": {
+            "@id": "#organization"
+          },
+          "inLanguage": "en-IN",
+          "dateModified": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "out": "refund-cancellation-policy/index.html",
+      "body": "refund.html",
+      "title": "Refund & Cancellation Policy — DKSFQ Tech",
+      "description": "DKSFQ Tech refund terms for advances, milestones, cancellations and subscriptions: full refund before kick-off, pay only for completed milestones after work starts.",
+      "canonical": "/refund-cancellation-policy/",
+      "footer": "slim",
+      "robots": "index, follow",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Refund Policy",
+          "url": "/refund-cancellation-policy/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "WebPage",
+          "@id": "/refund-cancellation-policy/#webpage",
+          "url": "/refund-cancellation-policy/",
+          "name": "Refund & Cancellation Policy",
+          "description": "Refund terms for advances, milestones, cancellations and subscriptions.",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "about": {
+            "@id": "#organization"
+          },
+          "inLanguage": "en-IN",
+          "dateModified": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "out": "nda-confidentiality-policy/index.html",
+      "body": "nda.html",
+      "title": "Confidentiality & NDA Policy — DKSFQ Tech",
+      "description": "What NDA from message one means: nothing you send is shared, mutual NDAs available in English or Hindi, confidential builds stay off the portfolio, data handed over on exit.",
+      "canonical": "/nda-confidentiality-policy/",
+      "footer": "slim",
+      "robots": "index, follow",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "NDA & Confidentiality",
+          "url": "/nda-confidentiality-policy/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "WebPage",
+          "@id": "/nda-confidentiality-policy/#webpage",
+          "url": "/nda-confidentiality-policy/",
+          "name": "Confidentiality & NDA Policy",
+          "description": "How DKSFQ Tech handles confidential client information.",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "about": {
+            "@id": "#organization"
+          },
+          "inLanguage": "en-IN",
+          "dateModified": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "out": "disclaimer/index.html",
+      "body": "disclaimer.html",
+      "title": "Disclaimer — DKSFQ Tech",
+      "description": "What the DKSFQ Tech website promises and what it does not: general information, demo data, product claims limited to documentation, no ranking guarantees.",
+      "canonical": "/disclaimer/",
+      "footer": "slim",
+      "robots": "index, follow",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Disclaimer",
+          "url": "/disclaimer/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "WebPage",
+          "@id": "/disclaimer/#webpage",
+          "url": "/disclaimer/",
+          "name": "Disclaimer",
+          "description": "Scope of the information published on this website.",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "about": {
+            "@id": "#organization"
+          },
+          "inLanguage": "en-IN",
+          "dateModified": "2026-12-19"
+        }
+      ]
     }
   ]
 }

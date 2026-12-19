@@ -1,0 +1,174 @@
+{
+  "services": [
+    {
+      "slug": "website-design",
+      "title": "Website Design in Bareilly & India | DKSFQ Tech",
+      "h1": "Websites that load fast and actually bring customers.",
+      "eyebrow": "Service · Web Design",
+      "description": "Website design and development in Bareilly and Sirauli — fast, mobile-first, SEO-ready sites for schools, clinics, shops and businesses. Domain, SSL and hosting handled. Free quote.",
+      "lead": "A website is not a digital visiting card any more. For a school it is the first thing a parent checks. For a shop it is the second opinion after a friend's recommendation. We build sites that answer those questions in under three seconds — on a ₹8,000 phone and a patchy 4G connection.",
+      "audience": "Schools, clinics, coaching centres, shops, societies, contractors and small manufacturers in Bareilly district and across India.",
+      "deliverables": [
+        "Mobile-first layout tested at 360 px width, not just on a laptop",
+        "Speed budget: under 2.5 s LCP on 4G, compressed images, no bloated page builders",
+        "SEO foundation — titles, descriptions, sitemap, schema, Search Console setup",
+        "Domain, SSL and hosting configured in your own name",
+        "WhatsApp, call and enquiry form wired to reach you instantly",
+        "Staff training so you can change a phone number without paying us"
+      ],
+      "faqs": [
+        { "q": "How long does a website take?", "a": "Five to twelve working days from approved scope and content. The build is fast; photos and text usually decide the real date." },
+        { "q": "Will it rank on Google?", "a": "The technical foundation (speed, structure, sitemap, schema, mobile layout) is included and is what most local sites get wrong. Ranking for competitive words also needs content and time — we tell you honestly what to expect instead of promising page one in a week." },
+        { "q": "Website kitne ka banta hai?", "a": "Ye page count, integrations, content aur timeline par depend karta hai. Ek WhatsApp message par hum likhit quote dete hain — bina advance, bina pressure." }
+      ]
+    },
+    {
+      "slug": "custom-software-development",
+      "title": "Custom Software Development Company | DKSFQ Tech",
+      "h1": "Software built around your workflow — not the other way around.",
+      "eyebrow": "Service · Custom Software",
+      "description": "Custom software, dashboards and internal tools for Indian businesses. Built milestone by milestone with live previews, security reviewed and hosted on your own domain. Free scope call.",
+      "lead": "Most businesses do not need a bigger ERP. They need the one spreadsheet, register or WhatsApp thread that keeps breaking to be replaced by something that holds. That is what we build: one focused system that fits how your team already works.",
+      "audience": "Schools, shops, societies, clinics, small manufacturers and founders who have outgrown spreadsheets but do not want enterprise software.",
+      "deliverables": [
+        "Written scope with screens, data model and milestones before any code",
+        "Role-based access — owner sees money, staff sees what they need",
+        "Live preview link per milestone, testable on your own phone",
+        "Integration with UPI, WhatsApp, SMS or the tool you already use",
+        "Hosting on your domain with backups and SSL configured",
+        "Handover notes and 30 days of defect cover"
+      ],
+      "faqs": [
+        { "q": "Can you improve software someone else built?", "a": "Often yes. We start by reading what exists and telling you whether repair is cheaper than rebuild — with reasons, not a sales pitch." },
+        { "q": "Do you sign an NDA?", "a": "Yes, before any technical detail is shared. Confidential projects never appear on our portfolio." },
+        { "q": "What if requirements change mid-project?", "a": "Small changes are absorbed inside a milestone. Larger ones become a separate written change with its own price — never a silent invoice at the end." }
+      ]
+    },
+    {
+      "slug": "ecommerce-store",
+      "title": "Online Store Development for Small Business | DKSFQ",
+      "h1": "An online store your customers can actually finish paying on.",
+      "eyebrow": "Service · E-commerce",
+      "description": "E-commerce website development for Indian small businesses — UPI and COD checkout, stock management, mobile-first catalogue and WhatsApp order support. Built in Bareilly, delivered pan-India.",
+      "lead": "Most small online stores lose money at checkout, not at marketing. Five taps to pay, a broken address form on mobile, or no COD option — and the buyer is gone. We build short checkout flows with UPI, cards and cash-on-delivery that behave on a slow connection.",
+      "audience": "Retailers, boutiques, pharmacies, hardware stores and home-based sellers who want to sell beyond their own town.",
+      "deliverables": [
+        "Mobile-first catalogue with real product photos and clear pricing",
+        "UPI, card and COD checkout configured with a payment gateway in your name",
+        "Stock and order management you can run from a phone",
+        "Order alerts on WhatsApp so nothing sits unconfirmed for a day",
+        "Product and category pages built for search, not just for looks",
+        "Shipping and returns policy pages that reduce support calls"
+      ],
+      "faqs": [
+        { "q": "Which payment gateway do you use?", "a": "Whichever approves your business — Razorpay, PhonePe or Cashfree are common. The account stays in your name, so the money never passes through us." },
+        { "q": "Can I sell on WhatsApp too?", "a": "Yes. We connect the store catalogue to a WhatsApp order flow, which is how most first-time buyers in Tier-2 cities actually prefer to order." },
+        { "q": "Do I need GST to start?", "a": "Not for a basic store. If you want GST invoices and input credit, tell us at scope stage and we build the invoice format in." }
+      ]
+    },
+    {
+      "slug": "domain-hosting",
+      "title": "Domain, SSL & Cloudflare Hosting Setup | DKSFQ Tech",
+      "h1": "Domain, SSL and hosting — registered in your name, configured properly.",
+      "eyebrow": "Service · Infrastructure",
+      "description": "Domain registration, SSL, Cloudflare setup and fast static hosting for Indian businesses. Everything registered in your name with DNS, email and redirects configured correctly.",
+      "lead": "Half the “slow website” complaints we receive are not design problems — they are DNS, caching and hosting misconfiguration. We set the foundation correctly once: domain in your name, HTTPS forced, cache rules that make repeat visits instant, and email that does not land in spam.",
+      "audience": "Anyone with a website or about to buy one — and anyone whose current host is charging for SSL or charging extra for bandwidth.",
+      "deliverables": [
+        "Domain registered in your own name, with renewal reminders",
+        "SSL/HTTPS forced on, with HSTS configured",
+        "Cloudflare DNS, caching and Brotli compression",
+        "Business email set up with SPF, DKIM and DMARC so mail stops landing in spam",
+        "301 redirects for old URLs so search rankings transfer instead of breaking",
+        "A one-page handover sheet listing every login and renewal date"
+      ],
+      "faqs": [
+        { "q": "Whose name is the domain in?", "a": "Always yours. We never register a client's domain in our own account — that is how agencies hold businesses hostage, and we do not do it." },
+        { "q": "Do I have to move my current host?", "a": "Not necessarily. We audit first and only recommend a move if the current setup is actually costing you speed, money or uptime." },
+        { "q": "Can you fix email going to spam?", "a": "Usually. SPF, DKIM and DMARC records are missing on most small-business domains, and that is the first thing we check." }
+      ]
+    },
+    {
+      "slug": "ai-automation",
+      "title": "WhatsApp & AI Automation for Business | DKSFQ Tech",
+      "h1": "Automation that answers at 11 pm so you don't have to.",
+      "eyebrow": "Service · AI & Automation",
+      "description": "WhatsApp bots, enquiry routing, report automation and AI assistants for Indian small businesses. Built on your own WhatsApp number and your own data. No per-seat SaaS lock-in.",
+      "lead": "A shop gets an enquiry at 10:40 pm. If nobody replies, by morning that customer has bought elsewhere. Automation is not about replacing your staff — it is about answering first, capturing the details, and handing a warm lead to a human in the morning.",
+      "audience": "Shops, schools, clinics and service businesses that lose enquiries after hours or retype the same reply twenty times a day.",
+      "deliverables": [
+        "WhatsApp auto-reply with your catalogue, fees or price list",
+        "Enquiry capture into a sheet or database you own",
+        "Lead routing to the right person with a notification",
+        "Daily or weekly report sent automatically to the owner",
+        "AI assistant trained on your own documents, not generic internet content",
+        "A fallback path to a human so nothing gets stuck in the bot"
+      ],
+      "faqs": [
+        { "q": "Will customers know it is a bot?", "a": "Yes — we design it to introduce itself and hand over cleanly. Pretending a bot is a person is how businesses lose trust in one message." },
+        { "q": "Do I need the paid WhatsApp API?", "a": "For high volume and official automation, yes — it is a Meta charge in your name. For low volume we can start on a simpler, cheaper setup and upgrade later." },
+        { "q": "Where does the conversation data go?", "a": "Into storage you control. We do not resell it, and we do not train public models on your customer conversations." }
+      ]
+    },
+    {
+      "slug": "privacy-security-engineering",
+      "title": "Privacy & Security Engineering Services | DKSFQ Tech",
+      "h1": "Private systems, built by people who do not sell data.",
+      "eyebrow": "Service · Privacy & Security",
+      "description": "Privacy-first software engineering: encrypted storage, minimal data collection, access control and NDA-backed confidentiality for schools, societies and organisations handling sensitive records.",
+      "lead": "We do not sell, rent or monetise data — that is a company rule, not a marketing line. So when a school asks us to hold fee records, or a society asks us to hold visitor logs, the architecture is designed around collecting less, encrypting what remains, and proving who accessed what.",
+      "audience": "Schools, housing societies, clinics and organisations holding fee, health, identity or visitor records.",
+      "deliverables": [
+        "Data minimisation review — what you can stop collecting entirely",
+        "Role-based access with an audit trail of who saw what",
+        "Encrypted storage and encrypted transport end to end",
+        "Token-based access for gates, passes and one-time links",
+        "Backup and restore plan that has actually been tested",
+        "NDA-backed confidentiality and a written data-handling note"
+      ],
+      "faqs": [
+        { "q": "Do you handle compliance certification?", "a": "No — we are engineers, not auditors. We build to reduce risk and document what we did, and we will work alongside your auditor if you have one." },
+        { "q": "Can you audit our existing system?", "a": "Yes. We review access control, storage, backups and exposed endpoints, then give you a prioritised list — the cheapest fix first, not the most billable." },
+        { "q": "What happens to data if we stop working together?", "a": "You get an export of your data and we remove our copies, in writing. It is in our terms because it should be." }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "slug": "sirauli",
+      "title": "Software & Website Company in Sirauli, Bareilly | DKSFQ",
+      "h1": "Software and websites, built right here in Sirauli.",
+      "eyebrow": "Local · Sirauli, Bareilly",
+      "description": "DKSFQ Tech — software and website company based in Sirauli, Bareilly (PIN 243303). School ERP, Shop OS, websites, gate security systems. We visit, we train, we stay reachable.",
+      "lead": "We are not a Delhi agency with a Bareilly phone number. Our studio is in Sirauli, our engineer meets you in person, and when a school office cannot print a fee receipt at 4 pm, someone can actually drive over.",
+      "body": [
+        "Most of our local work starts the same way: a principal or a shop owner has tried a cheap website once, it never got updated, and nobody picked up the phone after delivery. We work the opposite way — a written scope, a price that does not move, training in Hindi on your own counter or office desk, and a phone number that answers after launch.",
+        "For schools in and around Sirauli we deploy School ERP: fees with instant digital receipts, attendance, parent alerts and exam practice through Superfast Quiz. For shops we set up Shop OS — ten-second counter billing, stock alerts and an udhaar ledger your staff can run without training for a week. For societies and offices we install token-based gate security with a visitor log that actually holds up."
+      ],
+      "areas": ["Sirauli", "Meerganj", "Shahbaad", "Ramnagar", "Aonla", "Sona", "Dhinora Gauri", "Shivpuri", "Ganj", "Kesapur", "Palthha", "Gulariya", "Aliganj", "Milak", "Dhaneeli", "Bara", "Bareilly", "Agra"],
+      "faqs": [
+        { "q": "Do you visit in person?", "a": "Yes, within Sirauli, Bareilly and nearby towns. For a school ERP or Shop OS setup we come to your premises for setup and staff training — that is part of the rollout, not an extra." },
+        { "q": "Where exactly are you located?", "a": "Sirauli, Bareilly district, Uttar Pradesh 243303. Call or WhatsApp before visiting so we are available and not on a client site." },
+        { "q": "Do you only work locally?", "a": "No. We serve clients across India remotely — the same team, the same process. Local clients simply get the in-person option as well." }
+      ]
+    },
+    {
+      "slug": "bareilly",
+      "title": "Website Design & Software Company in Bareilly | DKSFQ",
+      "h1": "Website design and software for Bareilly businesses.",
+      "eyebrow": "Local · Bareilly District",
+      "description": "Website design, School ERP, Shop OS and custom software for businesses across Bareilly district — Aonla, Meerganj, Shahbaad, Ramnagar, Aliganj, Bara, Milak and more. Free consultation.",
+      "lead": "Bareilly district has thousands of schools, shops and small manufacturers, and almost none of them have a system that survives staff turnover. A register walks out with the clerk. A WhatsApp order history disappears with the phone. We replace that with something that stays.",
+      "body": [
+        "For businesses across the district, the highest-return work is rarely a fancy website. It is usually the boring middle: fee collection that reconciles, stock that warns you before it runs out, a visitor register you can search, or a website a parent can open on 4G without waiting eight seconds.",
+        "We work in Bareilly city and across the district — Aonla, Meerganj, Shahbaad, Ramnagar, Aliganj, Bara, Milak, Faridpur, Baheri, Nawabganj and the towns in between. If you are outside our in-person range, the same process runs on WhatsApp and video calls; the only difference is who holds the laptop."
+      ],
+      "areas": ["Bareilly city", "Aonla", "Meerganj", "Shahbaad", "Ramnagar", "Aliganj", "Bara", "Milak", "Faridpur", "Baheri", "Nawabganj", "Sirauli", "Agra"],
+      "faqs": [
+        { "q": "What does a website cost in Bareilly?", "a": "It depends on pages, integrations, content and timeline — not on the city. We give a written quote after one conversation, and the quoted price is the final price for the agreed scope." },
+        { "q": "Do you support schools outside Bareilly city?", "a": "Yes. School ERP rollout includes data import and staff training, and we travel across the district for setup. Remote support continues on WhatsApp after go-live." },
+        { "q": "Can I see a live demo before paying?", "a": "Yes — Shop OS has a working billing demo you can try on this site right now, and School ERP walkthroughs are given live over video or in person." }
+      ]
+    }
+  ]
+}

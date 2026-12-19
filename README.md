@@ -32,17 +32,49 @@ Never edit generated HTML by hand — edit `src/` and rebuild.
 | `/` | Home — hub | full |
 | `/about/` | Studio, trust | full |
 | `/contact/` | Brief builder + all channels | full |
-| `/services/` | 6 service lines | full |
+| `/services/` | 6 service lines + industry index | full |
+| `/services/website-design/` | Service detail (generated) | full |
+| `/services/custom-software-development/` | Service detail (generated) | full |
+| `/services/ecommerce-store/` | Service detail (generated) | full |
+| `/services/domain-hosting/` | Service detail (generated) | full |
+| `/services/ai-automation/` | Service detail (generated) | full |
+| `/services/privacy-security-engineering/` | Service detail (generated) | full |
+| `/industries/schools/` | Industry landing (generated) | full |
+| `/industries/retail-shops/` | Industry landing (generated) | full |
+| `/industries/housing-societies/` | Industry landing (generated) | full |
+| `/industries/pharmacies/` | Industry landing (generated) | full |
+| `/locations/sirauli/` | Local landing — PIN 243303, NAP card | full |
+| `/locations/bareilly/` | Local landing — district coverage | full |
 | `/products/` | Product hub | full |
 | `/products/school-erp/` | School ERP + module demo | full |
 | `/products/shop-os/` | Shop OS + counter billing demo | full |
 | `/products/ezuqori-browser/` | EzuQori Browser (APK) + FAQ | full |
 | `/work/` | Portfolio grid, filters, modal | full |
+| `/process/` | 5-step delivery process | full |
+| `/pricing/` | Pricing framework (no fake numbers) | full |
+| `/faq/` | 15 grouped Q&As + FAQPage schema | full |
 | `/privacy-policy/`, `/terms/` | Legal | slim |
+| `/refund-cancellation-policy/` | Refund & cancellation | slim |
+| `/nda-confidentiality-policy/` | Confidentiality / NDA | slim |
+| `/disclaimer/` | Scope of claims | slim |
 | `/404.html`, `/thankyou/` | Utility (noindex) | slim |
+
+31 pages build from this table's sources; 29 are indexable and appear in `sitemap.xml`.
+
+### Generated pages
+
+`/services/*` and `/industries/*` are produced by `src/gen_extra.py` from
+`src/data/services.json` and `src/data/industries.json`, then merged into the build
+via `src/data/pages.generated.json`. Edit the JSON, run `python3 src/gen_extra.py && npm run build`.
 
 Still to build: `/pricing/`, `/faq/`, `/process/`, `/services/*` detail pages,
 `/locations/sirauli/` + `/locations/bareilly/`, `/industries/*`, `/blog/*`, refund & NDA policies.
+
+## Still to build
+
+- `/blog/` index + 6 posts (long-form SEO content — the last block in the split plan)
+- `/locations/` may grow to the 16 nearby towns once the two seed pages have data
+- Real APK URL, Play Store status and demo credentials for School ERP / Shop OS (waiting on client input)
 
 ## Tests
 

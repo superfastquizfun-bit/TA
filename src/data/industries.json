@@ -1,0 +1,84 @@
+{
+  "industries": [
+    {
+      "slug": "schools",
+      "title": "Software for Schools — Fees, Attendance & Exams | DKSFQ",
+      "h1": "Software for schools that survives staff turnover.",
+      "eyebrow": "Industry · Schools & Coaching",
+      "description": "School software for fees, receipts, attendance, parent alerts and exam practice. Built for Indian schools that run on registers and WhatsApp — set up and staff-trained by DKSFQ Tech.",
+      "lead": "A school does not lose money because it lacks software. It loses money because the fee register walks out with the clerk, reminders go out three weeks late, and no parent can prove what they paid. We fix the boring part first.",
+      "pains": [
+        "Fee reconciliation at month end takes three people and still does not match",
+        "Parents call the office for receipts, attendance and results — all day",
+        "Admissions data lives in a notebook only one person understands",
+        "Exam practice is a separate photocopied paper stack, every single time"
+      ],
+      "solution": { "name": "School ERP + Superfast Quiz", "url": "/products/school-erp/", "desc": "Fees with instant digital receipts, attendance with parent alerts, admissions, staff records and timed exam practice — one login for principal, office, teacher and parent." },
+      "outcomes": ["Fee summary visible to the principal every evening", "Receipts sent on WhatsApp instead of printed twice", "Attendance marked in minutes, absent alerts automatic", "Exam practice and rankings inside the same system"],
+      "faqs": [
+        { "q": "Do teachers need computer training?", "a": "They need about twenty minutes. We train the office and a few teachers in Hindi on your own desks, and leave a one-page cheat sheet. If your staff can use WhatsApp, they can mark attendance." },
+        { "q": "Can we keep our existing fee structure?", "a": "Yes. Fee heads, instalments, concessions and late fees are configured to match what your school already does — we do not force a standard template on you." }
+      ]
+    },
+    {
+      "slug": "retail-shops",
+      "title": "Billing Software for Kirana & Retail Shops | DKSFQ Tech",
+      "h1": "Billing that takes ten seconds, udhaar that never gets forgotten.",
+      "eyebrow": "Industry · Retail & Kirana",
+      "description": "Shop billing software for kirana stores, general stores, hardware and mobile shops. Ten-second counter billing, stock alerts, udhaar ledger and daily profit clarity. Works on phone and desktop.",
+      "lead": "At a busy counter, the bill is not the work — the queue is. Every extra tap is a customer deciding to come back later. And the udhaar register is where real money quietly disappears.",
+      "pains": [
+        "Billing software with twenty fields when the customer wants one bill",
+        "Udhaar written in a notebook that only the owner can read",
+        "Stock-outs discovered when the customer asks for the item",
+        "No idea what today actually earned after expenses"
+      ],
+      "solution": { "name": "Shop OS", "url": "/products/shop-os/", "desc": "Counter billing in ten seconds, low-stock alerts, customer credit ledger with reminders, and a daily profit view the owner can read on a phone." },
+      "outcomes": ["Bill saved before the customer finds their wallet", "Udhaar ledger with dates and reminders, not guesswork", "Low-stock alert before the shelf is empty", "Day-close summary without counting slips by hand"],
+      "faqs": [
+        { "q": "Will it work on a normal Android phone?", "a": "Yes — it runs on the phone you already have. A desktop counter setup is optional, not required." },
+        { "q": "Can my staff learn it in one day?", "a": "Usually in one shift. The demo on this site is the same flow: tap items, choose cash or udhaar, save. That is the whole counter experience." }
+      ]
+    },
+    {
+      "slug": "housing-societies",
+      "title": "Society Gate Security & Visitor Management | DKSFQ Tech",
+      "h1": "A gate register that cannot be argued with.",
+      "eyebrow": "Industry · Housing Societies",
+      "description": "Visitor management and gate security for housing societies and offices: token-based entry, searchable visitor logs, guard app and audit trail. Replaces the paper register.",
+      "lead": "When something goes missing in a society, the register is the first thing everyone checks — and the first thing that turns out to be unreadable, incomplete or missing a page. That is an accountability problem, not a stationery problem.",
+      "pains": [
+        "Paper register with illegible entries and no photo evidence",
+        "No way to search who entered on a particular evening",
+        "Guards change every few months, so knowledge leaves with them",
+        "Residents approving visitors over five different phone calls"
+      ],
+      "solution": { "name": "Society Security & Token Access", "url": "/services/privacy-security-engineering/", "desc": "Token-based gate passes, a guard-facing app for entry and exit, resident approvals and a searchable audit trail with timestamps." },
+      "outcomes": ["Every entry timestamped and searchable", "Guard workflow trained in one session", "Resident approvals without phone tag", "Visitor data stored under your control, not a broker's"],
+      "faqs": [
+        { "q": "Does it need internet at the gate?", "a": "A basic connection is recommended. Where connectivity is weak, we design the flow so entries queue locally and sync when the network returns." },
+        { "q": "Who owns the visitor data?", "a": "The society does. We do not sell or share it, and you can export or delete it at any time — this is written into our terms." }
+      ]
+    },
+    {
+      "slug": "pharmacies",
+      "title": "Pharmacy Billing & Stock Software | DKSFQ Tech",
+      "h1": "Stock that warns you before expiry, not after.",
+      "eyebrow": "Industry · Pharmacies & Clinics",
+      "description": "Billing and inventory software for pharmacies and clinics: fast counter billing, batch and expiry tracking, low-stock alerts and daily sales clarity. Set up in Bareilly, used across India.",
+      "lead": "A pharmacy's margin hides in two places: expiry and purchase price. Both are invisible on a paper stock register until the loss has already happened.",
+      "pains": [
+        "Expiry found during a physical count, when it is already a loss",
+        "Batch numbers written on the bill by hand, or not at all",
+        "Counter staff unfamiliar with the billing software, so queues build",
+        "No quick answer to “what did we sell most of this week”"
+      ],
+      "solution": { "name": "Shop OS — pharmacy configuration", "url": "/products/shop-os/", "desc": "Counter billing with batch and expiry fields, low-stock and near-expiry alerts, customer credit ledger and a weekly sales summary." },
+      "outcomes": ["Near-expiry list generated automatically", "Batch captured with the bill, not after it", "Counter billing fast enough for a queue", "Weekly best-seller list without manual counting"],
+      "faqs": [
+        { "q": "Can it print bills on a thermal printer?", "a": "Yes, thermal counter printers are supported. Tell us the model at setup and we configure the format." },
+        { "q": "Is patient data kept private?", "a": "Yes. Customer records stay in your system, we do not sell or share them, and access is restricted by role." }
+      ]
+    }
+  ]
+}
