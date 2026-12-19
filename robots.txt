@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vrindavan-enclave.medical-store.superfastquiz.in/sitemap.xml
