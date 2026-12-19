@@ -124,6 +124,7 @@ CARD_META = {
 }
 
 TOWN_NAMES = {}
+TOWN_KM = {}
 
 
 def location_page(l, siblings):
@@ -131,7 +132,9 @@ def location_page(l, siblings):
         f'        <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{p}</p>' for p in l["body"]
     )
     chips = "\n".join(
-        f'            <li class="rounded-full border border-ink/10 bg-white px-2.5 py-1 text-[11px] text-ink-muted sm:text-xs">{a}</li>'
+        f'            <li class="rounded-full border border-ink/10 bg-white px-2.5 py-1 text-[11px] text-ink-muted sm:text-xs">{a}'
+        + ('' if a not in TOWN_KM else f' <span class="text-indigo-700">· {TOWN_KM[a]} km</span>')
+        + '</li>'
         for a in l["areas"]
     )
     focus = l.get("focus") or ["website-design", "shop-os", "school-erp", "custom-software-development"]
@@ -156,7 +159,11 @@ def location_page(l, siblings):
             <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400 sm:text-xs">{l['eyebrow']}</p>
             <h1 class="mt-2 font-display text-2xl font-extrabold tracking-tight sm:mt-3 sm:text-5xl">{l['h1']}</h1>
             <p class="mt-2.5 max-w-2xl text-xs leading-relaxed text-slate-300 sm:mt-4 sm:text-base">{l['lead']}</p>
-            <div class="mt-5 flex flex-wrap gap-2.5 sm:mt-7">
+            <p class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold text-cyan-300 sm:text-xs">
+              <i data-lucide="map-pin" class="h-3 w-3"></i>
+              <span>{'Our studio town' if l.get('km',0)==0 else str(l.get('km'))+' km from our Sirauli studio'}</span>
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2.5 sm:mt-6">
               <a href="tel:+917900364241" data-contact="tel" class="grad-btn rounded-full px-5 py-2.5 text-xs font-bold text-white sm:text-sm">Call +91 79003 64241</a>
               <a href="https://wa.me/917900364241" target="_blank" rel="noopener noreferrer" data-contact="whatsapp" class="rounded-full border border-white/25 px-5 py-2.5 text-xs font-semibold text-white hover:border-cyan-400 sm:text-sm">WhatsApp us</a>
             </div>
@@ -222,9 +229,13 @@ def location_page(l, siblings):
 
 
 def locations_index_page(all_locations):
+    all_locations = sorted(all_locations, key=lambda x: x.get("km", 0))
     cards = "\n".join(
         f"""          <a href="/locations/{l['slug']}/" class="group flex flex-col rounded-2xl border border-ink/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-indigo-400/60 hover:shadow-lg sm:p-5">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">{TOWN_NAMES[l['slug']]}</p>
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">{TOWN_NAMES[l['slug']]}</p>
+              <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink-muted">{'here' if l.get('km',0)==0 else str(l.get('km'))+' km'}</span>
+            </div>
             <p class="mt-1.5 flex-1 text-xs leading-relaxed text-ink-muted sm:text-sm">{l['lead'][:120]}…</p>
             <span class="mt-2 text-[11px] font-bold text-indigo-700 sm:text-xs">Open page →</span>
           </a>"""
@@ -372,6 +383,8 @@ def main():
         TOWN_NAMES[_l["slug"]] = _l["eyebrow"].split("· ")[-1]
     TOWN_NAMES["sirauli"] = "Sirauli"
     TOWN_NAMES["bareilly"] = "Bareilly"
+    for _l in all_locations:
+        TOWN_KM[TOWN_NAMES[_l["slug"]]] = _l.get("km", 0)
 
     for l in all_locations:
         body = f"location-{l['slug']}.html"
@@ -469,8 +482,8 @@ def main():
     generated.append({
         "out": "locations/index.html",
         "body": "locations.html",
-        "title": "Locations — Sirauli, Bareilly, Meerganj, Aonla, Shahbaad, Milak, Ramnagar",
-        "description": "DKSFQ Tech is based in Sirauli, Bareilly (PIN 243303) and works across Meerganj, Aonla, Shahbaad, Milak, Ramnagar and all of India. Local setup and staff training available.",
+        "title": "Locations — 15 Towns Around Sirauli, Bareilly | DKSFQ Tech",
+        "description": "DKSFQ Tech is based in Sirauli, Bareilly (PIN 243303). Distances from our studio: Dhinoora 2 km, Shivpuri 4 km, Meerganj and Shahbaad 15 km, Aonla 37 km, Bareilly 58 km — plus all of India remotely.",
         "canonical": "/locations/",
         "footer": "full",
         "robots": "index, follow, max-image-preview:large",

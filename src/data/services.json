@@ -201,23 +201,10 @@
       ],
       "areas": [
         "Sirauli",
-        "Meerganj",
-        "Shahbaad",
-        "Ramnagar",
-        "Aonla",
+        "Dhinoora",
         "Sona",
-        "Dhinora Gauri",
         "Shivpuri",
-        "Ganj",
-        "Kesapur",
-        "Palthha",
-        "Gulariya",
-        "Aliganj",
-        "Milak",
-        "Dhaneeli",
-        "Bara",
-        "Bareilly",
-        "Agra"
+        "Paltha"
       ],
       "faqs": [
         {
@@ -238,7 +225,8 @@
         "school-erp",
         "website-design",
         "custom-software-development"
-      ]
+      ],
+      "km": 0
     },
     {
       "slug": "bareilly",
@@ -252,19 +240,12 @@
         "We work in Bareilly city and across the district — Aonla, Meerganj, Shahbaad, Ramnagar, Aliganj, Bara, Milak, Faridpur, Baheri, Nawabganj and the towns in between. If you are outside our in-person range, the same process runs on WhatsApp and video calls; the only difference is who holds the laptop."
       ],
       "areas": [
-        "Bareilly city",
+        "Bareilly",
         "Aonla",
-        "Meerganj",
-        "Shahbaad",
-        "Ramnagar",
-        "Aliganj",
-        "Bara",
+        "Alinganj",
         "Milak",
-        "Faridpur",
-        "Baheri",
-        "Nawabganj",
-        "Sirauli",
-        "Agra"
+        "Dhanelli",
+        "Sirauli"
       ],
       "faqs": [
         {
@@ -285,7 +266,8 @@
         "school-erp",
         "shop-os",
         "custom-software-development"
-      ]
+      ],
+      "km": 58
     },
     {
       "slug": "meerganj",
@@ -300,12 +282,11 @@
       ],
       "areas": [
         "Meerganj",
-        "Sirauli",
-        "Aonla",
         "Shahbaad",
         "Ramnagar",
-        "Bareilly",
-        "Milak"
+        "Gulriya",
+        "Dhanelli",
+        "Sirauli"
       ],
       "focus": [
         "shop-os",
@@ -325,7 +306,8 @@
           "q": "Can we start with billing and add a website later?",
           "a": "That is the usual order. Start with the counter because it pays for itself first, then add the website when you want customers finding you on search."
         }
-      ]
+      ],
+      "km": 15
     },
     {
       "slug": "aonla",
@@ -340,12 +322,11 @@
       ],
       "areas": [
         "Aonla",
-        "Meerganj",
-        "Sirauli",
-        "Shahbaad",
+        "Alinganj",
+        "Milak",
+        "Dhanelli",
         "Bareilly",
-        "Ramnagar",
-        "Milak"
+        "Sirauli"
       ],
       "focus": [
         "custom-software-development",
@@ -365,7 +346,8 @@
           "q": "What if we already have software we paid for?",
           "a": "Send us a screenshot and we will tell you honestly whether to keep it, extend it, or replace it — before you spend anything with us."
         }
-      ]
+      ],
+      "km": 37
     },
     {
       "slug": "shahbaad",
@@ -380,12 +362,11 @@
       ],
       "areas": [
         "Shahbaad",
-        "Sirauli",
         "Meerganj",
-        "Aonla",
         "Ramnagar",
-        "Bareilly",
-        "Milak"
+        "Gulriya",
+        "Dhanelli",
+        "Sirauli"
       ],
       "focus": [
         "school-erp",
@@ -405,7 +386,8 @@
           "q": "Will the website work on a slow connection?",
           "a": "That is the design target. Compressed images, no heavy page builders, and a layout tested at 360 px width on a 4G connection."
         }
-      ]
+      ],
+      "km": 15
     },
     {
       "slug": "milak",
@@ -420,12 +402,11 @@
       ],
       "areas": [
         "Milak",
-        "Bareilly",
-        "Aonla",
-        "Shahbaad",
-        "Sirauli",
+        "Dhanelli",
         "Meerganj",
-        "Ramnagar"
+        "Shahbaad",
+        "Ramnagar",
+        "Sirauli"
       ],
       "focus": [
         "shop-os",
@@ -445,7 +426,8 @@
           "q": "What if the internet goes down during billing?",
           "a": "Billing is designed to keep working locally and sync when the connection returns, so a dropped line does not stop the queue."
         }
-      ]
+      ],
+      "km": 23
     },
     {
       "slug": "ramnagar",
@@ -460,12 +442,11 @@
       ],
       "areas": [
         "Ramnagar",
-        "Sirauli",
-        "Bareilly",
         "Meerganj",
-        "Aonla",
         "Shahbaad",
-        "Milak"
+        "Gulriya",
+        "Dhanelli",
+        "Sirauli"
       ],
       "focus": [
         "website-design",
@@ -485,7 +466,328 @@
           "q": "Will you maintain it after launch?",
           "a": "Yes, either ad hoc or on a monthly plan. You also get the logins, so you are never dependent on us for a phone number change."
         }
-      ]
+      ],
+      "km": 15
+    },
+    {
+      "slug": "dhinoora",
+      "title": "Website & Billing Software in Dhinoora, Sirauli | DKSFQ",
+      "h1": "Two kilometres away — Dhinoora gets same-day attention.",
+      "eyebrow": "Local · Dhinoora",
+      "description": "Website design, billing software and School ERP for shops and schools in Dhinoora, 2 km from our Sirauli studio. Same-day visits, setup and staff training in person.",
+      "lead": "Dhinoora is close enough that \"we will come next week\" is not an excuse we can use. Our studio is 2 km away — if your counter needs setting up, it happens the same day you call.",
+      "body": [
+        "For shops this close, the practical difference is training. We do not hand over a login and disappear; we stand at the counter until the person actually billing is comfortable, because that is what decides whether the software gets used or abandoned in a week.",
+        "For schools and coaching centres in the area, fee receipts and parent alerts are usually the first fix — they cut down the phone calls that eat the office's morning."
+      ],
+      "areas": [
+        "Dhinoora",
+        "Sona",
+        "Shivpuri",
+        "Paltha",
+        "Kesarpur",
+        "Sirauli"
+      ],
+      "focus": [
+        "shop-os",
+        "school-erp",
+        "website-design"
+      ],
+      "faqs": [
+        {
+          "q": "How far is your studio from Dhinoora?",
+          "a": "2 km. Same-day visits are normal, and urgent counter problems get priority because there is no travel to schedule."
+        },
+        {
+          "q": "Do you charge for the visit?",
+          "a": "No. Visits for scoping, setup and staff training within this radius are part of the work, not a separate charge."
+        },
+        {
+          "q": "Can a small shop use Shop OS?",
+          "a": "Yes — it is built for single-counter shops, and the billing demo on this site is the same flow your staff will use."
+        }
+      ],
+      "km": 2
+    },
+    {
+      "slug": "sona",
+      "title": "Shop Billing & School Software in Sona | DKSFQ Tech",
+      "h1": "Sona businesses, two kilometres from our door.",
+      "eyebrow": "Local · Sona",
+      "description": "Counter billing, udhaar ledgers and fee management for shops and schools in Sona, 2 km from Sirauli. In-person setup, Hindi training, support that answers after launch.",
+      "lead": "At 2 km, Sona is effectively our neighbourhood. That matters most after launch, not during the sale — when a printer stops talking to the software at 6 pm on a Saturday, somebody can actually come and look.",
+      "body": [
+        "What we set up here is deliberately simple: a billing counter that takes ten seconds per customer, a ledger that remembers who owes what, and a daily summary the owner can read on a phone instead of counting slips at night.",
+        "Schools and coaching centres in the area usually start with digital fee receipts, because that one change removes most of the arguments at the office window."
+      ],
+      "areas": [
+        "Sona",
+        "Dhinoora",
+        "Shivpuri",
+        "Paltha",
+        "Kesarpur",
+        "Sirauli"
+      ],
+      "focus": [
+        "shop-os",
+        "website-design",
+        "school-erp"
+      ],
+      "faqs": [
+        {
+          "q": "How far is Sona from your studio?",
+          "a": "2 km from Sirauli. We can visit the same day for setup or a problem that cannot wait."
+        },
+        {
+          "q": "Is training in Hindi?",
+          "a": "Yes. Counter staff are trained in Hindi, on your own machine, at your own counter."
+        },
+        {
+          "q": "What happens if the power or internet drops?",
+          "a": "Billing keeps working locally and syncs when the connection returns, so a dropped line does not stop the queue."
+        }
+      ],
+      "km": 2
+    },
+    {
+      "slug": "shivpuri",
+      "title": "Website Design & Software in Shivpuri, Bareilly | DKSFQ",
+      "h1": "A real web presence for Shivpuri businesses.",
+      "eyebrow": "Local · Shivpuri",
+      "description": "Website design, shop billing and school software for businesses in Shivpuri, 4 km from Sirauli. Mobile-first sites that open fast on 4G, priced for local businesses.",
+      "lead": "Four kilometres out, most first-time enquiries are about credibility: a shop, clinic or contractor who needs something to send on WhatsApp that does not look like a template from 2015.",
+      "body": [
+        "A small site done properly — five to seven pages, real photos, a working enquiry route to your phone — is usually enough, and it takes days rather than months. We do not upsell a booking engine to a business that needs a phone number to ring.",
+        "Where there is a counter, we pair the site with billing software so the same customer who found you online can be billed without a second system."
+      ],
+      "areas": [
+        "Shivpuri",
+        "Paltha",
+        "Dhinoora",
+        "Sona",
+        "Kesarpur",
+        "Sirauli"
+      ],
+      "focus": [
+        "website-design",
+        "shop-os",
+        "custom-software-development"
+      ],
+      "faqs": [
+        {
+          "q": "How far is Shivpuri from you?",
+          "a": "4 km from the Sirauli studio — close enough for in-person scoping and handover."
+        },
+        {
+          "q": "How long does a small website take?",
+          "a": "Five to twelve working days from approved content. Photos and text decide the real date more than the build does."
+        },
+        {
+          "q": "Will it open on a cheap phone?",
+          "a": "That is the design target: compressed images, no heavy page builder, tested at 360 px width on a 4G connection."
+        }
+      ],
+      "km": 4
+    },
+    {
+      "slug": "paltha",
+      "title": "Billing Software & Websites in Paltha | DKSFQ Tech",
+      "h1": "Five kilometres from the studio, Paltha included.",
+      "eyebrow": "Local · Paltha",
+      "description": "Shop billing software, udhaar ledgers and websites for businesses in Paltha, 5 km from Sirauli. Local setup, staff training, written quotes and support after launch.",
+      "lead": "Paltha is a short drive, which means the awkward part of software — the first week, when nobody remembers which button to press — can be handled in person rather than over a phone call.",
+      "body": [
+        "Most stores this size need the same three things: fast billing, a ledger that does not depend on memory, and a stock warning before the shelf is empty. That is Shop OS in its basic configuration, not a custom build.",
+        "If you also want customers to find you on search, the website is a separate, small job — and we will tell you honestly if it is not worth doing yet."
+      ],
+      "areas": [
+        "Paltha",
+        "Shivpuri",
+        "Kesarpur",
+        "Dhinoora",
+        "Sona",
+        "Sirauli"
+      ],
+      "focus": [
+        "shop-os",
+        "website-design",
+        "school-erp"
+      ],
+      "faqs": [
+        {
+          "q": "How far is Paltha from your studio?",
+          "a": "5 km from Sirauli. Setup and training visits are scheduled within a day or two."
+        },
+        {
+          "q": "Do I have to buy a new computer?",
+          "a": "Usually not. Shop OS runs on the phone or desktop you already own; a thermal printer is the only common add-on."
+        },
+        {
+          "q": "Is there a monthly fee?",
+          "a": "Only if you choose a support or hosting plan. A one-time build with you running it yourself is also fine."
+        }
+      ],
+      "km": 5
+    },
+    {
+      "slug": "kesarpur",
+      "title": "School ERP & Shop Software in Kesarpur | DKSFQ Tech",
+      "h1": "Schools and shops in Kesarpur, six kilometres out.",
+      "eyebrow": "Local · Kesarpur",
+      "description": "School ERP, fee management, parent alerts and shop billing software for Kesarpur, 6 km from Sirauli. Staff training in Hindi, on-site setup, support that answers.",
+      "lead": "Kesarpur is close enough for us to treat like our own neighbourhood — which is why schools here get the same in-person rollout that a bigger town would: data import, staff training, and a parallel run before the register is retired.",
+      "body": [
+        "The rollout order matters. Fees first, because that is where disputes start. Attendance next, because that is where parents notice change fastest. Exams and practice last, once the office is comfortable.",
+        "For shops, the counter comes first and everything else follows — because a system nobody uses at billing time never gets used at all."
+      ],
+      "areas": [
+        "Kesarpur",
+        "Paltha",
+        "Shivpuri",
+        "Dhinoora",
+        "Sona",
+        "Sirauli"
+      ],
+      "focus": [
+        "school-erp",
+        "shop-os",
+        "website-design"
+      ],
+      "faqs": [
+        {
+          "q": "How far is Kesarpur from Sirauli?",
+          "a": "6 km. We schedule school training sessions during working hours so the office is not disrupted twice."
+        },
+        {
+          "q": "Do parents have to install anything?",
+          "a": "No. Receipts and absence alerts reach parents over WhatsApp and SMS."
+        },
+        {
+          "q": "Can we run the register in parallel at first?",
+          "a": "Yes, and we recommend it for the first two weeks so nothing is lost while staff adjust."
+        }
+      ],
+      "km": 6
+    },
+    {
+      "slug": "gulriya",
+      "title": "Billing Software & Website Design in Gulriya | DKSFQ",
+      "h1": "Fifteen kilometres out, Gulriya gets the same build.",
+      "eyebrow": "Local · Gulriya",
+      "description": "Retail billing software, udhaar ledgers and mobile-first websites for businesses in Gulriya, 15 km from Sirauli. Local visits, written scope, support after launch.",
+      "lead": "At 15 km we batch our visits rather than promising same-day arrivals — so scoping and training are scheduled on fixed days, and everything that can be done remotely is done remotely to keep it cheap for you.",
+      "body": [
+        "For a retail counter, the first priority is that the bill is saved before the customer has finished finding their wallet. The second is that the ledger tells the truth about who owes what, and since when.",
+        "Remote support covers most days after go-live, and any problem that needs hands on the machine gets a planned visit rather than a vague \"next week\"."
+      ],
+      "areas": [
+        "Gulriya",
+        "Meerganj",
+        "Shahbaad",
+        "Ramnagar",
+        "Dhanelli",
+        "Sirauli"
+      ],
+      "focus": [
+        "shop-os",
+        "website-design",
+        "ai-automation"
+      ],
+      "faqs": [
+        {
+          "q": "How far is Gulriya from your studio?",
+          "a": "15 km from Sirauli — about half an hour. Visits are scheduled on fixed days rather than on demand."
+        },
+        {
+          "q": "What happens if something breaks after the visit?",
+          "a": "Most issues are fixed remotely over a call the same day. Anything needing a physical visit goes into the next scheduled trip."
+        },
+        {
+          "q": "Can you bill in Hindi?",
+          "a": "Yes — bill headers, item names and receipts print in Hindi or English."
+        }
+      ],
+      "km": 15
+    },
+    {
+      "slug": "dhanelli",
+      "title": "School ERP & Shop Billing in Dhanelli | DKSFQ Tech",
+      "h1": "Dhanelli schools and shops, nineteen kilometres away.",
+      "eyebrow": "Local · Dhanelli",
+      "description": "School ERP, fee receipts, parent alerts and shop billing software for Dhanelli, 19 km from Sirauli. On-site rollout, staff training in Hindi, written quote before work starts.",
+      "lead": "Nineteen kilometres means we plan the trip instead of improvising it. School rollouts are scheduled as two or three fixed sessions — data import, staff training, and a go-live check — so your office is not interrupted repeatedly.",
+      "body": [
+        "For schools the biggest relief is at the fee window: a printed or WhatsApp receipt that matches the record, and a parent who no longer needs to call to confirm what they paid.",
+        "For shops and small stores, we start with counter billing and the credit ledger, because those two are what turn a busy day into a known number at closing time."
+      ],
+      "areas": [
+        "Dhanelli",
+        "Meerganj",
+        "Shahbaad",
+        "Milak",
+        "Ramnagar",
+        "Sirauli"
+      ],
+      "focus": [
+        "school-erp",
+        "shop-os",
+        "website-design"
+      ],
+      "faqs": [
+        {
+          "q": "How far is Dhanelli from Sirauli?",
+          "a": "19 km. Visits are planned in advance — usually two or three sessions for a school rollout."
+        },
+        {
+          "q": "Can the whole rollout be done remotely?",
+          "a": "Setup can, and often is. Training lands better in person, so we prefer at least one on-site session for staff."
+        },
+        {
+          "q": "Do you support the system after go-live?",
+          "a": "Yes — by phone and WhatsApp, with scheduled visits when something needs hands on the machine."
+        }
+      ],
+      "km": 19
+    },
+    {
+      "slug": "alinganj",
+      "title": "Custom Software & Website Company in Alinganj | DKSFQ",
+      "h1": "Alinganj's bigger businesses, running real systems.",
+      "eyebrow": "Local · Alinganj",
+      "description": "Custom software, School ERP, billing systems and websites for larger businesses in Alinganj, 35 km from Sirauli. Written scope, milestones and staff training across Bareilly district.",
+      "lead": "Thirty-five kilometres is where a market town starts behaving like a small city — more staff, more records, more chances for the owner to be the only person who knows how anything works. That is a software problem, not a staffing problem.",
+      "body": [
+        "This is the kind of place where custom work makes sense: multi-counter billing, staff roles and permissions, stock across locations, or a school with several branches whose fee records live in different registers.",
+        "We scope it in writing first, with screens and milestones, because at this size an undefined project is how money disappears. Travel for training is planned, not improvised."
+      ],
+      "areas": [
+        "Alinganj",
+        "Aonla",
+        "Milak",
+        "Dhanelli",
+        "Meerganj",
+        "Sirauli"
+      ],
+      "focus": [
+        "custom-software-development",
+        "school-erp",
+        "website-design"
+      ],
+      "faqs": [
+        {
+          "q": "How far is Alinganj from your studio?",
+          "a": "35 km. Scoping happens over a call or one planned visit; training is scheduled as fixed sessions after that."
+        },
+        {
+          "q": "Do you handle multi-branch operations?",
+          "a": "Yes — multiple counters or branches with shared stock, staff roles and a consolidated report for the owner."
+        },
+        {
+          "q": "What does custom software cost?",
+          "a": "It depends on screens, integrations and data. You get a written scope and price before any code is written, and the quoted price holds for the agreed scope."
+        }
+      ],
+      "km": 35
     }
   ]
 }

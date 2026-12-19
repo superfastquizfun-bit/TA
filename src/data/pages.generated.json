@@ -522,19 +522,7 @@
             },
             {
               "@type": "City",
-              "name": "Meerganj"
-            },
-            {
-              "@type": "City",
-              "name": "Shahbaad"
-            },
-            {
-              "@type": "City",
-              "name": "Ramnagar"
-            },
-            {
-              "@type": "City",
-              "name": "Aonla"
+              "name": "Dhinoora"
             },
             {
               "@type": "City",
@@ -542,51 +530,11 @@
             },
             {
               "@type": "City",
-              "name": "Dhinora Gauri"
-            },
-            {
-              "@type": "City",
               "name": "Shivpuri"
             },
             {
               "@type": "City",
-              "name": "Ganj"
-            },
-            {
-              "@type": "City",
-              "name": "Kesapur"
-            },
-            {
-              "@type": "City",
-              "name": "Palthha"
-            },
-            {
-              "@type": "City",
-              "name": "Gulariya"
-            },
-            {
-              "@type": "City",
-              "name": "Aliganj"
-            },
-            {
-              "@type": "City",
-              "name": "Milak"
-            },
-            {
-              "@type": "City",
-              "name": "Dhaneeli"
-            },
-            {
-              "@type": "City",
-              "name": "Bara"
-            },
-            {
-              "@type": "City",
-              "name": "Bareilly"
-            },
-            {
-              "@type": "City",
-              "name": "Agra"
+              "name": "Paltha"
             }
           ],
           "url": "https://dksfq.superfastquiz.in/locations/sirauli/",
@@ -666,7 +614,7 @@
           "areaServed": [
             {
               "@type": "City",
-              "name": "Bareilly city"
+              "name": "Bareilly"
             },
             {
               "@type": "City",
@@ -674,23 +622,7 @@
             },
             {
               "@type": "City",
-              "name": "Meerganj"
-            },
-            {
-              "@type": "City",
-              "name": "Shahbaad"
-            },
-            {
-              "@type": "City",
-              "name": "Ramnagar"
-            },
-            {
-              "@type": "City",
-              "name": "Aliganj"
-            },
-            {
-              "@type": "City",
-              "name": "Bara"
+              "name": "Alinganj"
             },
             {
               "@type": "City",
@@ -698,23 +630,11 @@
             },
             {
               "@type": "City",
-              "name": "Faridpur"
-            },
-            {
-              "@type": "City",
-              "name": "Baheri"
-            },
-            {
-              "@type": "City",
-              "name": "Nawabganj"
+              "name": "Dhanelli"
             },
             {
               "@type": "City",
               "name": "Sirauli"
-            },
-            {
-              "@type": "City",
-              "name": "Agra"
             }
           ],
           "url": "https://dksfq.superfastquiz.in/locations/bareilly/",
@@ -798,14 +718,6 @@
             },
             {
               "@type": "City",
-              "name": "Sirauli"
-            },
-            {
-              "@type": "City",
-              "name": "Aonla"
-            },
-            {
-              "@type": "City",
               "name": "Shahbaad"
             },
             {
@@ -814,11 +726,15 @@
             },
             {
               "@type": "City",
-              "name": "Bareilly"
+              "name": "Gulriya"
             },
             {
               "@type": "City",
-              "name": "Milak"
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
             }
           ],
           "url": "https://dksfq.superfastquiz.in/locations/meerganj/",
@@ -902,15 +818,15 @@
             },
             {
               "@type": "City",
-              "name": "Meerganj"
+              "name": "Alinganj"
             },
             {
               "@type": "City",
-              "name": "Sirauli"
+              "name": "Milak"
             },
             {
               "@type": "City",
-              "name": "Shahbaad"
+              "name": "Dhanelli"
             },
             {
               "@type": "City",
@@ -918,11 +834,7 @@
             },
             {
               "@type": "City",
-              "name": "Ramnagar"
-            },
-            {
-              "@type": "City",
-              "name": "Milak"
+              "name": "Sirauli"
             }
           ],
           "url": "https://dksfq.superfastquiz.in/locations/aonla/",
@@ -1006,15 +918,7 @@
             },
             {
               "@type": "City",
-              "name": "Sirauli"
-            },
-            {
-              "@type": "City",
               "name": "Meerganj"
-            },
-            {
-              "@type": "City",
-              "name": "Aonla"
             },
             {
               "@type": "City",
@@ -1022,11 +926,15 @@
             },
             {
               "@type": "City",
-              "name": "Bareilly"
+              "name": "Gulriya"
             },
             {
               "@type": "City",
-              "name": "Milak"
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
             }
           ],
           "url": "https://dksfq.superfastquiz.in/locations/shahbaad/",
@@ -1110,19 +1018,7 @@
             },
             {
               "@type": "City",
-              "name": "Bareilly"
-            },
-            {
-              "@type": "City",
-              "name": "Aonla"
-            },
-            {
-              "@type": "City",
-              "name": "Shahbaad"
-            },
-            {
-              "@type": "City",
-              "name": "Sirauli"
+              "name": "Dhanelli"
             },
             {
               "@type": "City",
@@ -1130,7 +1026,15 @@
             },
             {
               "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
               "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
             }
           ],
           "url": "https://dksfq.superfastquiz.in/locations/milak/",
@@ -1214,19 +1118,7 @@
             },
             {
               "@type": "City",
-              "name": "Sirauli"
-            },
-            {
-              "@type": "City",
-              "name": "Bareilly"
-            },
-            {
-              "@type": "City",
               "name": "Meerganj"
-            },
-            {
-              "@type": "City",
-              "name": "Aonla"
             },
             {
               "@type": "City",
@@ -1234,7 +1126,15 @@
             },
             {
               "@type": "City",
-              "name": "Milak"
+              "name": "Gulriya"
+            },
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
             }
           ],
           "url": "https://dksfq.superfastquiz.in/locations/ramnagar/",
@@ -1275,6 +1175,806 @@
           "@id": "/locations/ramnagar/#webpage",
           "url": "/locations/ramnagar/",
           "name": "Website Design & Business Software in Ramnagar | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/dhinoora/index.html",
+      "body": "location-dhinoora.html",
+      "title": "Website & Billing Software in Dhinoora, Sirauli | DKSFQ",
+      "description": "Website design, billing software and School ERP for shops and schools in Dhinoora, 2 km from our Sirauli studio. Same-day visits, setup and staff training in person.",
+      "canonical": "/locations/dhinoora/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Dhinoora",
+          "url": "/locations/dhinoora/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Two kilometres away — Dhinoora gets same-day attention.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Dhinoora"
+            },
+            {
+              "@type": "City",
+              "name": "Sona"
+            },
+            {
+              "@type": "City",
+              "name": "Shivpuri"
+            },
+            {
+              "@type": "City",
+              "name": "Paltha"
+            },
+            {
+              "@type": "City",
+              "name": "Kesarpur"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/dhinoora/",
+          "description": "Website design, billing software and School ERP for shops and schools in Dhinoora, 2 km from our Sirauli studio. Same-day visits, setup and staff training in person."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/dhinoora/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is your studio from Dhinoora?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "2 km. Same-day visits are normal, and urgent counter problems get priority because there is no travel to schedule."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you charge for the visit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Visits for scoping, setup and staff training within this radius are part of the work, not a separate charge."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can a small shop use Shop OS?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — it is built for single-counter shops, and the billing demo on this site is the same flow your staff will use."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/dhinoora/#webpage",
+          "url": "/locations/dhinoora/",
+          "name": "Website & Billing Software in Dhinoora, Sirauli | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/sona/index.html",
+      "body": "location-sona.html",
+      "title": "Shop Billing & School Software in Sona | DKSFQ Tech",
+      "description": "Counter billing, udhaar ledgers and fee management for shops and schools in Sona, 2 km from Sirauli. In-person setup, Hindi training, support that answers after launch.",
+      "canonical": "/locations/sona/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Sona",
+          "url": "/locations/sona/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Sona businesses, two kilometres from our door.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Sona"
+            },
+            {
+              "@type": "City",
+              "name": "Dhinoora"
+            },
+            {
+              "@type": "City",
+              "name": "Shivpuri"
+            },
+            {
+              "@type": "City",
+              "name": "Paltha"
+            },
+            {
+              "@type": "City",
+              "name": "Kesarpur"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/sona/",
+          "description": "Counter billing, udhaar ledgers and fee management for shops and schools in Sona, 2 km from Sirauli. In-person setup, Hindi training, support that answers after launch."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/sona/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Sona from your studio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "2 km from Sirauli. We can visit the same day for setup or a problem that cannot wait."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is training in Hindi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Counter staff are trained in Hindi, on your own machine, at your own counter."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens if the power or internet drops?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Billing keeps working locally and syncs when the connection returns, so a dropped line does not stop the queue."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/sona/#webpage",
+          "url": "/locations/sona/",
+          "name": "Shop Billing & School Software in Sona | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/shivpuri/index.html",
+      "body": "location-shivpuri.html",
+      "title": "Website Design & Software in Shivpuri, Bareilly | DKSFQ",
+      "description": "Website design, shop billing and school software for businesses in Shivpuri, 4 km from Sirauli. Mobile-first sites that open fast on 4G, priced for local businesses.",
+      "canonical": "/locations/shivpuri/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Shivpuri",
+          "url": "/locations/shivpuri/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "A real web presence for Shivpuri businesses.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Shivpuri"
+            },
+            {
+              "@type": "City",
+              "name": "Paltha"
+            },
+            {
+              "@type": "City",
+              "name": "Dhinoora"
+            },
+            {
+              "@type": "City",
+              "name": "Sona"
+            },
+            {
+              "@type": "City",
+              "name": "Kesarpur"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/shivpuri/",
+          "description": "Website design, shop billing and school software for businesses in Shivpuri, 4 km from Sirauli. Mobile-first sites that open fast on 4G, priced for local businesses."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/shivpuri/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Shivpuri from you?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "4 km from the Sirauli studio — close enough for in-person scoping and handover."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long does a small website take?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Five to twelve working days from approved content. Photos and text decide the real date more than the build does."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will it open on a cheap phone?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "That is the design target: compressed images, no heavy page builder, tested at 360 px width on a 4G connection."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/shivpuri/#webpage",
+          "url": "/locations/shivpuri/",
+          "name": "Website Design & Software in Shivpuri, Bareilly | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/paltha/index.html",
+      "body": "location-paltha.html",
+      "title": "Billing Software & Websites in Paltha | DKSFQ Tech",
+      "description": "Shop billing software, udhaar ledgers and websites for businesses in Paltha, 5 km from Sirauli. Local setup, staff training, written quotes and support after launch.",
+      "canonical": "/locations/paltha/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Paltha",
+          "url": "/locations/paltha/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Five kilometres from the studio, Paltha included.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Paltha"
+            },
+            {
+              "@type": "City",
+              "name": "Shivpuri"
+            },
+            {
+              "@type": "City",
+              "name": "Kesarpur"
+            },
+            {
+              "@type": "City",
+              "name": "Dhinoora"
+            },
+            {
+              "@type": "City",
+              "name": "Sona"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/paltha/",
+          "description": "Shop billing software, udhaar ledgers and websites for businesses in Paltha, 5 km from Sirauli. Local setup, staff training, written quotes and support after launch."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/paltha/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Paltha from your studio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "5 km from Sirauli. Setup and training visits are scheduled within a day or two."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I have to buy a new computer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually not. Shop OS runs on the phone or desktop you already own; a thermal printer is the only common add-on."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is there a monthly fee?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Only if you choose a support or hosting plan. A one-time build with you running it yourself is also fine."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/paltha/#webpage",
+          "url": "/locations/paltha/",
+          "name": "Billing Software & Websites in Paltha | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/kesarpur/index.html",
+      "body": "location-kesarpur.html",
+      "title": "School ERP & Shop Software in Kesarpur | DKSFQ Tech",
+      "description": "School ERP, fee management, parent alerts and shop billing software for Kesarpur, 6 km from Sirauli. Staff training in Hindi, on-site setup, support that answers.",
+      "canonical": "/locations/kesarpur/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Kesarpur",
+          "url": "/locations/kesarpur/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Schools and shops in Kesarpur, six kilometres out.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Kesarpur"
+            },
+            {
+              "@type": "City",
+              "name": "Paltha"
+            },
+            {
+              "@type": "City",
+              "name": "Shivpuri"
+            },
+            {
+              "@type": "City",
+              "name": "Dhinoora"
+            },
+            {
+              "@type": "City",
+              "name": "Sona"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/kesarpur/",
+          "description": "School ERP, fee management, parent alerts and shop billing software for Kesarpur, 6 km from Sirauli. Staff training in Hindi, on-site setup, support that answers."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/kesarpur/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Kesarpur from Sirauli?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "6 km. We schedule school training sessions during working hours so the office is not disrupted twice."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do parents have to install anything?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Receipts and absence alerts reach parents over WhatsApp and SMS."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we run the register in parallel at first?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, and we recommend it for the first two weeks so nothing is lost while staff adjust."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/kesarpur/#webpage",
+          "url": "/locations/kesarpur/",
+          "name": "School ERP & Shop Software in Kesarpur | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/gulriya/index.html",
+      "body": "location-gulriya.html",
+      "title": "Billing Software & Website Design in Gulriya | DKSFQ",
+      "description": "Retail billing software, udhaar ledgers and mobile-first websites for businesses in Gulriya, 15 km from Sirauli. Local visits, written scope, support after launch.",
+      "canonical": "/locations/gulriya/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Gulriya",
+          "url": "/locations/gulriya/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Fifteen kilometres out, Gulriya gets the same build.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Gulriya"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/gulriya/",
+          "description": "Retail billing software, udhaar ledgers and mobile-first websites for businesses in Gulriya, 15 km from Sirauli. Local visits, written scope, support after launch."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/gulriya/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Gulriya from your studio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "15 km from Sirauli — about half an hour. Visits are scheduled on fixed days rather than on demand."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens if something breaks after the visit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most issues are fixed remotely over a call the same day. Anything needing a physical visit goes into the next scheduled trip."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you bill in Hindi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — bill headers, item names and receipts print in Hindi or English."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/gulriya/#webpage",
+          "url": "/locations/gulriya/",
+          "name": "Billing Software & Website Design in Gulriya | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/dhanelli/index.html",
+      "body": "location-dhanelli.html",
+      "title": "School ERP & Shop Billing in Dhanelli | DKSFQ Tech",
+      "description": "School ERP, fee receipts, parent alerts and shop billing software for Dhanelli, 19 km from Sirauli. On-site rollout, staff training in Hindi, written quote before work starts.",
+      "canonical": "/locations/dhanelli/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Dhanelli",
+          "url": "/locations/dhanelli/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Dhanelli schools and shops, nineteen kilometres away.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Milak"
+            },
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/dhanelli/",
+          "description": "School ERP, fee receipts, parent alerts and shop billing software for Dhanelli, 19 km from Sirauli. On-site rollout, staff training in Hindi, written quote before work starts."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/dhanelli/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Dhanelli from Sirauli?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "19 km. Visits are planned in advance — usually two or three sessions for a school rollout."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can the whole rollout be done remotely?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Setup can, and often is. Training lands better in person, so we prefer at least one on-site session for staff."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you support the system after go-live?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — by phone and WhatsApp, with scheduled visits when something needs hands on the machine."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/dhanelli/#webpage",
+          "url": "/locations/dhanelli/",
+          "name": "School ERP & Shop Billing in Dhanelli | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/alinganj/index.html",
+      "body": "location-alinganj.html",
+      "title": "Custom Software & Website Company in Alinganj | DKSFQ",
+      "description": "Custom software, School ERP, billing systems and websites for larger businesses in Alinganj, 35 km from Sirauli. Written scope, milestones and staff training across Bareilly district.",
+      "canonical": "/locations/alinganj/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Alinganj",
+          "url": "/locations/alinganj/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Alinganj's bigger businesses, running real systems.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Alinganj"
+            },
+            {
+              "@type": "City",
+              "name": "Aonla"
+            },
+            {
+              "@type": "City",
+              "name": "Milak"
+            },
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/alinganj/",
+          "description": "Custom software, School ERP, billing systems and websites for larger businesses in Alinganj, 35 km from Sirauli. Written scope, milestones and staff training across Bareilly district."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/alinganj/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Alinganj from your studio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "35 km. Scoping happens over a call or one planned visit; training is scheduled as fixed sessions after that."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you handle multi-branch operations?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — multiple counters or branches with shared stock, staff roles and a consolidated report for the owner."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does custom software cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It depends on screens, integrations and data. You get a written scope and price before any code is written, and the quoted price holds for the agreed scope."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/alinganj/#webpage",
+          "url": "/locations/alinganj/",
+          "name": "Custom Software & Website Company in Alinganj | DKSFQ",
           "isPartOf": {
             "@id": "#website"
           },
@@ -1589,8 +2289,8 @@
     {
       "out": "locations/index.html",
       "body": "locations.html",
-      "title": "Locations — Sirauli, Bareilly, Meerganj, Aonla, Shahbaad, Milak, Ramnagar",
-      "description": "DKSFQ Tech is based in Sirauli, Bareilly (PIN 243303) and works across Meerganj, Aonla, Shahbaad, Milak, Ramnagar and all of India. Local setup and staff training available.",
+      "title": "Locations — 15 Towns Around Sirauli, Bareilly | DKSFQ Tech",
+      "description": "DKSFQ Tech is based in Sirauli, Bareilly (PIN 243303). Distances from our studio: Dhinoora 2 km, Shivpuri 4 km, Meerganj and Shahbaad 15 km, Aonla 37 km, Bareilly 58 km — plus all of India remotely.",
       "canonical": "/locations/",
       "footer": "full",
       "robots": "index, follow, max-image-preview:large",
@@ -1663,6 +2363,54 @@
               "position": 7,
               "name": "Ramnagar",
               "url": "https://dksfq.superfastquiz.in/locations/ramnagar/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Dhinoora",
+              "url": "https://dksfq.superfastquiz.in/locations/dhinoora/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Sona",
+              "url": "https://dksfq.superfastquiz.in/locations/sona/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Shivpuri",
+              "url": "https://dksfq.superfastquiz.in/locations/shivpuri/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "Paltha",
+              "url": "https://dksfq.superfastquiz.in/locations/paltha/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "Kesarpur",
+              "url": "https://dksfq.superfastquiz.in/locations/kesarpur/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "Gulriya",
+              "url": "https://dksfq.superfastquiz.in/locations/gulriya/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "Dhanelli",
+              "url": "https://dksfq.superfastquiz.in/locations/dhanelli/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "Alinganj",
+              "url": "https://dksfq.superfastquiz.in/locations/alinganj/"
             }
           ]
         }

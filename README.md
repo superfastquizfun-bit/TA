@@ -43,14 +43,8 @@ Never edit generated HTML by hand — edit `src/` and rebuild.
 | `/industries/retail-shops/` | Industry landing (generated) | full |
 | `/industries/housing-societies/` | Industry landing (generated) | full |
 | `/industries/pharmacies/` | Industry landing (generated) | full |
-| `/locations/` | Location hub — 7 towns + "not on the list" | full |
-| `/locations/sirauli/` | Local landing — PIN 243303, NAP card | full |
-| `/locations/bareilly/` | Local landing — district coverage | full |
-| `/locations/meerganj/` | Local landing — shop + school systems | full |
-| `/locations/aonla/` | Local landing — traders, credit ledgers | full |
-| `/locations/shahbaad/` | Local landing — schools, fees, receipts | full |
-| `/locations/milak/` | Local landing — pharmacy/batch, billing | full |
-| `/locations/ramnagar/` | Local landing — first websites, counters | full |
+| `/locations/` | Location hub — 15 towns, sorted by distance | full |
+| `/locations/<town>/` | 15 local landing pages (see table below) | full |
 | `/products/` | Product hub | full |
 | `/products/school-erp/` | School ERP + module demo | full |
 | `/products/shop-os/` | Shop OS + counter billing demo | full |
@@ -67,6 +61,20 @@ Never edit generated HTML by hand — edit `src/` and rebuild.
 
 31 pages build from this table's sources; 29 are indexable and appear in `sitemap.xml`.
 
+### Local pages and distances
+
+Distances are from the Sirauli studio, supplied by the client and used verbatim in
+copy, hero badges and the location hub. `/locations/` is sorted by distance.
+
+| Town | km | Town | km | Town | km |
+|---|---|---|---|---|---|
+| Sirauli | studio | Kesarpur | 6 | Milak | 23 |
+| Dhinoora | 2 | Meerganj | 15 | Alinganj | 35 |
+| Sona | 2 | Shahbaad | 15 | Aonla | 37 |
+| Shivpuri | 4 | Ramnagar | 15 | Bareilly | 58 |
+| Paltha | 5 | Gulriya | 15 | | |
+| | | Dhanelli | 19 | | |
+
 ### Generated pages
 
 `/services/*`, `/industries/*` and `/locations/*` are produced by `src/gen_extra.py` from
@@ -79,7 +87,6 @@ Still to build: `/pricing/`, `/faq/`, `/process/`, `/services/*` detail pages,
 ## Still to build
 
 - `/blog/` index + 6 posts (long-form SEO content — the last block in the split plan)
-- Local pages for the remaining towns (Dhinora Gauri, Shivpuri, Ganj, Kesapur, Palthha, Gulariya, Aliganj, Dhaneeli, Bara)
 - Real APK URL, Play Store status and demo credentials for School ERP / Shop OS (waiting on client input)
 
 ## Tests
