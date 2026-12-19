@@ -53,6 +53,13 @@ Never edit generated HTML by hand — edit `src/` and rebuild.
 | `/process/` | 5-step delivery process | full |
 | `/pricing/` | Pricing framework (no fake numbers) | full |
 | `/faq/` | 15 grouped Q&As + FAQPage schema | full |
+| `/blog/` | Blog index — 6 articles, Blog schema | full |
+| `/blog/school-erp-cost-in-india/` | Article (Schools) | full |
+| `/blog/kirana-billing-software-guide/` | Article (Retail) | full |
+| `/blog/website-speed-small-business/` | Article (Web) | full |
+| `/blog/whatsapp-business-automation/` | Article (Automation) | full |
+| `/blog/society-gate-security-register/` | Article (Societies) | full |
+| `/blog/local-seo-bareilly-business/` | Article (Local SEO) | full |
 | `/privacy-policy/`, `/terms/` | Legal | slim |
 | `/refund-cancellation-policy/` | Refund & cancellation | slim |
 | `/nda-confidentiality-policy/` | Confidentiality / NDA | slim |
@@ -77,17 +84,26 @@ copy, hero badges and the location hub. `/locations/` is sorted by distance.
 
 ### Generated pages
 
-`/services/*`, `/industries/*` and `/locations/*` are produced by `src/gen_extra.py` from
-`src/data/services.json` and `src/data/industries.json`, then merged into the build
-via `src/data/pages.generated.json`. Edit the JSON, run `python3 src/gen_extra.py && npm run build`.
+`/services/*`, `/industries/*` and `/locations/*` come from `src/gen_extra.py`
+(`src/data/services.json`, `src/data/industries.json` → `src/data/pages.generated.json`).
+
+`/blog/*` comes from `src/gen_blog.py` (`src/data/blog.json` → `src/data/pages.blog.json`).
+
+`npm run build` runs both generators, then `src/build.py`, then Tailwind. Edit the JSON —
+never the generated HTML.
 
 Still to build: `/pricing/`, `/faq/`, `/process/`, `/services/*` detail pages,
 `/locations/sirauli/` + `/locations/bareilly/`, `/industries/*`, `/blog/*`, refund & NDA policies.
 
 ## Still to build
 
-- `/blog/` index + 6 posts (long-form SEO content — the last block in the split plan)
 - Real APK URL, Play Store status and demo credentials for School ERP / Shop OS (waiting on client input)
+
+## Adding a blog post
+
+1. Add an object to `src/data/blog.json` (`slug, title, h1, eyebrow, category, description, date, read, excerpt, sections[], faqs[]`).
+2. `npm run build`.
+3. `/blog/`, the post page, `sitemap.xml` and the Blog/BlogPosting/FAQPage schema are all generated automatically.
 
 ## Tests
 

@@ -1,0 +1,357 @@
+{
+  "posts": [
+    {
+      "slug": "school-erp-cost-in-india",
+      "title": "School ERP Cost in India: What Actually Decides the Price",
+      "h1": "School ERP kitne ka padta hai? The honest breakdown.",
+      "eyebrow": "Blog · Schools",
+      "category": "Schools",
+      "description": "What a school ERP really costs in India and why quotes range from ₹15,000 to ₹15 lakh — the five cost drivers, what cheap software actually costs you, and what to demand in writing.",
+      "date": "2026-12-19",
+      "read": 8,
+      "excerpt": "Quotes for the same school range from fifteen thousand to fifteen lakh. Here is what actually moves that number — and what cheap software ends up costing in staff hours.",
+      "sections": [
+        {
+          "h2": "Why identical schools get wildly different quotes",
+          "paras": [
+            "Ask three vendors to quote for the same 600-student school and you will get three numbers that have nothing to do with each other. One will say ₹18,000 a year. Another will say ₹2.5 lakh one-time. A third will say ₹40,000 a year forever, plus GST, plus a setup fee nobody mentioned on the call.",
+            "None of them are necessarily lying. They are pricing three different products and calling all of them \"school ERP\". One is a fee receipt printer. One is a full management system. One is a licence to software built for a chain of schools, sold to you at a discount because most of it will never be switched on."
+          ]
+        },
+        {
+          "h2": "The five things that actually decide your cost",
+          "paras": ["Before you compare a single quote, make each vendor answer these five. The answers, not the price, tell you what you are buying."],
+          "list": [
+            "Number of modules — fees alone is a small job. Fees plus attendance plus exams plus transport plus hostel is a different category of software and a different category of support.",
+            "Student data import — if they will not import your existing register, your office will type 600 students by hand. Ask who does that work and whether it is in the price.",
+            "Training — on-site or a YouTube link? Two sessions or none? This is where most \"cheap\" rollouts quietly die in month two.",
+            "Hosting and backups — included, or billed separately later? Ask what happens if a server fails on a fee-collection day.",
+            "Support after launch — a phone number that answers, or a ticket form? Ask for the response time in writing."
+          ]
+        },
+        {
+          "h2": "What 'cheap' actually costs a school",
+          "paras": [
+            "A software that saves ₹40,000 and then sits unused has cost the full amount plus the staff hours spent pretending to use it. The pattern is consistent: the office keeps a parallel register \"just in case\", the register becomes the real record, and the software becomes a formality nobody trusts.",
+            "The second failure mode is worse. A system that cannot produce a correct receipt under pressure turns a minor fee query into a public argument at the counter. In a town where everyone knows everyone, that reputation travels faster than any advertisement."
+          ]
+        },
+        {
+          "h2": "What to demand in writing before you pay",
+          "list": [
+            "The module list, with what is explicitly not included",
+            "The data migration scope — how many students, who types them, by when",
+            "Training: how many sessions, on-site or remote, in which language",
+            "Hosting, SSL and backup responsibility, named",
+            "Support response time during fee season, not just in general",
+            "Exit terms: how you get your data out if you leave"
+          ]
+        },
+        {
+          "h2": "A realistic rollout order",
+          "paras": [
+            "Do not switch everything on in one week. Start with fees and receipts, because that is where disputes and leakage live. Run the old register in parallel for two weeks. Then add attendance and parent alerts, which is the change parents notice fastest. Leave exams and practice for last, once the office is comfortable with the basics.",
+            "A school that follows that order usually reaches steady state in three to four weeks. A school that switches on nine modules at once usually abandons three of them by the second month."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Is a yearly subscription better than a one-time price?", "a": "A subscription is cheaper in year one and more expensive by year four. A one-time build with an optional support plan costs more upfront and less over time. Choose based on how long you intend to keep the system, not on which number is smaller today." },
+        { "q": "Can we keep our fee structure exactly as it is?", "a": "You should. Fee heads, instalments, concessions and late fees are configuration, not custom development. If a vendor insists on changing your process to fit their software, that tells you something." },
+        { "q": "What if our staff is not comfortable with computers?", "a": "Then training is the entire project. Budget for on-site sessions in Hindi, at your own desks, with the people who actually bill — not a demo to the principal followed by a PDF." }
+      ]
+    },
+    {
+      "slug": "kirana-billing-software-guide",
+      "title": "Billing Software for a Kirana Shop: 9 Questions Before You Pay",
+      "h1": "Nine questions to ask before you buy billing software.",
+      "eyebrow": "Blog · Retail",
+      "category": "Retail",
+      "description": "A practical checklist for choosing kirana and general-store billing software in India — speed at the counter, udhaar ledgers, stock alerts, offline billing and data export.",
+      "date": "2026-12-19",
+      "read": 7,
+      "excerpt": "Most billing software fails at the same three places: the counter queue, the udhaar register and the day the internet drops. Nine questions that expose all three.",
+      "sections": [
+        {
+          "h2": "What a counter actually needs",
+          "paras": [
+            "A billing screen has one job: get the customer out with a correct bill before they get impatient. Everything else — reports, stock, analytics — is a second job that matters after closing time.",
+            "Most software is built by people who have never stood behind a counter at 7 pm with a queue of eleven people. That is why so many screens have twenty fields when the customer wants two."
+          ]
+        },
+        {
+          "h2": "Nine questions to ask before you pay",
+          "list": [
+            "How many taps from opening the app to saving a bill for three items? If the answer is more than about eight, walk away.",
+            "Does it work when the internet drops? Billing must continue locally and sync later, otherwise a dead router stops your business.",
+            "Can a new employee bill comfortably after one shift, without you standing behind them?",
+            "Does the udhaar ledger show dates, part payments and a printable statement per customer?",
+            "Can you search a customer by name or phone and see their full history in one screen?",
+            "Does it warn you before stock runs out — and can that alert reach you on WhatsApp?",
+            "Can you export your items and customers to Excel? Your data must be portable, not trapped.",
+            "What does a thermal printer cost, and does the software support the model you can actually buy locally?",
+            "What happens on the day the vendor disappears? Ask who owns the data and where it is hosted."
+          ]
+        },
+        {
+          "h2": "The udhaar problem",
+          "paras": [
+            "Credit is where a small shop quietly loses money. Not because customers refuse to pay, but because nobody wants to be the person who asks. The notebook ages, the amount becomes awkward, and eventually a portion of it is simply written off in the owner's head.",
+            "A ledger that stamps every entry with a date changes that conversation. \"Your balance as of 3rd December is this\" is a statement, not an accusation. Software cannot collect money for you, but it can remove the embarrassment that stops you asking."
+          ]
+        },
+        {
+          "h2": "Stock, expiry and the invisible loss",
+          "paras": [
+            "For a general store the loss is usually stock-outs; for a medical store it is expiry. Both are invisible on a paper register until a physical count, which is precisely why they persist.",
+            "The fix is not a bigger system. It is one alert, delivered where you already look — your phone — that says which items are running low or expiring within 60 days. That single feature often pays for the software on its own."
+          ]
+        },
+        {
+          "h2": "Switching without losing your history",
+          "paras": [
+            "Nobody wants to re-enter 4,000 item names. A serious vendor will import your existing list from Excel or from your old software's export, and will tell you what cannot be migrated instead of discovering it on go-live day.",
+            "Do a two-week parallel run: bill on the new system, keep the old one open for checking. It slows you down slightly for a fortnight and eliminates the risk of a week of bills nobody can verify."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Do I need a computer or is a phone enough?", "a": "A phone is enough for a single counter. A desktop becomes worthwhile when you want a thermal printer, a customer-facing display or two counters billing at once." },
+        { "q": "Is there usually a monthly fee?", "a": "It varies. Some vendors charge monthly for hosting and updates; others sell a one-time licence. Ask for the total cost over three years, not the first invoice — that number is usually very different." },
+        { "q": "Can it handle GST billing?", "a": "If you are GST-registered, yes — invoices with GSTIN and HSN codes are standard. Tell the vendor at scoping, because retrofitting a tax format into a billing screen is more work than building it in." }
+      ]
+    },
+    {
+      "slug": "website-speed-small-business",
+      "title": "Why Your Website Takes 9 Seconds on 4G",
+      "h1": "Your website is fast on your laptop. It is not fast on your customer's phone.",
+      "eyebrow": "Blog · Web",
+      "category": "Web",
+      "description": "The five things that make Indian small-business websites slow on mobile — page builders, uncompressed images, render-blocking scripts — and how to check your own site in 60 seconds.",
+      "date": "2026-12-19",
+      "read": 6,
+      "excerpt": "Most slow sites are not badly designed. They are 8 MB of unoptimised images loaded through a page builder on a phone with two bars of signal.",
+      "sections": [
+        {
+          "h2": "Why slow sites happen",
+          "paras": [
+            "A website built on a laptop with fibre broadband and tested on the same laptop will always feel fast. The customer's reality is different: a mid-range Android phone, a 4G signal that fluctuates, a browser with six tabs already open, and a thumb that is ready to leave after about three seconds.",
+            "Speed problems are rarely mysterious. In small-business sites they come from the same five causes every time."
+          ]
+        },
+        {
+          "h2": "The five heaviest things on a typical Indian small-business site",
+          "list": [
+            "Images straight from a phone camera — a single hero photo at 4 MB, ten of them on the page.",
+            "A page builder that loads its own CSS, JavaScript and fonts before a single word appears.",
+            "Three font families with five weights each, downloaded from an external server.",
+            "A slider on the homepage that loads every slide, including the one nobody sees.",
+            "Tracking and chat widgets stacked at the top of the page, each one blocking the first paint."
+          ]
+        },
+        {
+          "h2": "What good actually looks like",
+          "paras": [
+            "Aim for the main content visible in under 2.5 seconds on a 4G connection, and a total page weight under 500 KB. Those numbers are achievable without compromising design — hero images at roughly 1200 pixels wide and 150–250 KB, system fonts or one web font, and no render-blocking scripts.",
+            "The simplest test: open your site on your own phone, on mobile data, with the browser cache cleared. Most owners have never done this. It is frequently a shock."
+          ]
+        },
+        {
+          "h2": "How to check your own site in 60 seconds",
+          "list": [
+            "Open it on mobile data, not Wi-Fi, with cache cleared.",
+            "Time how long until you can read the headline — not until the spinner stops.",
+            "Scroll to the bottom. If images pop in as you scroll, they were never optimised.",
+            "Check total page weight in your browser's developer tools, or ask your developer for it in writing.",
+            "Run the URL through Google's PageSpeed Insights and look at the mobile score, not desktop."
+          ]
+        },
+        {
+          "h2": "The business cost is not abstract",
+          "paras": [
+            "Every extra second is a percentage of visitors who leave before they read anything. For a shop that means a lost enquiry. For a school it means a parent who bounces to a competitor's site and never comes back to check.",
+            "The good news is that speed is fixable in a week for most small sites, without a redesign. Compression, image resizing, removing a slider and deferring scripts will usually cut load time by more than half."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Will a cheaper host fix my speed?", "a": "Rarely. Hosting matters, but a 9-second page is usually carrying 8 MB of images. Fix the weight first — it is free." },
+        { "q": "Do I have to redesign the whole site?", "a": "No. Most slow sites can be brought under 2.5 seconds with image compression, script deferral and removing what nobody uses." },
+        { "q": "Does speed affect Google ranking?", "a": "Yes, page experience is a ranking input. But the bigger effect is human: slow pages lose visitors before ranking ever gets a chance to matter." }
+      ]
+    },
+    {
+      "slug": "whatsapp-business-automation",
+      "title": "WhatsApp Automation Without Losing Customers",
+      "h1": "Automate the first reply. Never automate the whole conversation.",
+      "eyebrow": "Blog · Automation",
+      "category": "Automation",
+      "description": "How small businesses should use WhatsApp automation in India: three flows worth building first, where bots lose customers, the API costs nobody mentions, and a seven-day rollout.",
+      "date": "2026-12-19",
+      "read": 7,
+      "excerpt": "A customer messaging at 10:40 pm will buy from whoever replies first. Automation is not about replacing your staff — it is about not losing the night's enquiries.",
+      "sections": [
+        {
+          "h2": "What automation should and should not do",
+          "paras": [
+            "The value of automation is narrow and specific: reply instantly, capture the details, and hand a warm lead to a human. That is it. Everything beyond that tends to damage the relationship the business is trying to build.",
+            "A bot that pretends to be a person, loops when asked something unexpected, or traps the customer with no way to reach a human is worse than no bot at all. People forgive slow replies. They do not forgive being made to feel stupid."
+          ]
+        },
+        {
+          "h2": "The three flows worth building first",
+          "list": [
+            "Instant acknowledgement — greet, state hours, offer to take the requirement. This alone recovers enquiries that arrive after closing.",
+            "Catalogue or price-list delivery — send your product list, menu, fee structure or brochure automatically, then invite a question.",
+            "Enquiry capture into a sheet — name, need, phone, timestamp. A lead that lives only inside a chat thread is a lead that gets lost."
+          ]
+        },
+        {
+          "h2": "Where businesses get it wrong",
+          "list": [
+            "Building ten flows before one works. Start with acknowledgement, measure it, then add.",
+            "No escape hatch. There must always be a phrase like \"talk to a person\" that routes to a human immediately.",
+            "Automating price negotiation. Quotes that take judgement should reach a human, not a template.",
+            "Forgetting the follow-up. The automation captures a lead; nobody assigns it, nobody calls, and the tool gets blamed."
+          ]
+        },
+        {
+          "h2": "The costs nobody mentions on the sales call",
+          "paras": [
+            "Official WhatsApp Business API is billed by Meta per conversation, and the rates differ by category and change over time. Ask the vendor for today's rate card rather than accepting \"it is free\" — it is not, once you move past the sandbox.",
+            "You will also need a number dedicated to the business (not the owner's personal number, ideally), a verified business profile, and someone to maintain the reply content as your prices change. That last one is the actual ongoing cost, and it is staff time."
+          ]
+        },
+        {
+          "h2": "A seven-day rollout that does not break anything",
+          "paras": [
+            "Day one and two: collect every question your staff answers more than five times a day. That list is your automation content, and it comes from your team, not from a template.",
+            "Day three to five: build acknowledgement and catalogue delivery, with a human handoff. Day six: test with ten real customers while staff still answer manually. Day seven: switch on for after-hours only. Measure for two weeks before expanding."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Will customers know it is a bot?", "a": "They should. Say so in the first message. Pretending otherwise is the fastest way to lose trust permanently." },
+        { "q": "Do I need the paid API?", "a": "For reliable, high-volume official automation, yes. For low volume you can start with simpler tooling and upgrade when the numbers justify it." },
+        { "q": "Who owns the conversation data?", "a": "You do. Insist on exportable storage you control, and avoid vendors who treat your customer list as their asset." }
+      ]
+    },
+    {
+      "slug": "society-gate-security-register",
+      "title": "Paper Gate Register vs Token Access: What Societies Actually Need",
+      "h1": "The paper gate register fails at exactly the moment you need it.",
+      "eyebrow": "Blog · Societies",
+      "category": "Societies",
+      "description": "Why housing society gate registers fail when an incident happens, what token-based visitor management changes, privacy obligations, and a rollout plan for a 200-flat society.",
+      "date": "2026-12-19",
+      "read": 6,
+      "excerpt": "Registers get checked only after something goes wrong — and that is precisely when the page is missing, illegible or written by a guard who left two months ago.",
+      "sections": [
+        {
+          "h2": "Why the paper register fails",
+          "paras": [
+            "A register depends on three things being true simultaneously: the guard writes legibly, the guard writes completely, and the register stays in one place. In practice none of the three hold for a full month.",
+            "Worse, the register is only ever consulted retrospectively — during a dispute or after a theft. That is the exact moment when an incomplete entry, a missing page or a signature that reads like a squiggle turns into a committee argument instead of a record."
+          ]
+        },
+        {
+          "h2": "What token access changes",
+          "list": [
+            "Every entry is timestamped automatically, so the question \"who came in at 8:40 pm\" has an answer in seconds.",
+            "Residents approve visitors on their phone instead of five missed calls to the guard.",
+            "Guards rotate without losing institutional memory — the record lives in the system, not in the guard's head.",
+            "Delivery staff get repeat entries instead of being interrogated every day, which is better for them and faster for the gate.",
+            "The committee can produce a report for police or insurer without reconstructing anything by hand."
+          ]
+        },
+        {
+          "h2": "Privacy is not an afterthought here",
+          "paras": [
+            "A visitor log is personal data — names, phone numbers, movement patterns. Societies should insist that it lives under their control, is exportable, and is deleted on a defined schedule rather than accumulating forever.",
+            "Be careful with vendors who want to own the visitor data or monetise it. A society's gate log is not an advertising asset, and any vendor who treats it as one should be disqualified on the spot."
+          ]
+        },
+        {
+          "h2": "Rollout for a 200-flat society",
+          "paras": [
+            "Train the guards first, in their language, at their post, during their shift. Residents second, with a one-page explanation and a WhatsApp group message. Committee last — they mostly need the monthly report, not the app.",
+            "Expect a noisy first week while residents forget they need to approve. Plan for the manager to be available in that week specifically. By week three the complaints usually shift from \"this is inconvenient\" to \"why did we not do this earlier\"."
+          ]
+        },
+        {
+          "h2": "What to measure afterwards",
+          "paras": [
+            "Time to answer \"who entered on this date\" — should go from half an hour of page-turning to under a minute. Percentage of entries with a complete name and phone. Number of resident approval calls the guard makes per day, which should fall sharply.",
+            "If those three numbers do not improve, the system is not being used properly, and that is a training problem rather than a software problem."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Does the gate need internet?", "a": "Recommended, but a well-built flow queues entries locally when the line drops and syncs when it returns. Ask specifically what happens during an outage." },
+        { "q": "What about visitors who do not have a phone?", "a": "The guard-side app still records the entry manually. The system should never block a legitimate visitor because they lack a smartphone." },
+        { "q": "Who owns the visitor data?", "a": "The society. Insist on export and a deletion schedule in writing before you sign anything." }
+      ]
+    },
+    {
+      "slug": "local-seo-bareilly-business",
+      "title": "Local SEO for a Bareilly Business: The 7 Things That Matter",
+      "h1": "Ranking in Bareilly: what actually moves the needle.",
+      "eyebrow": "Blog · Local SEO",
+      "category": "Local SEO",
+      "description": "A practical local SEO guide for businesses in Bareilly district — Google Business Profile, NAP consistency, reviews, local pages, and the tactics that waste money.",
+      "date": "2026-12-19",
+      "read": 8,
+      "excerpt": "In a district town, local search is mostly one thing: your Google Business Profile, filled in properly, with real photos and a steady trickle of reviews.",
+      "sections": [
+        {
+          "h2": "The profile is the whole ballgame",
+          "paras": [
+            "When someone in Bareilly searches for a shop, school or service, the map results appear above everything else. Those three or four listings get the calls. Organic results below them get what is left.",
+            "Which means your Google Business Profile matters more than your website for local discovery. Most businesses in the district have one that was created once, half-filled, and never touched again — no photos, no hours, wrong category, no description."
+          ]
+        },
+        {
+          "h2": "The seven things that move local rankings",
+          "list": [
+            "Category — the primary category decides which searches you can appear in at all. Getting it wrong is the most common single mistake.",
+            "NAP consistency — name, address and phone identical everywhere: profile, website, Justdial, Facebook, IndiaMART, your letterhead.",
+            "Photos — real photographs of the shopfront, interior, staff and work. Not stock images. Add a few every month.",
+            "Reviews — steady and recent beats a burst then silence. Reply to every one, including the bad ones.",
+            "Local pages on your site — a genuine page for each town you actually serve, with real content, not a swapped city name.",
+            "Distance and prominence — you cannot move your shop, but prominence is earned through the five items above.",
+            "Website basics — mobile speed, a phone number that is tappable, and a page for each service you offer."
+          ]
+        },
+        {
+          "h2": "What does not work, and costs money",
+          "list": [
+            "Buying reviews. It works until it does not, and the penalty is your listing, which is your main source of calls.",
+            "Fifty thin location pages with the town name changed in the title. Google recognises it and it helps nobody.",
+            "Keyword stuffing the business name. It reads as spam to humans and violates the guidelines.",
+            "Paying for a \"top ten in India\" directory listing that nobody has ever visited.",
+            "Running ads before fixing the profile — you pay to send people to a listing with no photos and no hours."
+          ]
+        },
+        {
+          "h2": "A 90-day plan that is actually doable",
+          "paras": [
+            "Weeks one to two: fix the profile completely — category, hours, description, services, and twenty real photos. Weeks three to six: ask every satisfied customer at the counter for a review, and reply to all of them. Weeks seven to twelve: publish one genuinely useful local page per town you serve, and one article answering a question customers keep asking.",
+            "That is not glamorous. It is also more than most competitors in the district will do in a year."
+          ]
+        },
+        {
+          "h2": "Measuring it honestly",
+          "paras": [
+            "Track three numbers monthly: calls from the profile, direction requests, and website clicks. Google shows all three. If calls are rising while clicks are flat, your profile is doing the work — which is normal and fine.",
+            "Ignore vanity metrics like impressions without context. A thousand impressions from a neighbouring state that will never visit you is not progress."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How long until we see results?", "a": "Profile fixes can show movement in two to six weeks. Competitive search terms take months. Anyone promising page one in a week is selling you something that will not last." },
+        { "q": "Do we need a website if we have a profile?", "a": "The profile wins the call. The website wins the comparison after the call, when the customer checks whether you look credible. Both matter, for different moments." },
+        { "q": "Are local pages worth it for small towns?", "a": "Yes, if they are real. A page with genuine local content, distances and answers helps. Ten pages with the town name swapped in helps nothing and looks like what it is." }
+      ]
+    }
+  ]
+}

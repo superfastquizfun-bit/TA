@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>WhatsApp Automation Without Losing Customers | DKSFQ Tech</title>
+  <meta name="description" content="How small businesses should use WhatsApp automation in India: three flows worth building first, where bots lose customers, the API costs nobody mentions, and a seven-day rollout." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="DKSFQ Tech" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#050b1a" />
+  <link rel="canonical" href="https://dksfq.superfastquiz.in/blog/whatsapp-business-automation/" />
+
+  <!-- Local SEO signals (regional hints for non-Google engines & directories) -->
+  <meta name="geo.region" content="IN-UP" />
+  <meta name="geo.placename" content="Sirauli, Bareilly, Uttar Pradesh" />
+  <meta name="geo.position" content="28.3670;79.4304" />
+  <meta name="ICBM" content="28.3670, 79.4304" />
+
+  <!-- Icons & PWA -->
+  <link rel="icon" type="image/svg+xml" href="https://dksfq.superfastquiz.in/library/icons/dksfq.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://dksfq.superfastquiz.in/library/icons/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://dksfq.superfastquiz.in/library/icons/logo_apple.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="DKSFQ Tech" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="WhatsApp Automation Without Losing Customers | DKSFQ Tech" />
+  <meta property="og:description" content="How small businesses should use WhatsApp automation in India: three flows worth building first, where bots lose customers, the API costs nobody mentions, and a seven-day rollout." />
+  <meta property="og:url" content="https://dksfq.superfastquiz.in/blog/whatsapp-business-automation/" />
+  <meta property="og:image" content="https://dksfq.superfastquiz.in/library/icons/dksfq_banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WhatsApp Automation Without Losing Customers | DKSFQ Tech" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WhatsApp Automation Without Losing Customers | DKSFQ Tech" />
+  <meta name="twitter:description" content="How small businesses should use WhatsApp automation in India: three flows worth building first, where bots lose customers, the API costs nobody mentions, and a seven-day rollout." />
+  <meta name="twitter:image" content="https://dksfq.superfastquiz.in/library/icons/dksfq_banner.png" />
+
+  <link rel="alternate" hreflang="en-in" href="https://dksfq.superfastquiz.in/blog/whatsapp-business-automation/" />
+  <link rel="alternate" hreflang="x-default" href="https://dksfq.superfastquiz.in/blog/whatsapp-business-automation/" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Compiled Tailwind + brand CSS (no CDN in production) -->
+  <link rel="stylesheet" href="/assets/css/site.css" />
+
+  <!-- Icons (inline set — 18 KB instead of a 356 KB library) -->
+  <script src="/assets/js/icons.js" defer></script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/core.js" defer></script>
+  
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dksfq.superfastquiz.in/#organization",
+      "name": "DKSFQ Tech",
+      "url": "https://dksfq.superfastquiz.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://dksfq.superfastquiz.in/library/icons/fbg.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://dksfq.superfastquiz.in/library/icons/dksfq_banner.png",
+      "description": "Independent software studio building custom software, websites, School ERP, Shop OS and privacy-first systems. Based in Sirauli, Bareilly, Uttar Pradesh — serving clients across India.",
+      "telephone": "+917900364241",
+      "email": "admin@superfastquiz.in",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Sirauli",
+        "addressLocality": "Bareilly",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "243303",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://t.me/dksfq",
+        "https://wa.me/917900364241"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+917900364241",
+        "email": "admin@superfastquiz.in",
+        "contactType": "customer support",
+        "availableLanguage": [
+          "en",
+          "hi"
+        ],
+        "areaServed": "IN"
+      },
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Custom Software & Web Engineering"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "SoftwareApplication",
+            "name": "School ERP",
+            "applicationCategory": "EducationalApplication"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "SoftwareApplication",
+            "name": "Shop OS",
+            "applicationCategory": "BusinessApplication"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "SoftwareApplication",
+            "name": "EzuQori Browser",
+            "applicationCategory": "UtilitiesApplication"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://dksfq.superfastquiz.in/#localbusiness",
+      "name": "DKSFQ Tech",
+      "parentOrganization": {
+        "@id": "https://dksfq.superfastquiz.in/#organization"
+      },
+      "url": "https://dksfq.superfastquiz.in/",
+      "image": "https://dksfq.superfastquiz.in/library/icons/dksfq_banner.png",
+      "telephone": "+917900364241",
+      "email": "admin@superfastquiz.in",
+      "priceRange": "₹₹",
+      "currenciesAccepted": "INR",
+      "paymentAccepted": "UPI, Bank Transfer, Cash",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Sirauli",
+        "addressLocality": "Bareilly",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "243303",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "28.3670",
+        "longitude": "79.4304"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Sirauli"
+        },
+        {
+          "@type": "City",
+          "name": "Meerganj"
+        },
+        {
+          "@type": "City",
+          "name": "Shahbaad"
+        },
+        {
+          "@type": "City",
+          "name": "Ramnagar"
+        },
+        {
+          "@type": "City",
+          "name": "Aonla"
+        },
+        {
+          "@type": "City",
+          "name": "Sona"
+        },
+        {
+          "@type": "City",
+          "name": "Dhinora Gauri"
+        },
+        {
+          "@type": "City",
+          "name": "Shivpuri"
+        },
+        {
+          "@type": "City",
+          "name": "Ganj"
+        },
+        {
+          "@type": "City",
+          "name": "Kesapur"
+        },
+        {
+          "@type": "City",
+          "name": "Palthha"
+        },
+        {
+          "@type": "City",
+          "name": "Gulariya"
+        },
+        {
+          "@type": "City",
+          "name": "Aliganj"
+        },
+        {
+          "@type": "City",
+          "name": "Milak"
+        },
+        {
+          "@type": "City",
+          "name": "Dhaneeli"
+        },
+        {
+          "@type": "City",
+          "name": "Bara"
+        },
+        {
+          "@type": "City",
+          "name": "Bareilly"
+        },
+        {
+          "@type": "City",
+          "name": "Agra"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "10:00",
+        "closes": "19:00"
+      },
+      "knowsLanguage": [
+        "en",
+        "hi"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dksfq.superfastquiz.in/#website",
+      "url": "https://dksfq.superfastquiz.in/",
+      "name": "DKSFQ Tech",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://dksfq.superfastquiz.in/#organization"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "/blog/whatsapp-business-automation/#article",
+      "headline": "WhatsApp Automation Without Losing Customers",
+      "description": "How small businesses should use WhatsApp automation in India: three flows worth building first, where bots lose customers, the API costs nobody mentions, and a seven-day rollout.",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "articleSection": "Automation",
+      "wordCount": 367,
+      "author": {
+        "@id": "#organization"
+      },
+      "publisher": {
+        "@id": "#organization"
+      },
+      "isPartOf": {
+        "@id": "#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "/blog/whatsapp-business-automation/#webpage"
+      },
+      "inLanguage": "en-IN",
+      "url": "https://dksfq.superfastquiz.in/blog/whatsapp-business-automation/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "/blog/whatsapp-business-automation/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will customers know it is a bot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They should. Say so in the first message. Pretending otherwise is the fastest way to lose trust permanently."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need the paid API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For reliable, high-volume official automation, yes. For low volume you can start with simpler tooling and upgrade when the numbers justify it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who owns the conversation data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You do. Insist on exportable storage you control, and avoid vendors who treat your customer list as their asset."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "/blog/whatsapp-business-automation/#webpage",
+      "url": "/blog/whatsapp-business-automation/",
+      "name": "WhatsApp Automation Without Losing Customers",
+      "isPartOf": {
+        "@id": "#website"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dksfq.superfastquiz.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://dksfq.superfastquiz.in/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "WhatsApp Automation Without Losing Customers",
+          "item": "https://dksfq.superfastquiz.in/blog/whatsapp-business-automation/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-navy-950">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <!-- Header (shared across every page — edit only here) -->
+  <header id="mainHeader" class="sticky top-0 z-40 border-b border-white/10 bg-navy-900/85 backdrop-blur-md transition-all duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="/" class="flex items-center gap-2.5 text-left text-white" aria-label="DKSFQ Tech — home">
+        <img src="https://dksfq.superfastquiz.in/library/icons/dksfq.svg" onerror="this.onerror=null;this.src='https://dksfq.superfastquiz.in/library/icons/fbg.png';" alt="DKSFQ Tech" width="36" height="36" class="h-9 w-9 rounded-lg object-contain shadow-md shadow-cyan-500/20" />
+        <span class="font-display text-lg font-extrabold tracking-tight">DKSFQ <span class="text-cyan-400">Tech</span></span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav aria-label="Main navigation" class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <a href="/services/" data-nav="services" class="transition hover:text-cyan-300">What We Do</a>
+        <a href="/work/" data-nav="work" class="transition hover:text-cyan-300">Selected Work</a>
+
+        <div class="relative">
+          <button id="productsMenuBtn" type="button" aria-expanded="false" aria-controls="productsDropdown" class="inline-flex items-center gap-1 transition hover:text-limebrand">
+            <span>Products</span>
+            <i data-lucide="chevron-down" class="h-4 w-4"></i>
+          </button>
+          <div id="productsDropdown" class="absolute left-0 mt-3 hidden w-64 rounded-xl border border-white/15 bg-navy-800 p-2 shadow-2xl">
+            <a href="/products/" class="flex w-full flex-col rounded-lg p-2.5 text-left transition hover:bg-navy-700">
+              <span class="text-xs font-bold text-white">All Products</span>
+              <span class="text-[11px] text-slate-400">Compare every DKSFQ system</span>
+            </a>
+            <a href="/products/school-erp/" class="mt-1 flex w-full flex-col rounded-lg p-2.5 text-left transition hover:bg-navy-700">
+              <span class="text-xs font-bold text-cyan-300">School ERP</span>
+              <span class="text-[11px] text-slate-400">For school principals &amp; institutions</span>
+            </a>
+            <a href="/products/shop-os/" class="mt-1 flex w-full flex-col rounded-lg p-2.5 text-left transition hover:bg-navy-700">
+              <span class="text-xs font-bold text-limebrand">Shop OS <span class="ml-1 rounded bg-limebrand/20 px-1.5 py-0.5 text-[10px]">NEW</span></span>
+              <span class="text-[11px] text-slate-400">For small shop owners &amp; retail</span>
+            </a>
+            <a href="/products/ezuqori-browser/" class="mt-1 flex w-full flex-col rounded-lg p-2.5 text-left transition hover:bg-navy-700">
+              <span class="text-xs font-bold text-indigo-300">EzuQori Browser</span>
+              <span class="text-[11px] text-slate-400">No tracking · no ads · no data theft</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/about/" data-nav="about" class="transition hover:text-cyan-300">About</a>
+        <a href="/process/" data-nav="process" class="transition hover:text-cyan-300">Process</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="/contact/" data-nav="contact" class="hidden rounded-full bg-white px-4 py-2 text-xs font-bold text-navy-900 transition hover:bg-limebrand sm:inline-flex">
+          Get a Free Consultation
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu" class="inline-flex items-center justify-center rounded-lg border border-white/15 p-2 text-slate-200 hover:border-cyan-400 md:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-navy-900 px-4 py-4 md:hidden">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-2.5 text-sm font-medium text-slate-200">
+        <a href="/services/" class="py-1.5 text-left hover:text-cyan-300">What We Do</a>
+        <a href="/work/" class="py-1.5 text-left hover:text-cyan-300">Selected Work</a>
+        <a href="/products/" class="py-1.5 text-left text-white">All Products</a>
+        <a href="/products/school-erp/" class="py-1.5 pl-3 text-left text-cyan-300">School ERP</a>
+        <a href="/products/shop-os/" class="py-1.5 pl-3 text-left text-limebrand">Shop OS (New)</a>
+        <a href="/products/ezuqori-browser/" class="py-1.5 pl-3 text-left text-indigo-300">EzuQori Browser</a>
+        <a href="/about/" class="py-1.5 text-left hover:text-cyan-300">About Us</a>
+        <a href="/process/" class="py-1.5 text-left hover:text-cyan-300">How We Build</a>
+        <a href="/pricing/" class="py-1.5 text-left hover:text-cyan-300">Pricing</a>
+        <a href="/faq/" class="py-1.5 text-left hover:text-cyan-300">FAQ</a>
+        <a href="/blog/" class="py-1.5 text-left hover:text-cyan-300">Blog</a>
+        <a href="/locations/" class="py-1.5 text-left hover:text-cyan-300">Locations</a>
+        <a href="/contact/" class="mt-1 inline-flex justify-center rounded-full grad-btn px-4 py-2.5 font-bold text-white">Get a Free Consultation</a>
+      </nav>
+    </div>
+  </header>
+    <nav aria-label="Breadcrumb" class="border-b border-white/5 bg-navy-950/60">
+      <div class="mx-auto max-w-7xl px-4 py-2.5 sm:px-6 lg:px-8">
+        <ol class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400 sm:text-xs"><li><a href="/" class="transition hover:text-cyan-300">Home</a></li><li aria-hidden="true" class="text-slate-600">/</li><li><a href="/blog/" class="transition hover:text-cyan-300">Blog</a></li><li aria-hidden="true" class="text-slate-600">/</li><li aria-current="page" class="text-slate-300">WhatsApp Automation Without Losing Customers</li></ol>
+      </div>
+    </nav>
+  <main id="main">
+    <section class="relative overflow-hidden bg-navy-900 py-10 text-white sm:py-14 lg:py-16">
+      <img src="/library/bg/work-dark.jpg" alt="" width="900" height="494" loading="lazy" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20" />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-900/60 via-navy-900/40 to-navy-900"></div>
+      <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400 sm:text-xs">Blog · Automation</p>
+        <h1 class="mt-2 font-display text-2xl font-extrabold leading-tight tracking-tight sm:mt-3 sm:text-4xl">Automate the first reply. Never automate the whole conversation.</h1>
+        <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400 sm:text-xs">
+          <time datetime="2026-12-19">19 December 2026</time>
+          <span aria-hidden="true">·</span>
+          <span>7 min read</span>
+          <span aria-hidden="true">·</span>
+          <span>DKSFQ Tech, Sirauli</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="bg-paper-100 py-8 text-ink sm:py-12 lg:py-16">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <p class="border-l-2 border-indigo-500 pl-3 text-xs font-medium leading-relaxed text-ink sm:text-base sm:leading-7">A customer messaging at 10:40 pm will buy from whoever replies first. Automation is not about replacing your staff — it is about not losing the night's enquiries.</p>
+          <h2 class="mt-5 font-display text-base font-extrabold tracking-tight text-ink sm:text-2xl">What automation should and should not do</h2>
+          <p class="mt-2.5 text-xs leading-relaxed text-ink-muted sm:text-[15px] sm:leading-7">The value of automation is narrow and specific: reply instantly, capture the details, and hand a warm lead to a human. That is it. Everything beyond that tends to damage the relationship the business is trying to build.</p>
+          <p class="mt-2.5 text-xs leading-relaxed text-ink-muted sm:text-[15px] sm:leading-7">A bot that pretends to be a person, loops when asked something unexpected, or traps the customer with no way to reach a human is worse than no bot at all. People forgive slow replies. They do not forgive being made to feel stupid.</p>
+          <h2 class="mt-7 font-display text-base font-extrabold tracking-tight text-ink sm:text-2xl">The three flows worth building first</h2>
+          <ul class="mt-3 space-y-2 text-xs leading-relaxed text-ink-muted sm:text-[15px] sm:leading-7">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600"></span><span>Instant acknowledgement — greet, state hours, offer to take the requirement. This alone recovers enquiries that arrive after closing.</span></li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600"></span><span>Catalogue or price-list delivery — send your product list, menu, fee structure or brochure automatically, then invite a question.</span></li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600"></span><span>Enquiry capture into a sheet — name, need, phone, timestamp. A lead that lives only inside a chat thread is a lead that gets lost.</span></li>
+          </ul>
+          <h2 class="mt-7 font-display text-base font-extrabold tracking-tight text-ink sm:text-2xl">Where businesses get it wrong</h2>
+          <ul class="mt-3 space-y-2 text-xs leading-relaxed text-ink-muted sm:text-[15px] sm:leading-7">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600"></span><span>Building ten flows before one works. Start with acknowledgement, measure it, then add.</span></li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600"></span><span>No escape hatch. There must always be a phrase like "talk to a person" that routes to a human immediately.</span></li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600"></span><span>Automating price negotiation. Quotes that take judgement should reach a human, not a template.</span></li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600"></span><span>Forgetting the follow-up. The automation captures a lead; nobody assigns it, nobody calls, and the tool gets blamed.</span></li>
+          </ul>
+          <h2 class="mt-7 font-display text-base font-extrabold tracking-tight text-ink sm:text-2xl">The costs nobody mentions on the sales call</h2>
+          <p class="mt-2.5 text-xs leading-relaxed text-ink-muted sm:text-[15px] sm:leading-7">Official WhatsApp Business API is billed by Meta per conversation, and the rates differ by category and change over time. Ask the vendor for today's rate card rather than accepting "it is free" — it is not, once you move past the sandbox.</p>
+          <p class="mt-2.5 text-xs leading-relaxed text-ink-muted sm:text-[15px] sm:leading-7">You will also need a number dedicated to the business (not the owner's personal number, ideally), a verified business profile, and someone to maintain the reply content as your prices change. That last one is the actual ongoing cost, and it is staff time.</p>
+          <h2 class="mt-7 font-display text-base font-extrabold tracking-tight text-ink sm:text-2xl">A seven-day rollout that does not break anything</h2>
+          <p class="mt-2.5 text-xs leading-relaxed text-ink-muted sm:text-[15px] sm:leading-7">Day one and two: collect every question your staff answers more than five times a day. That list is your automation content, and it comes from your team, not from a template.</p>
+          <p class="mt-2.5 text-xs leading-relaxed text-ink-muted sm:text-[15px] sm:leading-7">Day three to five: build acknowledgement and catalogue delivery, with a human handoff. Day six: test with ten real customers while staff still answer manually. Day seven: switch on for after-hours only. Measure for two weeks before expanding.</p>
+
+        <div class="mt-8 rounded-2xl border border-ink/10 bg-white p-5 sm:p-6">
+          <p class="font-display text-sm font-extrabold sm:text-lg">Need this built, not just read about?</p>
+          <p class="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">We build in Sirauli, Bareilly and work with clients across India. One WhatsApp message gets you a written scope and price — free, no advance.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="/contact/" class="grad-btn rounded-full px-4 py-2 text-xs font-bold text-white sm:px-5 sm:py-2.5 sm:text-sm">Send your requirement</a>
+            <a href="/pricing/" class="rounded-full border border-ink/15 px-4 py-2 text-xs font-semibold text-ink transition hover:border-indigo-500 sm:px-5 sm:py-2.5 sm:text-sm">How we price</a>
+          </div>
+        </div>
+
+        <h2 class="mt-8 font-display text-lg font-extrabold tracking-tight sm:text-2xl">Questions this raises</h2>
+        <div class="mt-3 space-y-2.5">
+          <details class="group rounded-2xl border border-ink/10 bg-white px-4 py-3 open:shadow-sm sm:px-5 sm:py-4">
+            <summary class="cursor-pointer list-none font-display text-xs font-bold text-ink sm:text-base">Will customers know it is a bot?<span class="float-right text-indigo-700">⌄</span></summary>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">They should. Say so in the first message. Pretending otherwise is the fastest way to lose trust permanently.</p>
+          </details>
+          <details class="group rounded-2xl border border-ink/10 bg-white px-4 py-3 open:shadow-sm sm:px-5 sm:py-4">
+            <summary class="cursor-pointer list-none font-display text-xs font-bold text-ink sm:text-base">Do I need the paid API?<span class="float-right text-indigo-700">⌄</span></summary>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">For reliable, high-volume official automation, yes. For low volume you can start with simpler tooling and upgrade when the numbers justify it.</p>
+          </details>
+          <details class="group rounded-2xl border border-ink/10 bg-white px-4 py-3 open:shadow-sm sm:px-5 sm:py-4">
+            <summary class="cursor-pointer list-none font-display text-xs font-bold text-ink sm:text-base">Who owns the conversation data?<span class="float-right text-indigo-700">⌄</span></summary>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">You do. Insist on exportable storage you control, and avoid vendors who treat your customer list as their asset.</p>
+          </details>
+        </div>
+
+        <h2 class="mt-9 font-display text-sm font-extrabold uppercase tracking-wide text-ink-muted sm:text-base">Read next</h2>
+        <div class="mt-3 grid gap-3 sm:grid-cols-3">
+            <a href="/blog/society-gate-security-register/" class="group flex flex-col rounded-2xl border border-ink/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-indigo-400/60 hover:shadow-lg">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">Societies</p>
+              <p class="mt-1 flex-1 text-xs font-bold leading-snug text-ink sm:text-sm">The paper gate register fails at exactly the moment you need it.</p>
+              <span class="mt-2 text-[11px] font-semibold text-indigo-700">6 min read →</span>
+            </a>
+            <a href="/blog/local-seo-bareilly-business/" class="group flex flex-col rounded-2xl border border-ink/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-indigo-400/60 hover:shadow-lg">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">Local SEO</p>
+              <p class="mt-1 flex-1 text-xs font-bold leading-snug text-ink sm:text-sm">Ranking in Bareilly: what actually moves the needle.</p>
+              <span class="mt-2 text-[11px] font-semibold text-indigo-700">8 min read →</span>
+            </a>
+            <a href="/blog/school-erp-cost-in-india/" class="group flex flex-col rounded-2xl border border-ink/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-indigo-400/60 hover:shadow-lg">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">Schools</p>
+              <p class="mt-1 flex-1 text-xs font-bold leading-snug text-ink sm:text-sm">School ERP kitne ka padta hai? The honest breakdown.</p>
+              <span class="mt-2 text-[11px] font-semibold text-indigo-700">8 min read →</span>
+            </a>
+        </div>
+
+        <p class="mt-7 text-[11px] text-ink-muted/80">
+          <a href="/blog/" class="font-semibold text-indigo-700 underline">All articles</a> ·
+          <a href="/services/" class="font-semibold text-indigo-700 underline">Services</a> ·
+          <a href="/locations/" class="font-semibold text-indigo-700 underline">Locations</a>
+        </p>
+      </div>
+    </article>
+  </main>
+  <!-- Full footer — all commercial pages (edit only here) -->
+  <footer class="relative overflow-hidden bg-navy-950 pt-10 pb-6 text-slate-400 sm:pt-14 sm:pb-8">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 gap-5 border-b border-white/10 pb-6 sm:gap-6 sm:pb-8 lg:grid-cols-12 lg:gap-10 lg:pb-10">
+        <div class="col-span-2 lg:col-span-4">
+          <a href="/" class="inline-flex" aria-label="DKSFQ Tech — home">
+            <img src="https://dksfq.superfastquiz.in/library/icons/dksfq_bg.png" onerror="this.onerror=null;this.src='https://dksfq.superfastquiz.in/library/icons/fbg.png';" alt="DKSFQ Tech" width="180" height="44" loading="lazy" decoding="async" class="h-9 w-auto rounded-md object-contain sm:h-11" />
+          </a>
+          <p class="mt-2 text-[11px] font-medium text-white sm:mt-2.5 sm:text-sm">Your Requirement · Your System · Your Control</p>
+          <p class="mt-1.5 text-[11px] leading-relaxed text-slate-500">Built in Bareilly. Running across India.</p>
+          <address class="mt-2 not-italic text-[11px] leading-relaxed text-slate-500">
+            Sirauli, Bareilly, Uttar Pradesh 243303
+          </address>
+          <p class="mt-1.5 text-[11px] text-slate-500">
+            <a href="/locations/sirauli/" class="underline decoration-slate-600 transition hover:text-cyan-300">Sirauli</a>
+            ·
+            <a href="/locations/bareilly/" class="underline decoration-slate-600 transition hover:text-cyan-300">Bareilly</a>
+            ·
+            <a href="/locations/meerganj/" class="underline decoration-slate-600 transition hover:text-cyan-300">Meerganj</a>
+            ·
+            <a href="/locations/aonla/" class="underline decoration-slate-600 transition hover:text-cyan-300">Aonla</a>
+            ·
+            <a href="/locations/"><span class="underline decoration-slate-600">more</span></a>
+          </p>
+        </div>
+
+        <div class="col-span-1 lg:col-span-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-white sm:text-xs">Company</p>
+          <ul class="mt-2 space-y-1.5 text-[11px] sm:mt-2.5 sm:space-y-2 sm:text-xs">
+            <li><a href="/about/" class="transition hover:text-cyan-300">About</a></li>
+            <li><a href="/work/" class="transition hover:text-cyan-300">Selected Work</a></li>
+            <li><a href="/services/" class="transition hover:text-cyan-300">What We Do</a></li>
+            <li><a href="/process/" class="transition hover:text-cyan-300">How We Build</a></li>
+            <li><a href="/pricing/" class="transition hover:text-cyan-300">Pricing</a></li>
+            <li><a href="/faq/" class="transition hover:text-cyan-300">FAQ</a></li>
+            <li><a href="/blog/" class="transition hover:text-cyan-300">Blog</a></li>
+            <li><a href="/locations/" class="transition hover:text-cyan-300">Locations</a></li>
+            <li><a href="/contact/" class="transition hover:text-cyan-300">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-1 lg:col-span-3">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-white sm:text-xs">Products</p>
+          <ul class="mt-2 space-y-1.5 text-[11px] sm:mt-2.5 sm:space-y-2 sm:text-xs">
+            <li><a href="/products/" class="transition hover:text-cyan-300">All Products</a></li>
+            <li><a href="/products/school-erp/" class="transition hover:text-cyan-300">School ERP</a></li>
+            <li><a href="/products/shop-os/" class="transition hover:text-cyan-300">Shop OS</a></li>
+            <li><a href="/products/ezuqori-browser/" class="transition hover:text-cyan-300">EzuQori Browser</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-2 lg:col-span-3">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-white sm:text-xs">Connect</p>
+          <p class="mt-2 text-[11px] text-slate-300 sm:text-xs">
+            <a href="tel:+917900364241" data-contact="tel" class="transition hover:text-cyan-300" data-contact-text="phone">+91 79003 64241</a>
+          </p>
+          <p class="mt-1 truncate text-[11px] text-slate-300 sm:text-xs">
+            <a href="mailto:admin@superfastquiz.in" data-contact="email" class="transition hover:text-cyan-300" data-contact-text="email">admin@superfastquiz.in</a>
+          </p>
+          <div class="mt-2 grid grid-cols-2 gap-1.5 text-[11px] sm:gap-2 sm:text-xs">
+            <a href="https://wa.me/917900364241" target="_blank" rel="noopener noreferrer" data-contact="whatsapp" aria-label="WhatsApp" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2 py-1.5 text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/20">
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://t.me/dksfq" target="_blank" rel="noopener noreferrer" data-contact="telegram" aria-label="Telegram" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-sky-400/25 bg-sky-500/10 px-2 py-1.5 text-sky-300 transition hover:border-sky-400 hover:bg-sky-500/20">
+              <span>Telegram</span>
+            </a>
+          </div>
+          <p class="mt-2 text-[10px] leading-relaxed text-slate-500">Mon–Sat · 10:00–19:00 IST</p>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-col items-start justify-between gap-2 text-[11px] text-slate-500 sm:mt-6 sm:flex-row sm:items-center sm:gap-3 sm:text-xs">
+        <p>© <span data-year>2026</span> DKSFQ Tech. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-3 text-slate-400">
+          <a href="/privacy-policy/" class="transition hover:text-cyan-300">Privacy Policy</a>
+          <span aria-hidden="true">·</span>
+          <a href="/terms/" class="transition hover:text-cyan-300">Terms &amp; Conditions</a>
+          <span aria-hidden="true">·</span>
+          <a href="/refund-cancellation-policy/" class="transition hover:text-cyan-300">Refund Policy</a>
+          <span aria-hidden="true" class="hidden sm:inline">·</span>
+          <span class="hidden sm:inline">Privacy-First · NDA Ready</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
