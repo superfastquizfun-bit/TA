@@ -25,6 +25,31 @@ npm run serve        # http://localhost:8080
 
 Never edit generated HTML by hand — edit `src/` and rebuild.
 
+## Pages (built)
+
+| URL | Purpose | Footer |
+|---|---|---|
+| `/` | Home — hub | full |
+| `/about/` | Studio, trust | full |
+| `/contact/` | Brief builder + all channels | full |
+| `/services/` | 6 service lines | full |
+| `/products/` | Product hub | full |
+| `/products/school-erp/` | School ERP + module demo | full |
+| `/products/shop-os/` | Shop OS + counter billing demo | full |
+| `/products/ezuqori-browser/` | EzuQori Browser (APK) + FAQ | full |
+| `/work/` | Portfolio grid, filters, modal | full |
+| `/privacy-policy/`, `/terms/` | Legal | slim |
+| `/404.html`, `/thankyou/` | Utility (noindex) | slim |
+
+Still to build: `/pricing/`, `/faq/`, `/process/`, `/services/*` detail pages,
+`/locations/sirauli/` + `/locations/bareilly/`, `/industries/*`, `/blog/*`, refund & NDA policies.
+
+## Tests
+
+```bash
+node tools/smoke-test.mjs   # loads every page in jsdom, checks ids + JS errors + rendering
+```
+
 ## Contact details
 
 Change phone / email / WhatsApp / Telegram in **`assets/js/config.js`** (runtime) and

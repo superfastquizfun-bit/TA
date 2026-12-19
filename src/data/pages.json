@@ -22,12 +22,322 @@
   },
   "pages": [
     {
+      "out": "index.html",
+      "body": "home.html",
+      "title": "Software & Website Company in Bareilly | DKSFQ Tech",
+      "description": "Custom software, websites, School ERP and Shop OS built in Sirauli, Bareilly — serving schools, shops and founders across India. Free consultation, NDA ready.",
+      "canonical": "/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "og_image": "https://dksfq.superfastquiz.in/library/icons/dksfq_banner.png",
+      "scripts": ["/assets/js/data.js", "/assets/js/app.js"],
+      "schema": [
+        {
+          "@type": "WebPage",
+          "@id": "/#webpage",
+          "url": "/",
+          "name": "DKSFQ Tech — Custom Software, Websites & Products",
+          "isPartOf": { "@id": "#website" },
+          "about": { "@id": "#organization" },
+          "inLanguage": "en-IN",
+          "dateModified": "2026-12-19"
+        },
+        {
+          "@type": "ItemList",
+          "name": "DKSFQ Tech products",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "School ERP", "url": "https://dksfq.superfastquiz.in/products/school-erp/" },
+            { "@type": "ListItem", "position": 2, "name": "Shop OS", "url": "https://dksfq.superfastquiz.in/products/shop-os/" },
+            { "@type": "ListItem", "position": 3, "name": "EzuQori Browser", "url": "https://dksfq.superfastquiz.in/products/ezuqori-browser/" }
+          ]
+        }
+      ]
+    },
+    {
+      "out": "about/index.html",
+      "body": "about.html",
+      "title": "About DKSFQ Tech — Independent Studio in Bareilly",
+      "description": "An independent software studio in Sirauli, Bareilly. Direct access to the engineer building your system, 100% purpose-built work, privacy by default and long-term support.",
+      "canonical": "/about/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        { "name": "Home", "url": "/" },
+        { "name": "About", "url": "/about/" }
+      ],
+      "schema": [
+        {
+          "@type": "AboutPage",
+          "@id": "/about/#webpage",
+          "url": "/about/",
+          "name": "About DKSFQ Tech",
+          "description": "Independent engineering studio in Sirauli, Bareilly, Uttar Pradesh.",
+          "isPartOf": { "@id": "#website" },
+          "about": { "@id": "#organization" },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "contact/index.html",
+      "body": "contact.html",
+      "title": "Contact DKSFQ Tech — Free Consultation & Quote",
+      "description": "Tell us your requirement — website, custom software, School ERP, Shop OS or a society security system. Free scope check, NDA respected from message one. Call, WhatsApp or email.",
+      "canonical": "/contact/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "scripts": ["/assets/js/app.js"],
+      "breadcrumb": [
+        { "name": "Home", "url": "/" },
+        { "name": "Contact", "url": "/contact/" }
+      ],
+      "schema": [
+        {
+          "@type": "ContactPage",
+          "@id": "/contact/#webpage",
+          "url": "/contact/",
+          "name": "Contact DKSFQ Tech",
+          "isPartOf": { "@id": "#website" },
+          "about": { "@id": "#localbusiness" },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "products/index.html",
+      "body": "products.html",
+      "title": "Products — School ERP, Shop OS & EzuQori Browser",
+      "description": "DKSFQ Tech products: School ERP for schools, Shop OS for retail billing and udhaar, EzuQori Browser for private ad-free browsing, and Superfast Quiz for exam practice.",
+      "canonical": "/products/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        { "name": "Home", "url": "/" },
+        { "name": "Products", "url": "/products/" }
+      ],
+      "schema": [
+        {
+          "@type": "CollectionPage",
+          "@id": "/products/#webpage",
+          "url": "/products/",
+          "name": "DKSFQ Tech Products",
+          "isPartOf": { "@id": "#website" },
+          "inLanguage": "en-IN"
+        },
+        {
+          "@type": "ItemList",
+          "name": "DKSFQ Tech products",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "School ERP", "url": "https://dksfq.superfastquiz.in/products/school-erp/" },
+            { "@type": "ListItem", "position": 2, "name": "Shop OS", "url": "https://dksfq.superfastquiz.in/products/shop-os/" },
+            { "@type": "ListItem", "position": 3, "name": "EzuQori Browser", "url": "https://dksfq.superfastquiz.in/products/ezuqori-browser/" }
+          ]
+        }
+      ]
+    },
+    {
+      "out": "services/index.html",
+      "body": "services.html",
+      "title": "Software & Web Development Services | DKSFQ Tech",
+      "description": "Custom software, website design, UI/UX, domain and hosting, online stores, School ERP, society gate security and digital wedding cards — built in Bareilly, delivered across India.",
+      "canonical": "/services/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        { "name": "Home", "url": "/" },
+        { "name": "Services", "url": "/services/" }
+      ],
+      "schema": [
+        {
+          "@type": "CollectionPage",
+          "@id": "/services/#webpage",
+          "url": "/services/",
+          "name": "DKSFQ Tech Services",
+          "isPartOf": { "@id": "#website" },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "work/index.html",
+      "body": "work.html",
+      "title": "Portfolio — Software & Website Projects | DKSFQ Tech",
+      "description": "Live products and client systems: School ERP, Shop OS, privacy-first chat, encrypted data systems, AI bots, camera vision and confidential NDA builds.",
+      "canonical": "/work/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "scripts": ["/assets/js/data.js", "/assets/js/app.js"],
+      "breadcrumb": [
+        { "name": "Home", "url": "/" },
+        { "name": "Selected Work", "url": "/work/" }
+      ],
+      "schema": [
+        {
+          "@type": "CollectionPage",
+          "@id": "/work/#webpage",
+          "url": "/work/",
+          "name": "DKSFQ Tech Portfolio",
+          "isPartOf": { "@id": "#website" },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "products/school-erp/index.html",
+      "body": "school-erp.html",
+      "title": "School ERP Software for Schools in India | DKSFQ Tech",
+      "description": "School ERP for fees, admissions, attendance, parent alerts and exam practice. Replaces registers and WhatsApp confusion. Built in Bareilly, deployed across India. Book a demo.",
+      "canonical": "/products/school-erp/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "scripts": ["/assets/js/data.js", "/assets/js/app.js"],
+      "breadcrumb": [
+        { "name": "Home", "url": "/" },
+        { "name": "Products", "url": "/products/" },
+        { "name": "School ERP", "url": "/products/school-erp/" }
+      ],
+      "schema": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "School ERP by DKSFQ Tech",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web, Android",
+          "url": "https://dksfq.superfastquiz.in/products/school-erp/",
+          "description": "School management system covering fees and digital receipts, attendance, parent communication and exam practice.",
+          "offers": { "@type": "Offer", "priceCurrency": "INR", "availability": "https://schema.org/InStock" },
+          "publisher": { "@id": "#organization" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/products/school-erp/#webpage",
+          "url": "/products/school-erp/",
+          "name": "School ERP Software",
+          "isPartOf": { "@id": "#website" },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "products/shop-os/index.html",
+      "body": "shop-os.html",
+      "title": "Shop Billing & Udhaar App for Retail | Shop OS",
+      "description": "Shop OS gives kirana stores, pharmacies and hardware shops 10-second counter billing, stock alerts, an udhaar credit ledger and daily profit clarity. Try the live billing demo.",
+      "canonical": "/products/shop-os/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "scripts": ["/assets/js/data.js", "/assets/js/app.js"],
+      "breadcrumb": [
+        { "name": "Home", "url": "/" },
+        { "name": "Products", "url": "/products/" },
+        { "name": "Shop OS", "url": "/products/shop-os/" }
+      ],
+      "schema": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Shop OS",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, Android",
+          "url": "https://dksfq.superfastquiz.in/products/shop-os/",
+          "description": "Retail counter billing, inventory alerts and customer credit (udhaar) ledger for small shops.",
+          "offers": { "@type": "Offer", "priceCurrency": "INR", "availability": "https://schema.org/InStock" },
+          "publisher": { "@id": "#organization" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/products/shop-os/#webpage",
+          "url": "/products/shop-os/",
+          "name": "Shop OS — Retail Billing System",
+          "isPartOf": { "@id": "#website" },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "products/ezuqori-browser/index.html",
+      "body": "ezuqori.html",
+      "title": "EzuQori Browser — Ad-Block, No-Tracking Android",
+      "description": "EzuQori Browser blocks ads and trackers before pages load, keeps no advertising profile and needs no account. An Android app on System WebView, built in India. Get the APK.",
+      "canonical": "/products/ezuqori-browser/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "og_type": "product",
+      "breadcrumb": [
+        { "name": "Home", "url": "/" },
+        { "name": "Products", "url": "/products/" },
+        { "name": "EzuQori Browser", "url": "/products/ezuqori-browser/" }
+      ],
+      "schema": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "EzuQori Browser",
+          "alternateName": ["Ezuqori Browser", "EzuQuri Browser", "Ezucori Browser", "Ezu Qori Browser"],
+          "applicationCategory": "UtilitiesApplication",
+          "applicationSubCategory": "Web Browser",
+          "operatingSystem": "Android 7+",
+          "url": "https://dksfq.superfastquiz.in/products/ezuqori-browser/",
+          "description": "Android browser that blocks ads and trackers at request level, requires no account and keeps browsing data on the device. Built on Android System WebView.",
+          "featureList": [
+            "Ad and pop-up blocking",
+            "Tracker and analytics blocking",
+            "No account or sign-up",
+            "Browsing history stored on device only",
+            "No advertising profile or data resale"
+          ],
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock" },
+          "publisher": { "@id": "#organization" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/products/ezuqori-browser/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is EzuQori a new browser engine?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. It is an Android app running on Android System WebView (Chromium-based) that adds ad blocking, tracker filtering and no-account privacy defaults." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does EzuQori hide my IP address or work like a VPN?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. Websites still see your normal connection. EzuQori blocks ads and trackers and avoids profiling you; it does not change your network identity." }
+            },
+            {
+              "@type": "Question",
+              "name": "Can EzuQori block ads inside WhatsApp, YouTube or other apps?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. It blocks ads and trackers inside the pages you open in EzuQori itself. Ads inside other Android apps are outside the browser's control." }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need an account or phone number to use EzuQori?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. There is no sign-up, no verification and no sync server." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is EzuQori Browser on the Play Store?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The APK is currently shared directly while the store listing is prepared. Request it on WhatsApp and the current build is sent with install guidance." }
+            },
+            {
+              "@type": "Question",
+              "name": "Will EzuQori slow my phone down?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The app is small and uses the WebView already installed on your phone, so it does not ship a second engine. Blocking ad requests usually makes pages feel faster on mobile data." }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/products/ezuqori-browser/#webpage",
+          "url": "/products/ezuqori-browser/",
+          "name": "EzuQori Browser",
+          "isPartOf": { "@id": "#website" },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
       "out": "privacy-policy/index.html",
       "body": "privacy.html",
       "title": "Privacy Policy — DKSFQ Tech",
       "description": "How DKSFQ Tech collects, protects and deletes your data. No ad trackers, no data selling, NDA respected from the first message. Plain-language policy.",
       "canonical": "/privacy-policy/",
-      "og_type": "website",
       "footer": "slim",
       "robots": "index, follow, max-image-preview:large",
       "breadcrumb": [
@@ -40,7 +350,6 @@
           "@id": "/privacy-policy/#webpage",
           "url": "/privacy-policy/",
           "name": "Privacy Policy — DKSFQ Tech",
-          "description": "How DKSFQ Tech collects, protects and deletes your data.",
           "isPartOf": { "@id": "#website" },
           "about": { "@id": "#organization" },
           "dateModified": "2026-12-19",
@@ -52,9 +361,8 @@
       "out": "terms/index.html",
       "body": "terms.html",
       "title": "Terms & Conditions — DKSFQ Tech",
-      "description": "Clear terms for DKSFQ Tech projects: written scope before coding, IP ownership, acceptable use, support schedules and NDA options for schools, shops and founders.",
+      "description": "Clear terms for DKSFQ Tech projects: written scope before coding, IP ownership, payments, acceptable use, support and NDA options for schools, shops and founders.",
       "canonical": "/terms/",
-      "og_type": "website",
       "footer": "slim",
       "robots": "index, follow, max-image-preview:large",
       "breadcrumb": [
@@ -67,7 +375,6 @@
           "@id": "/terms/#webpage",
           "url": "/terms/",
           "name": "Terms & Conditions — DKSFQ Tech",
-          "description": "Clear terms covering custom software projects, product demos and support.",
           "isPartOf": { "@id": "#website" },
           "about": { "@id": "#organization" },
           "dateModified": "2026-12-19",
@@ -81,7 +388,6 @@
       "title": "Page Not Found — DKSFQ Tech",
       "description": "This page does not exist. Find DKSFQ Tech products, services and contact details from here.",
       "canonical": "/404.html",
-      "og_type": "website",
       "footer": "slim",
       "robots": "noindex, follow",
       "schema": []
@@ -92,7 +398,6 @@
       "title": "Request Received — DKSFQ Tech",
       "description": "Your project brief has been prepared. Send it on WhatsApp, Telegram or email and we will reply with a clear scope and timeline.",
       "canonical": "/thankyou/",
-      "og_type": "website",
       "footer": "slim",
       "robots": "noindex, follow",
       "schema": []

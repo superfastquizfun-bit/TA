@@ -1,0 +1,83 @@
+  <section id="shop-os" class="bg-paper-100 text-ink">
+    <div class="relative overflow-hidden bg-navy-900 py-10 text-white sm:py-14 lg:py-20">
+      <img src="/library/bg/section-warm.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35" />
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <a href="/" class="route-btn inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-limebrand hover:underline sm:gap-2 sm:text-xs">
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+          <span>Back to DKSFQ Tech</span>
+        </a>
+
+        <div class="mt-4 grid items-start gap-6 sm:mt-6 sm:gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <span class="inline-block rounded-full bg-limebrand px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-navy-950 sm:px-3.5 sm:py-1 sm:text-xs">New Product · For Small Shop Owners</span>
+            <h1 class="mt-2.5 font-display text-xl font-extrabold tracking-tight sm:mt-4 sm:text-5xl">
+              Shop OS — Fast billing, stock &amp; udhaar in one place.
+            </h1>
+            <p class="mt-2.5 text-xs leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
+              Built for busy retail counters, kirana stores, pharmacies, and hardware shops. No complicated accounting terms—just quick bills, low-stock alerts, and daily profit clarity.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2.5 text-xs text-slate-200 sm:mt-7 sm:gap-4 sm:text-sm">
+              <span class="inline-flex items-center gap-1.5 sm:gap-2"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-limebrand sm:h-4 sm:w-4"></i> Works on phone &amp; desktop</span>
+              <span class="inline-flex items-center gap-1.5 sm:gap-2"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-limebrand sm:h-4 sm:w-4"></i> 10-second counter billing</span>
+              <span class="inline-flex items-center gap-1.5 sm:gap-2"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-limebrand sm:h-4 sm:w-4"></i> Customer credit (udhaar) ledger</span>
+            </div>
+            <div class="mt-5 sm:mt-7">
+              <a href="#shop-os-form" class="inline-flex items-center gap-2 rounded-full bg-limebrand px-5 py-2.5 text-xs font-bold text-navy-950 hover:bg-limebrand-hover sm:px-6 sm:py-3.5 sm:text-sm">
+                <span>Get Shop OS for Your Store</span>
+                <i data-lucide="arrow-right" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-limebrand/40 bg-navy-800 p-4 sm:p-6 lg:col-span-6">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5 sm:pb-3">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-limebrand sm:text-xs">Interactive Preview · Try Counter Billing</p>
+                <p class="text-[11px] text-slate-400 sm:text-xs">Tap items below to test how fast Shop OS creates a bill</p>
+              </div>
+              <button id="shopResetBtn" type="button" class="rounded-full border border-white/20 px-2.5 py-1 text-[11px] text-slate-300 hover:border-limebrand sm:px-3 sm:text-xs">Reset</button>
+            </div>
+
+            <div id="shopItemsGrid" class="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:grid-cols-3 sm:gap-2.5"></div>
+
+            <div class="mt-3 rounded-xl border border-white/10 bg-navy-900 p-3 sm:mt-4 sm:p-4">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 sm:text-xs">
+                <span>Current Bill</span>
+                <span id="shopPayModeLabel" class="text-limebrand">Mode: Cash / UPI</span>
+              </div>
+              <div id="shopBillList" class="mt-2 space-y-1.5 text-[11px] text-slate-200 sm:text-xs"></div>
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 sm:pt-3">
+                <span class="text-xs font-bold text-white sm:text-sm">Total: <span id="shopTotalAmt" class="text-limebrand">₹0</span></span>
+                <div class="flex gap-1.5 sm:gap-2">
+                  <button id="shopToggleModeBtn" type="button" class="rounded-full border border-white/20 px-2.5 py-1 text-[11px] font-semibold text-white hover:border-limebrand sm:px-3 sm:py-1.5 sm:text-xs">Switch to Udhaar</button>
+                  <button id="shopCompleteBillBtn" type="button" class="rounded-full bg-limebrand px-3 py-1 text-[11px] font-bold text-navy-950 hover:bg-limebrand-hover sm:px-3.5 sm:py-1.5 sm:text-xs">Save Bill</button>
+                </div>
+              </div>
+              <p id="shopStatusMsg" class="mt-2 hidden text-[11px] font-semibold text-limebrand sm:text-xs"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="shop-os-form" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+      <div class="rounded-2xl border border-ink/10 bg-white p-4 shadow-sm sm:p-8">
+        <h2 class="font-display text-lg font-bold text-ink sm:text-2xl">Get Early Access to Shop OS</h2>
+        <p class="mt-1 text-xs text-ink-muted sm:text-sm">Tell us about your shop and we’ll help you set up your inventory and billing in minutes.</p>
+        <form id="shopForm" class="mt-4 grid gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4">
+          <input id="shopNameInput" type="text" required placeholder="Shop Name *" class="rounded-lg border border-ink/20 bg-paper-50 px-3.5 py-2.5 text-xs text-ink focus:border-indigo-600 focus:outline-none sm:px-4 sm:py-3 sm:text-sm" />
+          <input id="shopTypeInput" type="text" required placeholder="Shop Type (e.g. Kirana, Pharmacy) *" class="rounded-lg border border-ink/20 bg-paper-50 px-3.5 py-2.5 text-xs text-ink focus:border-indigo-600 focus:outline-none sm:px-4 sm:py-3 sm:text-sm" />
+          <input id="shopPhoneInput" type="text" required placeholder="Phone or WhatsApp Number *" class="rounded-lg border border-ink/20 bg-paper-50 px-3.5 py-2.5 text-xs text-ink focus:border-indigo-600 focus:outline-none sm:px-4 sm:py-3 sm:text-sm" />
+          <div class="sm:col-span-3 flex flex-wrap items-center gap-3 sm:gap-4">
+            <button type="submit" class="rounded-full bg-navy-900 px-5 py-2.5 text-xs font-bold text-limebrand hover:bg-navy-800 sm:px-6 sm:py-3 sm:text-sm">Request Shop OS Setup</button>
+            <span id="shopFormMsg" class="hidden text-xs font-semibold text-limebrand-dark sm:text-sm"></span>
+            <span id="shopQuickLinks" class="hidden flex-wrap items-center gap-2">
+              <a id="shopEmailLink" href="mailto:admin@superfastquiz.in" class="rounded-full bg-indigo-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-indigo-500 sm:px-3.5 sm:text-xs">Send Email</a>
+              <a id="shopWaLink" href="https://wa.me/917900364241" target="_blank" rel="noopener noreferrer" class="rounded-full bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-500 sm:px-3.5 sm:text-xs">Send on WhatsApp</a>
+              <a id="shopTgLink" href="https://t.me/dksfq" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sky-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-sky-500 sm:px-3.5 sm:text-xs">Send on Telegram</a>
+            </span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>

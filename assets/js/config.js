@@ -32,27 +32,33 @@ window.DKSFQ_CONTACT = {
   },
 };
 
-/* Applied on every page by core.js */
-window.applyContactLinks = function applyContactLinks() {
+/* Applied on every page by core.js.
+   Optional args (brief, subject) let a form push its own pre-filled message
+   into the footer/contact links and the Email/WhatsApp/Telegram brief buttons. */
+window.applyContactLinks = function applyContactLinks(brief, subject) {
   const C = window.DKSFQ_CONTACT;
   if (!C) return;
 
-  document.querySelectorAll('[data-contact="tel"]').forEach((el) => {
-    el.href = `tel:${String(C.telNumber).replace(/\s+/g, '')}`;
-  });
-  document.querySelectorAll('[data-contact="email"]').forEach((el) => {
-    el.href = C.mail();
-  });
-  document.querySelectorAll('[data-contact="whatsapp"]').forEach((el) => {
-    el.href = C.whatsapp();
-  });
-  document.querySelectorAll('[data-contact="telegram"]').forEach((el) => {
-    el.href = C.telegram();
-  });
-  document.querySelectorAll('[data-contact-text="phone"]').forEach((el) => {
-    el.textContent = C.displayPhone;
-  });
-  document.querySelectorAll('[data-contact-text="email"]').forEach((el) => {
-    el.textContent = C.email;
-  });
+  const telHref = 'tel:' + String(C.telNumber).replace(/\s+/g, '');
+  const mailHref = brief ? C.mail(subject || 'DKSFQ Tech — Project Brief', brief) : C.mail();
+  const waHref = C.whatsapp(brief || undefined);
+  const tgHref = C.telegram(brief || undefined);
+
+  const setAll = (selector, href) => {
+    document.querySelectorAll(selector).forEach((el) => { el.href = href; });
+  };
+
+  setAll('[data-contact="tel"]', telHref);
+  setAll('[data-contact="email"]', mailHref);
+  setAll('[data-contact="whatsapp"]', waHref);
+  setAll('[data-contact="telegram"]', tgHref);
+
+  document.querySelectorAll('[data-contact-text="phone"]').forEach((el) => { el.textContent = C.displayPhone; });
+  document.querySelectorAll('[data-contact-text="email"]').forEach((el) => { el.textContent = C.email; });
+
+  if (brief) {
+    if (document.getElementById('sendEmailBriefBtn')) document.getElementById('sendEmailBriefBtn').href = mailHref;
+    if (document.getElementById('sendWhatsappBriefBtn')) document.getElementById('sendWhatsappBriefBtn').href = waHref;
+    if (document.getElementById('sendTelegramBriefBtn')) document.getElementById('sendTelegramBriefBtn').href = tgHref;
+  }
 };
