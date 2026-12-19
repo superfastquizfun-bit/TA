@@ -1,0 +1,101 @@
+{
+  "site": {
+    "url": "https://dksfq.superfastquiz.in",
+    "name": "DKSFQ Tech",
+    "default_og_image": "https://dksfq.superfastquiz.in/library/icons/dksfq_banner.png",
+    "phone_e164": "+917900364241",
+    "email": "admin@superfastquiz.in",
+    "address": {
+      "street": "Sirauli",
+      "locality": "Bareilly",
+      "region": "Uttar Pradesh",
+      "postal": "243001",
+      "country": "IN",
+      "lat": "28.3670",
+      "lng": "79.4304"
+    },
+    "area_served": [
+      "Sirauli", "Meerganj", "Shahbaad", "Ramnagar", "Aonla", "Sona",
+      "Dhinora Gauri", "Shivpuri", "Ganj", "Kesapur", "Palthha", "Gulariya",
+      "Aliganj", "Milak", "Dhaneeli", "Bara", "Bareilly", "Agra"
+    ]
+  },
+  "pages": [
+    {
+      "out": "privacy-policy/index.html",
+      "body": "privacy.html",
+      "title": "Privacy Policy — DKSFQ Tech",
+      "description": "How DKSFQ Tech collects, protects and deletes your data. No ad trackers, no data selling, NDA respected from the first message. Plain-language policy.",
+      "canonical": "/privacy-policy/",
+      "og_type": "website",
+      "footer": "slim",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        { "name": "Home", "url": "/" },
+        { "name": "Privacy Policy", "url": "/privacy-policy/" }
+      ],
+      "schema": [
+        {
+          "@type": "WebPage",
+          "@id": "/privacy-policy/#webpage",
+          "url": "/privacy-policy/",
+          "name": "Privacy Policy — DKSFQ Tech",
+          "description": "How DKSFQ Tech collects, protects and deletes your data.",
+          "isPartOf": { "@id": "#website" },
+          "about": { "@id": "#organization" },
+          "dateModified": "2026-12-19",
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "terms/index.html",
+      "body": "terms.html",
+      "title": "Terms & Conditions — DKSFQ Tech",
+      "description": "Clear terms for DKSFQ Tech projects: written scope before coding, IP ownership, acceptable use, support schedules and NDA options for schools, shops and founders.",
+      "canonical": "/terms/",
+      "og_type": "website",
+      "footer": "slim",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        { "name": "Home", "url": "/" },
+        { "name": "Terms & Conditions", "url": "/terms/" }
+      ],
+      "schema": [
+        {
+          "@type": "WebPage",
+          "@id": "/terms/#webpage",
+          "url": "/terms/",
+          "name": "Terms & Conditions — DKSFQ Tech",
+          "description": "Clear terms covering custom software projects, product demos and support.",
+          "isPartOf": { "@id": "#website" },
+          "about": { "@id": "#organization" },
+          "dateModified": "2026-12-19",
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "404.html",
+      "body": "404.html",
+      "title": "Page Not Found — DKSFQ Tech",
+      "description": "This page does not exist. Find DKSFQ Tech products, services and contact details from here.",
+      "canonical": "/404.html",
+      "og_type": "website",
+      "footer": "slim",
+      "robots": "noindex, follow",
+      "schema": []
+    },
+    {
+      "out": "thankyou/index.html",
+      "body": "thankyou.html",
+      "title": "Request Received — DKSFQ Tech",
+      "description": "Your project brief has been prepared. Send it on WhatsApp, Telegram or email and we will reply with a clear scope and timeline.",
+      "canonical": "/thankyou/",
+      "og_type": "website",
+      "footer": "slim",
+      "robots": "noindex, follow",
+      "schema": []
+    }
+  ]
+}

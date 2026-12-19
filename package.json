@@ -1,0 +1,14 @@
+{
+  "name": "dksfq-tech-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DKSFQ Tech \u2014 static marketing site (multi-page, SEO-first)",
+  "scripts": {
+    "css": "tailwindcss -c src/tailwind.config.js -i src/input.css -o assets/css/site.css --minify",
+    "build": "python3 src/build.py && npm run css",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

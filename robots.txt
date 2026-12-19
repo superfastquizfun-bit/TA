@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Utility pages — no value in the index
+Disallow: /thankyou/
+
+# Keep crawl budget on real content
+Disallow: /*?utm_
+Disallow: /*?fbclid
+
+Sitemap: https://dksfq.superfastquiz.in/sitemap.xml

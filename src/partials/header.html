@@ -1,0 +1,67 @@
+  <!-- Header (shared across every page — edit only here) -->
+  <header id="mainHeader" class="sticky top-0 z-40 border-b border-white/10 bg-navy-900/85 backdrop-blur-md transition-all duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="/" class="flex items-center gap-2.5 text-left text-white" aria-label="DKSFQ Tech — home">
+        <img src="https://dksfq.superfastquiz.in/library/icons/dksfq.svg" onerror="this.onerror=null;this.src='https://dksfq.superfastquiz.in/library/icons/fbg.png';" alt="DKSFQ Tech" width="36" height="36" class="h-9 w-9 rounded-lg object-contain shadow-md shadow-cyan-500/20" />
+        <span class="font-display text-lg font-extrabold tracking-tight">DKSFQ <span class="text-cyan-400">Tech</span></span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav aria-label="Main navigation" class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <a href="/services/" data-nav="services" class="transition hover:text-cyan-300">What We Do</a>
+        <a href="/work/" data-nav="work" class="transition hover:text-cyan-300">Selected Work</a>
+
+        <div class="relative">
+          <button id="productsMenuBtn" type="button" aria-expanded="false" aria-controls="productsDropdown" class="inline-flex items-center gap-1 transition hover:text-limebrand">
+            <span>Products</span>
+            <i data-lucide="chevron-down" class="h-4 w-4"></i>
+          </button>
+          <div id="productsDropdown" class="absolute left-0 mt-3 hidden w-64 rounded-xl border border-white/15 bg-navy-800 p-2 shadow-2xl">
+            <a href="/products/" class="flex w-full flex-col rounded-lg p-2.5 text-left transition hover:bg-navy-700">
+              <span class="text-xs font-bold text-white">All Products</span>
+              <span class="text-[11px] text-slate-400">Compare every DKSFQ system</span>
+            </a>
+            <a href="/products/school-erp/" class="mt-1 flex w-full flex-col rounded-lg p-2.5 text-left transition hover:bg-navy-700">
+              <span class="text-xs font-bold text-cyan-300">School ERP</span>
+              <span class="text-[11px] text-slate-400">For school principals &amp; institutions</span>
+            </a>
+            <a href="/products/shop-os/" class="mt-1 flex w-full flex-col rounded-lg p-2.5 text-left transition hover:bg-navy-700">
+              <span class="text-xs font-bold text-limebrand">Shop OS <span class="ml-1 rounded bg-limebrand/20 px-1.5 py-0.5 text-[10px]">NEW</span></span>
+              <span class="text-[11px] text-slate-400">For small shop owners &amp; retail</span>
+            </a>
+            <a href="/products/ezuqori-browser/" class="mt-1 flex w-full flex-col rounded-lg p-2.5 text-left transition hover:bg-navy-700">
+              <span class="text-xs font-bold text-indigo-300">EzuQori Browser</span>
+              <span class="text-[11px] text-slate-400">No tracking · no ads · no data theft</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/about/" data-nav="about" class="transition hover:text-cyan-300">About</a>
+        <a href="/process/" data-nav="process" class="transition hover:text-cyan-300">Process</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="/contact/" data-nav="contact" class="hidden rounded-full bg-white px-4 py-2 text-xs font-bold text-navy-900 transition hover:bg-limebrand sm:inline-flex">
+          Get a Free Consultation
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu" class="inline-flex items-center justify-center rounded-lg border border-white/15 p-2 text-slate-200 hover:border-cyan-400 md:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-navy-900 px-4 py-4 md:hidden">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-2.5 text-sm font-medium text-slate-200">
+        <a href="/services/" class="py-1.5 text-left hover:text-cyan-300">What We Do</a>
+        <a href="/work/" class="py-1.5 text-left hover:text-cyan-300">Selected Work</a>
+        <a href="/products/" class="py-1.5 text-left text-white">All Products</a>
+        <a href="/products/school-erp/" class="py-1.5 pl-3 text-left text-cyan-300">School ERP</a>
+        <a href="/products/shop-os/" class="py-1.5 pl-3 text-left text-limebrand">Shop OS (New)</a>
+        <a href="/products/ezuqori-browser/" class="py-1.5 pl-3 text-left text-indigo-300">EzuQori Browser</a>
+        <a href="/about/" class="py-1.5 text-left hover:text-cyan-300">About Us</a>
+        <a href="/process/" class="py-1.5 text-left hover:text-cyan-300">How We Build</a>
+        <a href="/pricing/" class="py-1.5 text-left hover:text-cyan-300">Pricing</a>
+        <a href="/contact/" class="mt-1 inline-flex justify-center rounded-full grad-btn px-4 py-2.5 font-bold text-white">Get a Free Consultation</a>
+      </nav>
+    </div>
+  </header>

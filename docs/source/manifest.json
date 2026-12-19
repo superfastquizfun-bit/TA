@@ -1,0 +1,50 @@
+{
+  "id": "/",
+  "name": "DKSFQ Tech",
+  "short_name": "DKSFQ Tech",
+  "description": "DKSFQ Tech — Your Requirement | Your System | Your Control.",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F4C81",
+  "categories": [
+    "CyberSecurity",
+    "productivity"
+  ],
+  
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/library/icons/dksfq_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/library/icons/dksfq_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "About",
+      "short_name": "About",
+      "url": "/#about"
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "url": "/#contact"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects (301). Hash links (#contact) cannot be redirected
+# server-side — the old home page keeps those ids, so they still scroll.
+#
+# --- when we move to dksfq.in, replicate this map there and also keep a
+# --- path-for-path 301 from dksfq.superfastquiz.in to dksfq.in for 12 months.

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <meta name="robots" content="{{ROBOTS}}" />
+  <meta name="author" content="DKSFQ Tech" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#050b1a" />
+  <link rel="canonical" href="{{SITE_URL}}{{CANONICAL}}" />
+
+  <!-- Local SEO signals (regional hints for non-Google engines & directories) -->
+  <meta name="geo.region" content="IN-UP" />
+  <meta name="geo.placename" content="Sirauli, Bareilly, Uttar Pradesh" />
+  <meta name="geo.position" content="28.3670;79.4304" />
+  <meta name="ICBM" content="28.3670, 79.4304" />
+
+  <!-- Icons & PWA -->
+  <link rel="icon" type="image/svg+xml" href="{{SITE_URL}}/library/icons/dksfq.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{{SITE_URL}}/library/icons/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{{SITE_URL}}/library/icons/logo_apple.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="{{OG_TYPE}}" />
+  <meta property="og:site_name" content="DKSFQ Tech" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="{{OG_TITLE}}" />
+  <meta property="og:description" content="{{DESCRIPTION}}" />
+  <meta property="og:url" content="{{SITE_URL}}{{CANONICAL}}" />
+  <meta property="og:image" content="{{OG_IMAGE}}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{OG_TITLE}}" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{OG_TITLE}}" />
+  <meta name="twitter:description" content="{{DESCRIPTION}}" />
+  <meta name="twitter:image" content="{{OG_IMAGE}}" />
+
+  <link rel="alternate" hreflang="en-in" href="{{SITE_URL}}{{CANONICAL}}" />
+  <link rel="alternate" hreflang="x-default" href="{{SITE_URL}}{{CANONICAL}}" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Compiled Tailwind + brand CSS (no CDN in production) -->
+  <link rel="stylesheet" href="/assets/css/site.css" />
+
+  <!-- Icons (inline set — 18 KB instead of a 356 KB library) -->
+  <script src="/assets/js/icons.js" defer></script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/core.js" defer></script>
+  {{PAGE_SCRIPTS}}
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+{{SCHEMA_JSON}}
+  </script>
+  {{HEAD_EXTRA}}
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-navy-950">
+  <a href="#main" class="skip-link">Skip to main content</a>

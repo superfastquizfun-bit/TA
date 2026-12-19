@@ -1,0 +1,4 @@
+node_modules/
+.tmpnpm/
+*.tgz
+.DS_Store
