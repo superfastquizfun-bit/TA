@@ -501,7 +501,7 @@
         },
         {
           "name": "Locations",
-          "url": "/locations/sirauli/"
+          "url": "/locations/"
         },
         {
           "name": "Sirauli, Bareilly",
@@ -649,7 +649,7 @@
         },
         {
           "name": "Locations",
-          "url": "/locations/bareilly/"
+          "url": "/locations/"
         },
         {
           "name": "Bareilly District",
@@ -755,6 +755,526 @@
           "@id": "/locations/bareilly/#webpage",
           "url": "/locations/bareilly/",
           "name": "Website Design & Software Company in Bareilly | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/meerganj/index.html",
+      "body": "location-meerganj.html",
+      "title": "Billing Software & Website Design in Meerganj | DKSFQ Tech",
+      "description": "Shop billing software, School ERP and website design for businesses in Meerganj — kirana, general stores, schools, coaching centres and clinics. Local setup, staff training, support after launch.",
+      "canonical": "/locations/meerganj/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Meerganj",
+          "url": "/locations/meerganj/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Counter billing, school fees and websites for Meerganj.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            },
+            {
+              "@type": "City",
+              "name": "Aonla"
+            },
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Bareilly"
+            },
+            {
+              "@type": "City",
+              "name": "Milak"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/meerganj/",
+          "description": "Shop billing software, School ERP and website design for businesses in Meerganj — kirana, general stores, schools, coaching centres and clinics. Local setup, staff training, support after launch."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/meerganj/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you come to Meerganj for setup?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Setup and staff training are done at your premises across Meerganj and nearby towns. Call before visiting so we are not out on another site."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Kitne din me billing software chalu ho jata hai?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ek dukaan ke liye aam taur par 1–2 din: item list daalna, printer set karna, staff ko sikhana. Data zyada ho to ek din extra lagta hai."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we start with billing and add a website later?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "That is the usual order. Start with the counter because it pays for itself first, then add the website when you want customers finding you on search."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/meerganj/#webpage",
+          "url": "/locations/meerganj/",
+          "name": "Billing Software & Website Design in Meerganj | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/aonla/index.html",
+      "body": "location-aonla.html",
+      "title": "Software & Website Company in Aonla, Bareilly | DKSFQ Tech",
+      "description": "Custom software, e-commerce and billing systems for businesses in Aonla, Bareilly district — traders, schools, coaching centres, clinics and retail stores. Written scope, fixed price.",
+      "canonical": "/locations/aonla/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Aonla",
+          "url": "/locations/aonla/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Systems for Aonla's traders, schools and clinics.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Aonla"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            },
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Bareilly"
+            },
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Milak"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/aonla/",
+          "description": "Custom software, e-commerce and billing systems for businesses in Aonla, Bareilly district — traders, schools, coaching centres, clinics and retail stores. Written scope, fixed price."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/aonla/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can you handle a trading business with credit customers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Customer ledgers with dates, part payments and reminders are a standard part of our retail configuration, not a custom add-on."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you support businesses outside Aonla town?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, across Bareilly district and beyond. For anything outside a comfortable drive, the same process runs on WhatsApp and video calls."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if we already have software we paid for?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Send us a screenshot and we will tell you honestly whether to keep it, extend it, or replace it — before you spend anything with us."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/aonla/#webpage",
+          "url": "/locations/aonla/",
+          "name": "Software & Website Company in Aonla, Bareilly | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/shahbaad/index.html",
+      "body": "location-shahbaad.html",
+      "title": "School ERP & Website Design in Shahbaad | DKSFQ Tech",
+      "description": "School ERP, fee management and website design for schools, coaching centres and shops in Shahbaad. Parent alerts, digital receipts, fast mobile-first websites. Free consultation.",
+      "canonical": "/locations/shahbaad/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Shahbaad",
+          "url": "/locations/shahbaad/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Schools and shops in Shahbaad, running on something reliable.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Aonla"
+            },
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Bareilly"
+            },
+            {
+              "@type": "City",
+              "name": "Milak"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/shahbaad/",
+          "description": "School ERP, fee management and website design for schools, coaching centres and shops in Shahbaad. Parent alerts, digital receipts, fast mobile-first websites. Free consultation."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/shahbaad/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can a small school afford School ERP?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Our pricing is built for single-branch schools, not chains with IT departments. Get a written quote first — if it does not pay for itself in saved staff hours, we will say so."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do parents need to install an app?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Alerts and receipts reach parents over WhatsApp and SMS, so nothing has to be installed or explained."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will the website work on a slow connection?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "That is the design target. Compressed images, no heavy page builders, and a layout tested at 360 px width on a 4G connection."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/shahbaad/#webpage",
+          "url": "/locations/shahbaad/",
+          "name": "School ERP & Website Design in Shahbaad | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/milak/index.html",
+      "body": "location-milak.html",
+      "title": "Billing Software & Websites in Milak | DKSFQ Tech",
+      "description": "Retail billing software, pharmacy stock control and website development for businesses in Milak — shops, pharmacies, clinics and traders. Remote setup, on-site where possible.",
+      "canonical": "/locations/milak/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Milak",
+          "url": "/locations/milak/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Fast billing and a real web presence for Milak businesses.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Milak"
+            },
+            {
+              "@type": "City",
+              "name": "Bareilly"
+            },
+            {
+              "@type": "City",
+              "name": "Aonla"
+            },
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/milak/",
+          "description": "Retail billing software, pharmacy stock control and website development for businesses in Milak — shops, pharmacies, clinics and traders. Remote setup, on-site where possible."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/milak/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you travel to Milak for installation?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Where it is practical, yes. Otherwise we do a guided remote setup on a video call — most shops are live in a single session either way."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can the system print bills in Hindi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Bill headers, item names and receipts can be printed in Hindi or English, whichever your customers read."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if the internet goes down during billing?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Billing is designed to keep working locally and sync when the connection returns, so a dropped line does not stop the queue."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/milak/#webpage",
+          "url": "/locations/milak/",
+          "name": "Billing Software & Websites in Milak | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/ramnagar/index.html",
+      "body": "location-ramnagar.html",
+      "title": "Website Design & Business Software in Ramnagar | DKSFQ",
+      "description": "Website design, billing software and School ERP for businesses in Ramnagar. Mobile-first sites, ten-second counter billing and fee management — built in Bareilly district, priced for local businesses.",
+      "canonical": "/locations/ramnagar/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Ramnagar",
+          "url": "/locations/ramnagar/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Local business software for Ramnagar, without the city price tag.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            },
+            {
+              "@type": "City",
+              "name": "Bareilly"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Aonla"
+            },
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Milak"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/ramnagar/",
+          "description": "Website design, billing software and School ERP for businesses in Ramnagar. Mobile-first sites, ten-second counter billing and fee management — built in Bareilly district, priced for local businesses."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/ramnagar/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How much does a basic website cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It depends on pages, content and timeline. Ask on WhatsApp and you get a written number for your exact requirement, free, usually within a working day."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need to come to Bareilly?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Everything can be done over WhatsApp and a video call. If you prefer to meet in person, you are welcome at the studio — just call first."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will you maintain it after launch?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, either ad hoc or on a monthly plan. You also get the logins, so you are never dependent on us for a phone number change."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/ramnagar/#webpage",
+          "url": "/locations/ramnagar/",
+          "name": "Website Design & Business Software in Ramnagar | DKSFQ",
           "isPartOf": {
             "@id": "#website"
           },
@@ -1063,6 +1583,88 @@
             "@id": "#website"
           },
           "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/index.html",
+      "body": "locations.html",
+      "title": "Locations — Sirauli, Bareilly, Meerganj, Aonla, Shahbaad, Milak, Ramnagar",
+      "description": "DKSFQ Tech is based in Sirauli, Bareilly (PIN 243303) and works across Meerganj, Aonla, Shahbaad, Milak, Ramnagar and all of India. Local setup and staff training available.",
+      "canonical": "/locations/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "CollectionPage",
+          "@id": "/locations/#webpage",
+          "url": "/locations/",
+          "name": "DKSFQ Tech locations",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN",
+          "about": {
+            "@id": "#localbusiness"
+          }
+        },
+        {
+          "@type": "ItemList",
+          "name": "Areas served",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Sirauli",
+              "url": "https://dksfq.superfastquiz.in/locations/sirauli/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Bareilly",
+              "url": "https://dksfq.superfastquiz.in/locations/bareilly/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Meerganj",
+              "url": "https://dksfq.superfastquiz.in/locations/meerganj/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Aonla",
+              "url": "https://dksfq.superfastquiz.in/locations/aonla/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Shahbaad",
+              "url": "https://dksfq.superfastquiz.in/locations/shahbaad/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Milak",
+              "url": "https://dksfq.superfastquiz.in/locations/milak/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Ramnagar",
+              "url": "https://dksfq.superfastquiz.in/locations/ramnagar/"
+            }
+          ]
         }
       ]
     }

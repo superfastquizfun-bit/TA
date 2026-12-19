@@ -43,8 +43,14 @@ Never edit generated HTML by hand — edit `src/` and rebuild.
 | `/industries/retail-shops/` | Industry landing (generated) | full |
 | `/industries/housing-societies/` | Industry landing (generated) | full |
 | `/industries/pharmacies/` | Industry landing (generated) | full |
+| `/locations/` | Location hub — 7 towns + "not on the list" | full |
 | `/locations/sirauli/` | Local landing — PIN 243303, NAP card | full |
 | `/locations/bareilly/` | Local landing — district coverage | full |
+| `/locations/meerganj/` | Local landing — shop + school systems | full |
+| `/locations/aonla/` | Local landing — traders, credit ledgers | full |
+| `/locations/shahbaad/` | Local landing — schools, fees, receipts | full |
+| `/locations/milak/` | Local landing — pharmacy/batch, billing | full |
+| `/locations/ramnagar/` | Local landing — first websites, counters | full |
 | `/products/` | Product hub | full |
 | `/products/school-erp/` | School ERP + module demo | full |
 | `/products/shop-os/` | Shop OS + counter billing demo | full |
@@ -63,7 +69,7 @@ Never edit generated HTML by hand — edit `src/` and rebuild.
 
 ### Generated pages
 
-`/services/*` and `/industries/*` are produced by `src/gen_extra.py` from
+`/services/*`, `/industries/*` and `/locations/*` are produced by `src/gen_extra.py` from
 `src/data/services.json` and `src/data/industries.json`, then merged into the build
 via `src/data/pages.generated.json`. Edit the JSON, run `python3 src/gen_extra.py && npm run build`.
 
@@ -73,7 +79,7 @@ Still to build: `/pricing/`, `/faq/`, `/process/`, `/services/*` detail pages,
 ## Still to build
 
 - `/blog/` index + 6 posts (long-form SEO content — the last block in the split plan)
-- `/locations/` may grow to the 16 nearby towns once the two seed pages have data
+- Local pages for the remaining towns (Dhinora Gauri, Shivpuri, Ganj, Kesapur, Palthha, Gulariya, Aliganj, Dhaneeli, Bara)
 - Real APK URL, Play Store status and demo credentials for School ERP / Shop OS (waiting on client input)
 
 ## Tests

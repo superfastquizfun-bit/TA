@@ -17,9 +17,18 @@
         "Staff training so you can change a phone number without paying us"
       ],
       "faqs": [
-        { "q": "How long does a website take?", "a": "Five to twelve working days from approved scope and content. The build is fast; photos and text usually decide the real date." },
-        { "q": "Will it rank on Google?", "a": "The technical foundation (speed, structure, sitemap, schema, mobile layout) is included and is what most local sites get wrong. Ranking for competitive words also needs content and time — we tell you honestly what to expect instead of promising page one in a week." },
-        { "q": "Website kitne ka banta hai?", "a": "Ye page count, integrations, content aur timeline par depend karta hai. Ek WhatsApp message par hum likhit quote dete hain — bina advance, bina pressure." }
+        {
+          "q": "How long does a website take?",
+          "a": "Five to twelve working days from approved scope and content. The build is fast; photos and text usually decide the real date."
+        },
+        {
+          "q": "Will it rank on Google?",
+          "a": "The technical foundation (speed, structure, sitemap, schema, mobile layout) is included and is what most local sites get wrong. Ranking for competitive words also needs content and time — we tell you honestly what to expect instead of promising page one in a week."
+        },
+        {
+          "q": "Website kitne ka banta hai?",
+          "a": "Ye page count, integrations, content aur timeline par depend karta hai. Ek WhatsApp message par hum likhit quote dete hain — bina advance, bina pressure."
+        }
       ]
     },
     {
@@ -39,9 +48,18 @@
         "Handover notes and 30 days of defect cover"
       ],
       "faqs": [
-        { "q": "Can you improve software someone else built?", "a": "Often yes. We start by reading what exists and telling you whether repair is cheaper than rebuild — with reasons, not a sales pitch." },
-        { "q": "Do you sign an NDA?", "a": "Yes, before any technical detail is shared. Confidential projects never appear on our portfolio." },
-        { "q": "What if requirements change mid-project?", "a": "Small changes are absorbed inside a milestone. Larger ones become a separate written change with its own price — never a silent invoice at the end." }
+        {
+          "q": "Can you improve software someone else built?",
+          "a": "Often yes. We start by reading what exists and telling you whether repair is cheaper than rebuild — with reasons, not a sales pitch."
+        },
+        {
+          "q": "Do you sign an NDA?",
+          "a": "Yes, before any technical detail is shared. Confidential projects never appear on our portfolio."
+        },
+        {
+          "q": "What if requirements change mid-project?",
+          "a": "Small changes are absorbed inside a milestone. Larger ones become a separate written change with its own price — never a silent invoice at the end."
+        }
       ]
     },
     {
@@ -61,9 +79,18 @@
         "Shipping and returns policy pages that reduce support calls"
       ],
       "faqs": [
-        { "q": "Which payment gateway do you use?", "a": "Whichever approves your business — Razorpay, PhonePe or Cashfree are common. The account stays in your name, so the money never passes through us." },
-        { "q": "Can I sell on WhatsApp too?", "a": "Yes. We connect the store catalogue to a WhatsApp order flow, which is how most first-time buyers in Tier-2 cities actually prefer to order." },
-        { "q": "Do I need GST to start?", "a": "Not for a basic store. If you want GST invoices and input credit, tell us at scope stage and we build the invoice format in." }
+        {
+          "q": "Which payment gateway do you use?",
+          "a": "Whichever approves your business — Razorpay, PhonePe or Cashfree are common. The account stays in your name, so the money never passes through us."
+        },
+        {
+          "q": "Can I sell on WhatsApp too?",
+          "a": "Yes. We connect the store catalogue to a WhatsApp order flow, which is how most first-time buyers in Tier-2 cities actually prefer to order."
+        },
+        {
+          "q": "Do I need GST to start?",
+          "a": "Not for a basic store. If you want GST invoices and input credit, tell us at scope stage and we build the invoice format in."
+        }
       ]
     },
     {
@@ -83,9 +110,18 @@
         "A one-page handover sheet listing every login and renewal date"
       ],
       "faqs": [
-        { "q": "Whose name is the domain in?", "a": "Always yours. We never register a client's domain in our own account — that is how agencies hold businesses hostage, and we do not do it." },
-        { "q": "Do I have to move my current host?", "a": "Not necessarily. We audit first and only recommend a move if the current setup is actually costing you speed, money or uptime." },
-        { "q": "Can you fix email going to spam?", "a": "Usually. SPF, DKIM and DMARC records are missing on most small-business domains, and that is the first thing we check." }
+        {
+          "q": "Whose name is the domain in?",
+          "a": "Always yours. We never register a client's domain in our own account — that is how agencies hold businesses hostage, and we do not do it."
+        },
+        {
+          "q": "Do I have to move my current host?",
+          "a": "Not necessarily. We audit first and only recommend a move if the current setup is actually costing you speed, money or uptime."
+        },
+        {
+          "q": "Can you fix email going to spam?",
+          "a": "Usually. SPF, DKIM and DMARC records are missing on most small-business domains, and that is the first thing we check."
+        }
       ]
     },
     {
@@ -105,9 +141,18 @@
         "A fallback path to a human so nothing gets stuck in the bot"
       ],
       "faqs": [
-        { "q": "Will customers know it is a bot?", "a": "Yes — we design it to introduce itself and hand over cleanly. Pretending a bot is a person is how businesses lose trust in one message." },
-        { "q": "Do I need the paid WhatsApp API?", "a": "For high volume and official automation, yes — it is a Meta charge in your name. For low volume we can start on a simpler, cheaper setup and upgrade later." },
-        { "q": "Where does the conversation data go?", "a": "Into storage you control. We do not resell it, and we do not train public models on your customer conversations." }
+        {
+          "q": "Will customers know it is a bot?",
+          "a": "Yes — we design it to introduce itself and hand over cleanly. Pretending a bot is a person is how businesses lose trust in one message."
+        },
+        {
+          "q": "Do I need the paid WhatsApp API?",
+          "a": "For high volume and official automation, yes — it is a Meta charge in your name. For low volume we can start on a simpler, cheaper setup and upgrade later."
+        },
+        {
+          "q": "Where does the conversation data go?",
+          "a": "Into storage you control. We do not resell it, and we do not train public models on your customer conversations."
+        }
       ]
     },
     {
@@ -127,9 +172,18 @@
         "NDA-backed confidentiality and a written data-handling note"
       ],
       "faqs": [
-        { "q": "Do you handle compliance certification?", "a": "No — we are engineers, not auditors. We build to reduce risk and document what we did, and we will work alongside your auditor if you have one." },
-        { "q": "Can you audit our existing system?", "a": "Yes. We review access control, storage, backups and exposed endpoints, then give you a prioritised list — the cheapest fix first, not the most billable." },
-        { "q": "What happens to data if we stop working together?", "a": "You get an export of your data and we remove our copies, in writing. It is in our terms because it should be." }
+        {
+          "q": "Do you handle compliance certification?",
+          "a": "No — we are engineers, not auditors. We build to reduce risk and document what we did, and we will work alongside your auditor if you have one."
+        },
+        {
+          "q": "Can you audit our existing system?",
+          "a": "Yes. We review access control, storage, backups and exposed endpoints, then give you a prioritised list — the cheapest fix first, not the most billable."
+        },
+        {
+          "q": "What happens to data if we stop working together?",
+          "a": "You get an export of your data and we remove our copies, in writing. It is in our terms because it should be."
+        }
       ]
     }
   ],
@@ -145,11 +199,45 @@
         "Most of our local work starts the same way: a principal or a shop owner has tried a cheap website once, it never got updated, and nobody picked up the phone after delivery. We work the opposite way — a written scope, a price that does not move, training in Hindi on your own counter or office desk, and a phone number that answers after launch.",
         "For schools in and around Sirauli we deploy School ERP: fees with instant digital receipts, attendance, parent alerts and exam practice through Superfast Quiz. For shops we set up Shop OS — ten-second counter billing, stock alerts and an udhaar ledger your staff can run without training for a week. For societies and offices we install token-based gate security with a visitor log that actually holds up."
       ],
-      "areas": ["Sirauli", "Meerganj", "Shahbaad", "Ramnagar", "Aonla", "Sona", "Dhinora Gauri", "Shivpuri", "Ganj", "Kesapur", "Palthha", "Gulariya", "Aliganj", "Milak", "Dhaneeli", "Bara", "Bareilly", "Agra"],
+      "areas": [
+        "Sirauli",
+        "Meerganj",
+        "Shahbaad",
+        "Ramnagar",
+        "Aonla",
+        "Sona",
+        "Dhinora Gauri",
+        "Shivpuri",
+        "Ganj",
+        "Kesapur",
+        "Palthha",
+        "Gulariya",
+        "Aliganj",
+        "Milak",
+        "Dhaneeli",
+        "Bara",
+        "Bareilly",
+        "Agra"
+      ],
       "faqs": [
-        { "q": "Do you visit in person?", "a": "Yes, within Sirauli, Bareilly and nearby towns. For a school ERP or Shop OS setup we come to your premises for setup and staff training — that is part of the rollout, not an extra." },
-        { "q": "Where exactly are you located?", "a": "Sirauli, Bareilly district, Uttar Pradesh 243303. Call or WhatsApp before visiting so we are available and not on a client site." },
-        { "q": "Do you only work locally?", "a": "No. We serve clients across India remotely — the same team, the same process. Local clients simply get the in-person option as well." }
+        {
+          "q": "Do you visit in person?",
+          "a": "Yes, within Sirauli, Bareilly and nearby towns. For a school ERP or Shop OS setup we come to your premises for setup and staff training — that is part of the rollout, not an extra."
+        },
+        {
+          "q": "Where exactly are you located?",
+          "a": "Sirauli, Bareilly district, Uttar Pradesh 243303. Call or WhatsApp before visiting so we are available and not on a client site."
+        },
+        {
+          "q": "Do you only work locally?",
+          "a": "No. We serve clients across India remotely — the same team, the same process. Local clients simply get the in-person option as well."
+        }
+      ],
+      "focus": [
+        "shop-os",
+        "school-erp",
+        "website-design",
+        "custom-software-development"
       ]
     },
     {
@@ -163,11 +251,240 @@
         "For businesses across the district, the highest-return work is rarely a fancy website. It is usually the boring middle: fee collection that reconciles, stock that warns you before it runs out, a visitor register you can search, or a website a parent can open on 4G without waiting eight seconds.",
         "We work in Bareilly city and across the district — Aonla, Meerganj, Shahbaad, Ramnagar, Aliganj, Bara, Milak, Faridpur, Baheri, Nawabganj and the towns in between. If you are outside our in-person range, the same process runs on WhatsApp and video calls; the only difference is who holds the laptop."
       ],
-      "areas": ["Bareilly city", "Aonla", "Meerganj", "Shahbaad", "Ramnagar", "Aliganj", "Bara", "Milak", "Faridpur", "Baheri", "Nawabganj", "Sirauli", "Agra"],
+      "areas": [
+        "Bareilly city",
+        "Aonla",
+        "Meerganj",
+        "Shahbaad",
+        "Ramnagar",
+        "Aliganj",
+        "Bara",
+        "Milak",
+        "Faridpur",
+        "Baheri",
+        "Nawabganj",
+        "Sirauli",
+        "Agra"
+      ],
       "faqs": [
-        { "q": "What does a website cost in Bareilly?", "a": "It depends on pages, integrations, content and timeline — not on the city. We give a written quote after one conversation, and the quoted price is the final price for the agreed scope." },
-        { "q": "Do you support schools outside Bareilly city?", "a": "Yes. School ERP rollout includes data import and staff training, and we travel across the district for setup. Remote support continues on WhatsApp after go-live." },
-        { "q": "Can I see a live demo before paying?", "a": "Yes — Shop OS has a working billing demo you can try on this site right now, and School ERP walkthroughs are given live over video or in person." }
+        {
+          "q": "What does a website cost in Bareilly?",
+          "a": "It depends on pages, integrations, content and timeline — not on the city. We give a written quote after one conversation, and the quoted price is the final price for the agreed scope."
+        },
+        {
+          "q": "Do you support schools outside Bareilly city?",
+          "a": "Yes. School ERP rollout includes data import and staff training, and we travel across the district for setup. Remote support continues on WhatsApp after go-live."
+        },
+        {
+          "q": "Can I see a live demo before paying?",
+          "a": "Yes — Shop OS has a working billing demo you can try on this site right now, and School ERP walkthroughs are given live over video or in person."
+        }
+      ],
+      "focus": [
+        "website-design",
+        "school-erp",
+        "shop-os",
+        "custom-software-development"
+      ]
+    },
+    {
+      "slug": "meerganj",
+      "title": "Billing Software & Website Design in Meerganj | DKSFQ Tech",
+      "h1": "Counter billing, school fees and websites for Meerganj.",
+      "eyebrow": "Local · Meerganj",
+      "description": "Shop billing software, School ERP and website design for businesses in Meerganj — kirana, general stores, schools, coaching centres and clinics. Local setup, staff training, support after launch.",
+      "lead": "Meerganj runs on shops, schools and a lot of family businesses where the owner is also the accountant. The gap is rarely ambition — it is that every number still lives in a notebook, so nobody knows the day's real position until month end.",
+      "body": [
+        "What we get asked for most here is the boring middle: a counter that bills in ten seconds instead of twenty, a fee register a parent cannot argue with, and a website that shows up when somebody searches the shop or school name at 11 pm.",
+        "We start with one system and one problem — not a bundle. If the billing counter is the leak, we fix the counter and leave the rest alone until it is actually ready to move."
+      ],
+      "areas": [
+        "Meerganj",
+        "Sirauli",
+        "Aonla",
+        "Shahbaad",
+        "Ramnagar",
+        "Bareilly",
+        "Milak"
+      ],
+      "focus": [
+        "shop-os",
+        "school-erp",
+        "website-design"
+      ],
+      "faqs": [
+        {
+          "q": "Do you come to Meerganj for setup?",
+          "a": "Yes. Setup and staff training are done at your premises across Meerganj and nearby towns. Call before visiting so we are not out on another site."
+        },
+        {
+          "q": "Kitne din me billing software chalu ho jata hai?",
+          "a": "Ek dukaan ke liye aam taur par 1–2 din: item list daalna, printer set karna, staff ko sikhana. Data zyada ho to ek din extra lagta hai."
+        },
+        {
+          "q": "Can we start with billing and add a website later?",
+          "a": "That is the usual order. Start with the counter because it pays for itself first, then add the website when you want customers finding you on search."
+        }
+      ]
+    },
+    {
+      "slug": "aonla",
+      "title": "Software & Website Company in Aonla, Bareilly | DKSFQ Tech",
+      "h1": "Systems for Aonla's traders, schools and clinics.",
+      "eyebrow": "Local · Aonla",
+      "description": "Custom software, e-commerce and billing systems for businesses in Aonla, Bareilly district — traders, schools, coaching centres, clinics and retail stores. Written scope, fixed price.",
+      "lead": "Aonla is a tehsil town with a trading economy, which means most businesses here deal in volume, credit and repeat customers. Those three things are exactly where paper stops working.",
+      "body": [
+        "The pattern is familiar: a trader knows fifty customers by name and their credit by memory until the day they do not. A coaching centre remembers who paid until the batch gets too big. A clinic's stock count happens once a year, and the expiry is discovered during that count.",
+        "We build one system that holds that memory — ledgers, batches, fee records, order history — so it survives a staff change and can be checked in seconds instead of evenings."
+      ],
+      "areas": [
+        "Aonla",
+        "Meerganj",
+        "Sirauli",
+        "Shahbaad",
+        "Bareilly",
+        "Ramnagar",
+        "Milak"
+      ],
+      "focus": [
+        "custom-software-development",
+        "ecommerce-store",
+        "shop-os"
+      ],
+      "faqs": [
+        {
+          "q": "Can you handle a trading business with credit customers?",
+          "a": "Yes. Customer ledgers with dates, part payments and reminders are a standard part of our retail configuration, not a custom add-on."
+        },
+        {
+          "q": "Do you support businesses outside Aonla town?",
+          "a": "Yes, across Bareilly district and beyond. For anything outside a comfortable drive, the same process runs on WhatsApp and video calls."
+        },
+        {
+          "q": "What if we already have software we paid for?",
+          "a": "Send us a screenshot and we will tell you honestly whether to keep it, extend it, or replace it — before you spend anything with us."
+        }
+      ]
+    },
+    {
+      "slug": "shahbaad",
+      "title": "School ERP & Website Design in Shahbaad | DKSFQ Tech",
+      "h1": "Schools and shops in Shahbaad, running on something reliable.",
+      "eyebrow": "Local · Shahbaad",
+      "description": "School ERP, fee management and website design for schools, coaching centres and shops in Shahbaad. Parent alerts, digital receipts, fast mobile-first websites. Free consultation.",
+      "lead": "In a town the size of Shahbaad, reputation travels faster than any advertisement. Which means a fee dispute or an unanswered parent call costs more here than a bad review does in a city — everyone already knows each other.",
+      "body": [
+        "That is why our school work starts with receipts and reminders rather than dashboards. A parent who can show exactly what was paid, and who gets an absence alert the same morning, stops calling the office — and the office stops being the bottleneck.",
+        "For shops, the priority is usually a website that opens instantly on a phone, plus a billing counter that a new employee can learn in one shift."
+      ],
+      "areas": [
+        "Shahbaad",
+        "Sirauli",
+        "Meerganj",
+        "Aonla",
+        "Ramnagar",
+        "Bareilly",
+        "Milak"
+      ],
+      "focus": [
+        "school-erp",
+        "website-design",
+        "shop-os"
+      ],
+      "faqs": [
+        {
+          "q": "Can a small school afford School ERP?",
+          "a": "Our pricing is built for single-branch schools, not chains with IT departments. Get a written quote first — if it does not pay for itself in saved staff hours, we will say so."
+        },
+        {
+          "q": "Do parents need to install an app?",
+          "a": "No. Alerts and receipts reach parents over WhatsApp and SMS, so nothing has to be installed or explained."
+        },
+        {
+          "q": "Will the website work on a slow connection?",
+          "a": "That is the design target. Compressed images, no heavy page builders, and a layout tested at 360 px width on a 4G connection."
+        }
+      ]
+    },
+    {
+      "slug": "milak",
+      "title": "Billing Software & Websites in Milak | DKSFQ Tech",
+      "h1": "Fast billing and a real web presence for Milak businesses.",
+      "eyebrow": "Local · Milak",
+      "description": "Retail billing software, pharmacy stock control and website development for businesses in Milak — shops, pharmacies, clinics and traders. Remote setup, on-site where possible.",
+      "lead": "Businesses in a market town live and die by speed at the counter and by whether the next town knows they exist. Both are solvable with software that costs less than one lost week of stock.",
+      "body": [
+        "For a pharmacy or medical store, expiry and batch tracking is the whole game — the loss is invisible until a shelf is cleared. For a general store, it is udhaar that quietly ages past the point where anyone feels comfortable asking for it.",
+        "We configure the system around whichever of those two leaks is actually costing you money first, and we train the person who works the counter, not just the owner."
+      ],
+      "areas": [
+        "Milak",
+        "Bareilly",
+        "Aonla",
+        "Shahbaad",
+        "Sirauli",
+        "Meerganj",
+        "Ramnagar"
+      ],
+      "focus": [
+        "shop-os",
+        "website-design",
+        "ai-automation"
+      ],
+      "faqs": [
+        {
+          "q": "Do you travel to Milak for installation?",
+          "a": "Where it is practical, yes. Otherwise we do a guided remote setup on a video call — most shops are live in a single session either way."
+        },
+        {
+          "q": "Can the system print bills in Hindi?",
+          "a": "Yes. Bill headers, item names and receipts can be printed in Hindi or English, whichever your customers read."
+        },
+        {
+          "q": "What if the internet goes down during billing?",
+          "a": "Billing is designed to keep working locally and sync when the connection returns, so a dropped line does not stop the queue."
+        }
+      ]
+    },
+    {
+      "slug": "ramnagar",
+      "title": "Website Design & Business Software in Ramnagar | DKSFQ",
+      "h1": "Local business software for Ramnagar, without the city price tag.",
+      "eyebrow": "Local · Ramnagar",
+      "description": "Website design, billing software and School ERP for businesses in Ramnagar. Mobile-first sites, ten-second counter billing and fee management — built in Bareilly district, priced for local businesses.",
+      "lead": "Smaller towns get quoted city prices and city timelines, then wait weeks for a reply. We are based in the same district, we answer on WhatsApp, and we quote in writing before anything starts.",
+      "body": [
+        "Most enquiries from Ramnagar are first websites — a shop, clinic, coaching centre or contractor who needs something credible to share on WhatsApp. The second most common is a billing counter that has finally outgrown handwritten bills.",
+        "We keep both small on purpose: no bloated page builder, no per-page charges, no monthly fee for features you will never open."
+      ],
+      "areas": [
+        "Ramnagar",
+        "Sirauli",
+        "Bareilly",
+        "Meerganj",
+        "Aonla",
+        "Shahbaad",
+        "Milak"
+      ],
+      "focus": [
+        "website-design",
+        "shop-os",
+        "school-erp"
+      ],
+      "faqs": [
+        {
+          "q": "How much does a basic website cost?",
+          "a": "It depends on pages, content and timeline. Ask on WhatsApp and you get a written number for your exact requirement, free, usually within a working day."
+        },
+        {
+          "q": "Do I need to come to Bareilly?",
+          "a": "No. Everything can be done over WhatsApp and a video call. If you prefer to meet in person, you are welcome at the studio — just call first."
+        },
+        {
+          "q": "Will you maintain it after launch?",
+          "a": "Yes, either ad hoc or on a monthly plan. You also get the logins, so you are never dependent on us for a phone number change."
+        }
       ]
     }
   ]

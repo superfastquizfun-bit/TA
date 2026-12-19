@@ -113,7 +113,20 @@ def service_page(s):
 """
 
 
-def location_page(l):
+CARD_META = {
+    "shop-os": ("Shop OS", "10-second counter billing, stock alerts, udhaar ledger", "lime", "/products/shop-os/"),
+    "school-erp": ("School ERP", "Fees, attendance, parent alerts, exam practice", "indigo", "/products/school-erp/"),
+    "website-design": ("Website design", "Fast, mobile-first, SEO-ready websites", "cyan", "/services/website-design/"),
+    "custom-software-development": ("Custom software", "Dashboards, portals and internal tools", "indigo", "/services/custom-software-development/"),
+    "ecommerce-store": ("Online store", "Catalogue, UPI/COD checkout, order alerts", "cyan", "/services/ecommerce-store/"),
+    "ai-automation": ("WhatsApp & AI automation", "After-hours replies, enquiry capture, reports", "lime", "/services/ai-automation/"),
+    "privacy-security-engineering": ("Privacy & security", "Token access, audit trails, encrypted records", "indigo", "/services/privacy-security-engineering/"),
+}
+
+TOWN_NAMES = {}
+
+
+def location_page(l, siblings):
     paras = "\n".join(
         f'        <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{p}</p>' for p in l["body"]
     )
@@ -121,18 +134,17 @@ def location_page(l):
         f'            <li class="rounded-full border border-ink/10 bg-white px-2.5 py-1 text-[11px] text-ink-muted sm:text-xs">{a}</li>'
         for a in l["areas"]
     )
-    cards = [
-        ("/products/school-erp/", "School ERP", "Fees, attendance, parent alerts, exam practice", "indigo"),
-        ("/products/shop-os/", "Shop OS", "10-second billing, stock alerts, udhaar ledger", "lime"),
-        ("/services/website-design/", "Website design", "Fast, mobile-first, SEO-ready websites", "cyan"),
-        ("/services/custom-software-development/", "Custom software", "Dashboards, portals and internal tools", "indigo"),
-    ]
+    focus = l.get("focus") or ["website-design", "shop-os", "school-erp", "custom-software-development"]
     cards_html = "\n".join(
-        f"""            <a href="{url}" class="group rounded-2xl border border-ink/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-{color}-500/60 hover:shadow-lg sm:p-5">
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-{color}-700">{name}</p>
-              <p class="mt-1 text-xs text-ink-muted sm:text-sm">{desc}</p>
+        f"""            <a href="{CARD_META[k][3]}" class="group rounded-2xl border border-ink/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-{CARD_META[k][2]}-500/60 hover:shadow-lg sm:p-5">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-{CARD_META[k][2]}-700">{CARD_META[k][0]}</p>
+              <p class="mt-1 text-xs text-ink-muted sm:text-sm">{CARD_META[k][1]}</p>
             </a>"""
-        for url, name, desc, color in cards
+        for k in focus
+    )
+    sib_html = "\n".join(
+        f'            <li><a href="/locations/{o["slug"]}/" class="rounded-full border border-ink/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:border-indigo-500 sm:text-xs">{TOWN_NAMES[o["slug"]]}</a></li>'
+        for o in siblings if o["slug"] != l["slug"]
     )
 
     return f"""    <section class="relative overflow-hidden bg-navy-900 py-12 text-white sm:py-16 lg:py-20">
@@ -180,13 +192,13 @@ def location_page(l):
 {paras}
         </div>
 
-        <h2 class="mt-8 font-display text-sm font-extrabold uppercase tracking-wide text-ink-muted sm:text-base">Areas we serve</h2>
+        <h2 class="mt-8 font-display text-sm font-extrabold uppercase tracking-wide text-ink-muted sm:text-base">Areas we serve from here</h2>
         <ul class="mt-3 flex flex-wrap gap-2">
 {chips}
         </ul>
 
-        <h2 class="mt-8 font-display text-lg font-extrabold tracking-tight sm:text-2xl">What we build most here</h2>
-        <div class="mt-3 grid gap-3.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        <h2 class="mt-8 font-display text-lg font-extrabold tracking-tight sm:text-2xl">What we build most in this area</h2>
+        <div class="mt-3 grid gap-3.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
 {cards_html}
         </div>
 
@@ -194,9 +206,51 @@ def location_page(l):
 {faq_block(l['faqs'], 'Local questions')}
         </div>
 
+        <h2 class="mt-8 font-display text-sm font-extrabold uppercase tracking-wide text-ink-muted sm:text-base">Other towns we serve</h2>
+        <ul class="mt-3 flex flex-wrap gap-2">
+{sib_html}
+            <li><a href="/locations/" class="rounded-full border border-indigo-500/30 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 transition hover:border-indigo-500 sm:text-xs">All locations</a></li>
+        </ul>
+
         <div class="mt-7 flex flex-col items-start justify-between gap-3 rounded-2xl border border-ink/10 bg-white p-5 sm:flex-row sm:items-center">
           <p class="text-xs text-ink-muted sm:text-sm">Free consultation, in person or on WhatsApp. No advance to get a quote.</p>
           <a href="/contact/" class="grad-btn shrink-0 rounded-full px-5 py-2.5 text-xs font-bold text-white sm:text-sm">Send your requirement</a>
+        </div>
+      </div>
+    </section>
+"""
+
+
+def locations_index_page(all_locations):
+    cards = "\n".join(
+        f"""          <a href="/locations/{l['slug']}/" class="group flex flex-col rounded-2xl border border-ink/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-indigo-400/60 hover:shadow-lg sm:p-5">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">{TOWN_NAMES[l['slug']]}</p>
+            <p class="mt-1.5 flex-1 text-xs leading-relaxed text-ink-muted sm:text-sm">{l['lead'][:120]}…</p>
+            <span class="mt-2 text-[11px] font-bold text-indigo-700 sm:text-xs">Open page →</span>
+          </a>"""
+        for l in all_locations
+    )
+    return f"""    <section class="relative overflow-hidden bg-navy-900 py-12 text-white sm:py-16 lg:py-20">
+      <img src="/library/bg/hero-navy.jpg" alt="" width="1200" height="659" loading="lazy" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-900/60 via-navy-900/40 to-navy-900"></div>
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400 sm:text-xs">Locations</p>
+        <h1 class="mt-2 font-display text-2xl font-extrabold tracking-tight sm:mt-3 sm:text-5xl">Where we work, locally.</h1>
+        <p class="mt-2.5 max-w-2xl text-xs leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
+          Our studio is in Sirauli, Bareilly district — PIN 243303. These are the towns we visit for setup and staff training. Everywhere else in India, the same team works remotely.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-paper-100 py-10 text-ink sm:py-14 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-3.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+{cards}
+        </div>
+        <div class="mt-8 rounded-2xl border border-ink/10 bg-white p-5 sm:p-6">
+          <h2 class="font-display text-base font-extrabold sm:text-lg">Not on the list?</h2>
+          <p class="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">We work with clients across India — schools, shops, societies and founders in other states included. Distance changes who holds the laptop, not the process or the price.</p>
+          <a href="/contact/" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 sm:text-sm">Tell us where you are →</a>
         </div>
       </div>
     </section>
@@ -313,9 +367,15 @@ def main():
             ],
         })
 
-    for l in DATA["locations"]:
+    all_locations = DATA["locations"]
+    for _l in all_locations:
+        TOWN_NAMES[_l["slug"]] = _l["eyebrow"].split("· ")[-1]
+    TOWN_NAMES["sirauli"] = "Sirauli"
+    TOWN_NAMES["bareilly"] = "Bareilly"
+
+    for l in all_locations:
         body = f"location-{l['slug']}.html"
-        open(os.path.join(SRC, "pages", body), "w", encoding="utf-8").write(location_page(l))
+        open(os.path.join(SRC, "pages", body), "w", encoding="utf-8").write(location_page(l, all_locations))
         generated.append({
             "out": f"locations/{l['slug']}/index.html",
             "body": body,
@@ -326,7 +386,7 @@ def main():
             "robots": "index, follow, max-image-preview:large",
             "breadcrumb": [
                 {"name": "Home", "url": "/"},
-                {"name": "Locations", "url": "/locations/" + l["slug"] + "/"},
+                {"name": "Locations", "url": "/locations/"},
                 {"name": l["eyebrow"].split("· ")[-1], "url": f"/locations/{l['slug']}/"},
             ],
             "schema": [
@@ -403,6 +463,28 @@ def main():
                 },
             ],
         })
+
+    open(os.path.join(SRC, "pages", "locations.html"), "w", encoding="utf-8").write(
+        locations_index_page(all_locations))
+    generated.append({
+        "out": "locations/index.html",
+        "body": "locations.html",
+        "title": "Locations — Sirauli, Bareilly, Meerganj, Aonla, Shahbaad, Milak, Ramnagar",
+        "description": "DKSFQ Tech is based in Sirauli, Bareilly (PIN 243303) and works across Meerganj, Aonla, Shahbaad, Milak, Ramnagar and all of India. Local setup and staff training available.",
+        "canonical": "/locations/",
+        "footer": "full",
+        "robots": "index, follow, max-image-preview:large",
+        "breadcrumb": [{"name": "Home", "url": "/"}, {"name": "Locations", "url": "/locations/"}],
+        "schema": [
+            {"@type": "CollectionPage", "@id": "/locations/#webpage", "url": "/locations/",
+             "name": "DKSFQ Tech locations", "isPartOf": {"@id": "#website"}, "inLanguage": "en-IN",
+             "about": {"@id": "#localbusiness"}},
+            {"@type": "ItemList", "name": "Areas served",
+             "itemListElement": [
+                 {"@type": "ListItem", "position": i + 1, "name": TOWN_NAMES[l["slug"]],
+                  "url": BASE + f"/locations/{l['slug']}/"} for i, l in enumerate(all_locations)]},
+        ],
+    })
 
     out = os.path.join(SRC, "data", "pages.generated.json")
     json.dump({"pages": generated}, open(out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
