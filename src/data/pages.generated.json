@@ -1,0 +1,2420 @@
+{
+  "pages": [
+    {
+      "out": "services/website-design/index.html",
+      "body": "service-website-design.html",
+      "title": "Website Design in Bareilly & India | DKSFQ Tech",
+      "description": "Website design and development in Bareilly and Sirauli — fast, mobile-first, SEO-ready sites for schools, clinics, shops and businesses. Domain, SSL and hosting handled. Free quote.",
+      "canonical": "/services/website-design/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Services",
+          "url": "/services/"
+        },
+        {
+          "name": "Websites that load fast and actually bring customers.",
+          "url": "/services/website-design/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Websites that load fast and actually bring customers.",
+          "serviceType": "Web Design",
+          "provider": {
+            "@id": "#organization"
+          },
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/services/website-design/",
+          "description": "Website design and development in Bareilly and Sirauli — fast, mobile-first, SEO-ready sites for schools, clinics, shops and businesses. Domain, SSL and hosting handled. Free quote."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/services/website-design/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How long does a website take?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Five to twelve working days from approved scope and content. The build is fast; photos and text usually decide the real date."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will it rank on Google?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The technical foundation (speed, structure, sitemap, schema, mobile layout) is included and is what most local sites get wrong. Ranking for competitive words also needs content and time — we tell you honestly what to expect instead of promising page one in a week."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Website kitne ka banta hai?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ye page count, integrations, content aur timeline par depend karta hai. Ek WhatsApp message par hum likhit quote dete hain — bina advance, bina pressure."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/services/website-design/#webpage",
+          "url": "/services/website-design/",
+          "name": "Website Design in Bareilly & India | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "services/custom-software-development/index.html",
+      "body": "service-custom-software-development.html",
+      "title": "Custom Software Development Company | DKSFQ Tech",
+      "description": "Custom software, dashboards and internal tools for Indian businesses. Built milestone by milestone with live previews, security reviewed and hosted on your own domain. Free scope call.",
+      "canonical": "/services/custom-software-development/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Services",
+          "url": "/services/"
+        },
+        {
+          "name": "Software built around your workflow — not the other way around.",
+          "url": "/services/custom-software-development/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Software built around your workflow — not the other way around.",
+          "serviceType": "Custom Software",
+          "provider": {
+            "@id": "#organization"
+          },
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/services/custom-software-development/",
+          "description": "Custom software, dashboards and internal tools for Indian businesses. Built milestone by milestone with live previews, security reviewed and hosted on your own domain. Free scope call."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/services/custom-software-development/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can you improve software someone else built?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Often yes. We start by reading what exists and telling you whether repair is cheaper than rebuild — with reasons, not a sales pitch."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you sign an NDA?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, before any technical detail is shared. Confidential projects never appear on our portfolio."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if requirements change mid-project?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Small changes are absorbed inside a milestone. Larger ones become a separate written change with its own price — never a silent invoice at the end."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/services/custom-software-development/#webpage",
+          "url": "/services/custom-software-development/",
+          "name": "Custom Software Development Company | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "services/ecommerce-store/index.html",
+      "body": "service-ecommerce-store.html",
+      "title": "Online Store Development for Small Business | DKSFQ",
+      "description": "E-commerce website development for Indian small businesses — UPI and COD checkout, stock management, mobile-first catalogue and WhatsApp order support. Built in Bareilly, delivered pan-India.",
+      "canonical": "/services/ecommerce-store/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Services",
+          "url": "/services/"
+        },
+        {
+          "name": "An online store your customers can actually finish paying on.",
+          "url": "/services/ecommerce-store/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "An online store your customers can actually finish paying on.",
+          "serviceType": "E-commerce",
+          "provider": {
+            "@id": "#organization"
+          },
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/services/ecommerce-store/",
+          "description": "E-commerce website development for Indian small businesses — UPI and COD checkout, stock management, mobile-first catalogue and WhatsApp order support. Built in Bareilly, delivered pan-India."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/services/ecommerce-store/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Which payment gateway do you use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Whichever approves your business — Razorpay, PhonePe or Cashfree are common. The account stays in your name, so the money never passes through us."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I sell on WhatsApp too?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We connect the store catalogue to a WhatsApp order flow, which is how most first-time buyers in Tier-2 cities actually prefer to order."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need GST to start?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not for a basic store. If you want GST invoices and input credit, tell us at scope stage and we build the invoice format in."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/services/ecommerce-store/#webpage",
+          "url": "/services/ecommerce-store/",
+          "name": "Online Store Development for Small Business | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "services/domain-hosting/index.html",
+      "body": "service-domain-hosting.html",
+      "title": "Domain, SSL & Cloudflare Hosting Setup | DKSFQ Tech",
+      "description": "Domain registration, SSL, Cloudflare setup and fast static hosting for Indian businesses. Everything registered in your name with DNS, email and redirects configured correctly.",
+      "canonical": "/services/domain-hosting/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Services",
+          "url": "/services/"
+        },
+        {
+          "name": "Domain, SSL and hosting — registered in your name, configured properly.",
+          "url": "/services/domain-hosting/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Domain, SSL and hosting — registered in your name, configured properly.",
+          "serviceType": "Infrastructure",
+          "provider": {
+            "@id": "#organization"
+          },
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/services/domain-hosting/",
+          "description": "Domain registration, SSL, Cloudflare setup and fast static hosting for Indian businesses. Everything registered in your name with DNS, email and redirects configured correctly."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/services/domain-hosting/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Whose name is the domain in?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Always yours. We never register a client's domain in our own account — that is how agencies hold businesses hostage, and we do not do it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I have to move my current host?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not necessarily. We audit first and only recommend a move if the current setup is actually costing you speed, money or uptime."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you fix email going to spam?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually. SPF, DKIM and DMARC records are missing on most small-business domains, and that is the first thing we check."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/services/domain-hosting/#webpage",
+          "url": "/services/domain-hosting/",
+          "name": "Domain, SSL & Cloudflare Hosting Setup | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "services/ai-automation/index.html",
+      "body": "service-ai-automation.html",
+      "title": "WhatsApp & AI Automation for Business | DKSFQ Tech",
+      "description": "WhatsApp bots, enquiry routing, report automation and AI assistants for Indian small businesses. Built on your own WhatsApp number and your own data. No per-seat SaaS lock-in.",
+      "canonical": "/services/ai-automation/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Services",
+          "url": "/services/"
+        },
+        {
+          "name": "Automation that answers at 11 pm so you don't have to.",
+          "url": "/services/ai-automation/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Automation that answers at 11 pm so you don't have to.",
+          "serviceType": "AI & Automation",
+          "provider": {
+            "@id": "#organization"
+          },
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/services/ai-automation/",
+          "description": "WhatsApp bots, enquiry routing, report automation and AI assistants for Indian small businesses. Built on your own WhatsApp number and your own data. No per-seat SaaS lock-in."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/services/ai-automation/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Will customers know it is a bot?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — we design it to introduce itself and hand over cleanly. Pretending a bot is a person is how businesses lose trust in one message."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need the paid WhatsApp API?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For high volume and official automation, yes — it is a Meta charge in your name. For low volume we can start on a simpler, cheaper setup and upgrade later."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where does the conversation data go?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Into storage you control. We do not resell it, and we do not train public models on your customer conversations."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/services/ai-automation/#webpage",
+          "url": "/services/ai-automation/",
+          "name": "WhatsApp & AI Automation for Business | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "services/privacy-security-engineering/index.html",
+      "body": "service-privacy-security-engineering.html",
+      "title": "Privacy & Security Engineering Services | DKSFQ Tech",
+      "description": "Privacy-first software engineering: encrypted storage, minimal data collection, access control and NDA-backed confidentiality for schools, societies and organisations handling sensitive records.",
+      "canonical": "/services/privacy-security-engineering/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Services",
+          "url": "/services/"
+        },
+        {
+          "name": "Private systems, built by people who do not sell data.",
+          "url": "/services/privacy-security-engineering/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Private systems, built by people who do not sell data.",
+          "serviceType": "Privacy & Security",
+          "provider": {
+            "@id": "#organization"
+          },
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/services/privacy-security-engineering/",
+          "description": "Privacy-first software engineering: encrypted storage, minimal data collection, access control and NDA-backed confidentiality for schools, societies and organisations handling sensitive records."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/services/privacy-security-engineering/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you handle compliance certification?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No — we are engineers, not auditors. We build to reduce risk and document what we did, and we will work alongside your auditor if you have one."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you audit our existing system?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We review access control, storage, backups and exposed endpoints, then give you a prioritised list — the cheapest fix first, not the most billable."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens to data if we stop working together?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You get an export of your data and we remove our copies, in writing. It is in our terms because it should be."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/services/privacy-security-engineering/#webpage",
+          "url": "/services/privacy-security-engineering/",
+          "name": "Privacy & Security Engineering Services | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/sirauli/index.html",
+      "body": "location-sirauli.html",
+      "title": "Software & Website Company in Sirauli, Bareilly | DKSFQ",
+      "description": "DKSFQ Tech — software and website company based in Sirauli, Bareilly (PIN 243303). School ERP, Shop OS, websites, gate security systems. We visit, we train, we stay reachable.",
+      "canonical": "/locations/sirauli/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Sirauli, Bareilly",
+          "url": "/locations/sirauli/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Software and websites, built right here in Sirauli.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            },
+            {
+              "@type": "City",
+              "name": "Dhinoora"
+            },
+            {
+              "@type": "City",
+              "name": "Sona"
+            },
+            {
+              "@type": "City",
+              "name": "Shivpuri"
+            },
+            {
+              "@type": "City",
+              "name": "Paltha"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/sirauli/",
+          "description": "DKSFQ Tech — software and website company based in Sirauli, Bareilly (PIN 243303). School ERP, Shop OS, websites, gate security systems. We visit, we train, we stay reachable."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/sirauli/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you visit in person?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, within Sirauli, Bareilly and nearby towns. For a school ERP or Shop OS setup we come to your premises for setup and staff training — that is part of the rollout, not an extra."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where exactly are you located?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sirauli, Bareilly district, Uttar Pradesh 243303. Call or WhatsApp before visiting so we are available and not on a client site."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you only work locally?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. We serve clients across India remotely — the same team, the same process. Local clients simply get the in-person option as well."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/sirauli/#webpage",
+          "url": "/locations/sirauli/",
+          "name": "Software & Website Company in Sirauli, Bareilly | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/bareilly/index.html",
+      "body": "location-bareilly.html",
+      "title": "Website Design & Software Company in Bareilly | DKSFQ",
+      "description": "Website design, School ERP, Shop OS and custom software for businesses across Bareilly district — Aonla, Meerganj, Shahbaad, Ramnagar, Aliganj, Bara, Milak and more. Free consultation.",
+      "canonical": "/locations/bareilly/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Bareilly District",
+          "url": "/locations/bareilly/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Website design and software for Bareilly businesses.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Bareilly"
+            },
+            {
+              "@type": "City",
+              "name": "Aonla"
+            },
+            {
+              "@type": "City",
+              "name": "Alinganj"
+            },
+            {
+              "@type": "City",
+              "name": "Milak"
+            },
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/bareilly/",
+          "description": "Website design, School ERP, Shop OS and custom software for businesses across Bareilly district — Aonla, Meerganj, Shahbaad, Ramnagar, Aliganj, Bara, Milak and more. Free consultation."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/bareilly/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What does a website cost in Bareilly?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It depends on pages, integrations, content and timeline — not on the city. We give a written quote after one conversation, and the quoted price is the final price for the agreed scope."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you support schools outside Bareilly city?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. School ERP rollout includes data import and staff training, and we travel across the district for setup. Remote support continues on WhatsApp after go-live."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I see a live demo before paying?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — Shop OS has a working billing demo you can try on this site right now, and School ERP walkthroughs are given live over video or in person."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/bareilly/#webpage",
+          "url": "/locations/bareilly/",
+          "name": "Website Design & Software Company in Bareilly | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/meerganj/index.html",
+      "body": "location-meerganj.html",
+      "title": "Billing Software & Website Design in Meerganj | DKSFQ Tech",
+      "description": "Shop billing software, School ERP and website design for businesses in Meerganj — kirana, general stores, schools, coaching centres and clinics. Local setup, staff training, support after launch.",
+      "canonical": "/locations/meerganj/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Meerganj",
+          "url": "/locations/meerganj/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Counter billing, school fees and websites for Meerganj.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Gulriya"
+            },
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/meerganj/",
+          "description": "Shop billing software, School ERP and website design for businesses in Meerganj — kirana, general stores, schools, coaching centres and clinics. Local setup, staff training, support after launch."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/meerganj/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you come to Meerganj for setup?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Setup and staff training are done at your premises across Meerganj and nearby towns. Call before visiting so we are not out on another site."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Kitne din me billing software chalu ho jata hai?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ek dukaan ke liye aam taur par 1–2 din: item list daalna, printer set karna, staff ko sikhana. Data zyada ho to ek din extra lagta hai."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we start with billing and add a website later?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "That is the usual order. Start with the counter because it pays for itself first, then add the website when you want customers finding you on search."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/meerganj/#webpage",
+          "url": "/locations/meerganj/",
+          "name": "Billing Software & Website Design in Meerganj | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/aonla/index.html",
+      "body": "location-aonla.html",
+      "title": "Software & Website Company in Aonla, Bareilly | DKSFQ Tech",
+      "description": "Custom software, e-commerce and billing systems for businesses in Aonla, Bareilly district — traders, schools, coaching centres, clinics and retail stores. Written scope, fixed price.",
+      "canonical": "/locations/aonla/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Aonla",
+          "url": "/locations/aonla/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Systems for Aonla's traders, schools and clinics.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Aonla"
+            },
+            {
+              "@type": "City",
+              "name": "Alinganj"
+            },
+            {
+              "@type": "City",
+              "name": "Milak"
+            },
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Bareilly"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/aonla/",
+          "description": "Custom software, e-commerce and billing systems for businesses in Aonla, Bareilly district — traders, schools, coaching centres, clinics and retail stores. Written scope, fixed price."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/aonla/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can you handle a trading business with credit customers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Customer ledgers with dates, part payments and reminders are a standard part of our retail configuration, not a custom add-on."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you support businesses outside Aonla town?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, across Bareilly district and beyond. For anything outside a comfortable drive, the same process runs on WhatsApp and video calls."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if we already have software we paid for?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Send us a screenshot and we will tell you honestly whether to keep it, extend it, or replace it — before you spend anything with us."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/aonla/#webpage",
+          "url": "/locations/aonla/",
+          "name": "Software & Website Company in Aonla, Bareilly | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/shahbaad/index.html",
+      "body": "location-shahbaad.html",
+      "title": "School ERP & Website Design in Shahbaad | DKSFQ Tech",
+      "description": "School ERP, fee management and website design for schools, coaching centres and shops in Shahbaad. Parent alerts, digital receipts, fast mobile-first websites. Free consultation.",
+      "canonical": "/locations/shahbaad/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Shahbaad",
+          "url": "/locations/shahbaad/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Schools and shops in Shahbaad, running on something reliable.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Gulriya"
+            },
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/shahbaad/",
+          "description": "School ERP, fee management and website design for schools, coaching centres and shops in Shahbaad. Parent alerts, digital receipts, fast mobile-first websites. Free consultation."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/shahbaad/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can a small school afford School ERP?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Our pricing is built for single-branch schools, not chains with IT departments. Get a written quote first — if it does not pay for itself in saved staff hours, we will say so."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do parents need to install an app?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Alerts and receipts reach parents over WhatsApp and SMS, so nothing has to be installed or explained."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will the website work on a slow connection?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "That is the design target. Compressed images, no heavy page builders, and a layout tested at 360 px width on a 4G connection."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/shahbaad/#webpage",
+          "url": "/locations/shahbaad/",
+          "name": "School ERP & Website Design in Shahbaad | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/milak/index.html",
+      "body": "location-milak.html",
+      "title": "Billing Software & Websites in Milak | DKSFQ Tech",
+      "description": "Retail billing software, pharmacy stock control and website development for businesses in Milak — shops, pharmacies, clinics and traders. Remote setup, on-site where possible.",
+      "canonical": "/locations/milak/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Milak",
+          "url": "/locations/milak/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Fast billing and a real web presence for Milak businesses.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Milak"
+            },
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/milak/",
+          "description": "Retail billing software, pharmacy stock control and website development for businesses in Milak — shops, pharmacies, clinics and traders. Remote setup, on-site where possible."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/milak/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do you travel to Milak for installation?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Where it is practical, yes. Otherwise we do a guided remote setup on a video call — most shops are live in a single session either way."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can the system print bills in Hindi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Bill headers, item names and receipts can be printed in Hindi or English, whichever your customers read."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if the internet goes down during billing?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Billing is designed to keep working locally and sync when the connection returns, so a dropped line does not stop the queue."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/milak/#webpage",
+          "url": "/locations/milak/",
+          "name": "Billing Software & Websites in Milak | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/ramnagar/index.html",
+      "body": "location-ramnagar.html",
+      "title": "Website Design & Business Software in Ramnagar | DKSFQ",
+      "description": "Website design, billing software and School ERP for businesses in Ramnagar. Mobile-first sites, ten-second counter billing and fee management — built in Bareilly district, priced for local businesses.",
+      "canonical": "/locations/ramnagar/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Ramnagar",
+          "url": "/locations/ramnagar/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Local business software for Ramnagar, without the city price tag.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Gulriya"
+            },
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/ramnagar/",
+          "description": "Website design, billing software and School ERP for businesses in Ramnagar. Mobile-first sites, ten-second counter billing and fee management — built in Bareilly district, priced for local businesses."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/ramnagar/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How much does a basic website cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It depends on pages, content and timeline. Ask on WhatsApp and you get a written number for your exact requirement, free, usually within a working day."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need to come to Bareilly?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Everything can be done over WhatsApp and a video call. If you prefer to meet in person, you are welcome at the studio — just call first."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will you maintain it after launch?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, either ad hoc or on a monthly plan. You also get the logins, so you are never dependent on us for a phone number change."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/ramnagar/#webpage",
+          "url": "/locations/ramnagar/",
+          "name": "Website Design & Business Software in Ramnagar | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/dhinoora/index.html",
+      "body": "location-dhinoora.html",
+      "title": "Website & Billing Software in Dhinoora, Sirauli | DKSFQ",
+      "description": "Website design, billing software and School ERP for shops and schools in Dhinoora, 2 km from our Sirauli studio. Same-day visits, setup and staff training in person.",
+      "canonical": "/locations/dhinoora/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Dhinoora",
+          "url": "/locations/dhinoora/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Two kilometres away — Dhinoora gets same-day attention.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Dhinoora"
+            },
+            {
+              "@type": "City",
+              "name": "Sona"
+            },
+            {
+              "@type": "City",
+              "name": "Shivpuri"
+            },
+            {
+              "@type": "City",
+              "name": "Paltha"
+            },
+            {
+              "@type": "City",
+              "name": "Kesarpur"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/dhinoora/",
+          "description": "Website design, billing software and School ERP for shops and schools in Dhinoora, 2 km from our Sirauli studio. Same-day visits, setup and staff training in person."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/dhinoora/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is your studio from Dhinoora?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "2 km. Same-day visits are normal, and urgent counter problems get priority because there is no travel to schedule."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you charge for the visit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Visits for scoping, setup and staff training within this radius are part of the work, not a separate charge."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can a small shop use Shop OS?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — it is built for single-counter shops, and the billing demo on this site is the same flow your staff will use."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/dhinoora/#webpage",
+          "url": "/locations/dhinoora/",
+          "name": "Website & Billing Software in Dhinoora, Sirauli | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/sona/index.html",
+      "body": "location-sona.html",
+      "title": "Shop Billing & School Software in Sona | DKSFQ Tech",
+      "description": "Counter billing, udhaar ledgers and fee management for shops and schools in Sona, 2 km from Sirauli. In-person setup, Hindi training, support that answers after launch.",
+      "canonical": "/locations/sona/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Sona",
+          "url": "/locations/sona/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Sona businesses, two kilometres from our door.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Sona"
+            },
+            {
+              "@type": "City",
+              "name": "Dhinoora"
+            },
+            {
+              "@type": "City",
+              "name": "Shivpuri"
+            },
+            {
+              "@type": "City",
+              "name": "Paltha"
+            },
+            {
+              "@type": "City",
+              "name": "Kesarpur"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/sona/",
+          "description": "Counter billing, udhaar ledgers and fee management for shops and schools in Sona, 2 km from Sirauli. In-person setup, Hindi training, support that answers after launch."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/sona/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Sona from your studio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "2 km from Sirauli. We can visit the same day for setup or a problem that cannot wait."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is training in Hindi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Counter staff are trained in Hindi, on your own machine, at your own counter."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens if the power or internet drops?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Billing keeps working locally and syncs when the connection returns, so a dropped line does not stop the queue."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/sona/#webpage",
+          "url": "/locations/sona/",
+          "name": "Shop Billing & School Software in Sona | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/shivpuri/index.html",
+      "body": "location-shivpuri.html",
+      "title": "Website Design & Software in Shivpuri, Bareilly | DKSFQ",
+      "description": "Website design, shop billing and school software for businesses in Shivpuri, 4 km from Sirauli. Mobile-first sites that open fast on 4G, priced for local businesses.",
+      "canonical": "/locations/shivpuri/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Shivpuri",
+          "url": "/locations/shivpuri/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "A real web presence for Shivpuri businesses.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Shivpuri"
+            },
+            {
+              "@type": "City",
+              "name": "Paltha"
+            },
+            {
+              "@type": "City",
+              "name": "Dhinoora"
+            },
+            {
+              "@type": "City",
+              "name": "Sona"
+            },
+            {
+              "@type": "City",
+              "name": "Kesarpur"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/shivpuri/",
+          "description": "Website design, shop billing and school software for businesses in Shivpuri, 4 km from Sirauli. Mobile-first sites that open fast on 4G, priced for local businesses."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/shivpuri/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Shivpuri from you?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "4 km from the Sirauli studio — close enough for in-person scoping and handover."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long does a small website take?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Five to twelve working days from approved content. Photos and text decide the real date more than the build does."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will it open on a cheap phone?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "That is the design target: compressed images, no heavy page builder, tested at 360 px width on a 4G connection."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/shivpuri/#webpage",
+          "url": "/locations/shivpuri/",
+          "name": "Website Design & Software in Shivpuri, Bareilly | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/paltha/index.html",
+      "body": "location-paltha.html",
+      "title": "Billing Software & Websites in Paltha | DKSFQ Tech",
+      "description": "Shop billing software, udhaar ledgers and websites for businesses in Paltha, 5 km from Sirauli. Local setup, staff training, written quotes and support after launch.",
+      "canonical": "/locations/paltha/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Paltha",
+          "url": "/locations/paltha/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Five kilometres from the studio, Paltha included.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Paltha"
+            },
+            {
+              "@type": "City",
+              "name": "Shivpuri"
+            },
+            {
+              "@type": "City",
+              "name": "Kesarpur"
+            },
+            {
+              "@type": "City",
+              "name": "Dhinoora"
+            },
+            {
+              "@type": "City",
+              "name": "Sona"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/paltha/",
+          "description": "Shop billing software, udhaar ledgers and websites for businesses in Paltha, 5 km from Sirauli. Local setup, staff training, written quotes and support after launch."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/paltha/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Paltha from your studio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "5 km from Sirauli. Setup and training visits are scheduled within a day or two."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I have to buy a new computer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually not. Shop OS runs on the phone or desktop you already own; a thermal printer is the only common add-on."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is there a monthly fee?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Only if you choose a support or hosting plan. A one-time build with you running it yourself is also fine."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/paltha/#webpage",
+          "url": "/locations/paltha/",
+          "name": "Billing Software & Websites in Paltha | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/kesarpur/index.html",
+      "body": "location-kesarpur.html",
+      "title": "School ERP & Shop Software in Kesarpur | DKSFQ Tech",
+      "description": "School ERP, fee management, parent alerts and shop billing software for Kesarpur, 6 km from Sirauli. Staff training in Hindi, on-site setup, support that answers.",
+      "canonical": "/locations/kesarpur/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Kesarpur",
+          "url": "/locations/kesarpur/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Schools and shops in Kesarpur, six kilometres out.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Kesarpur"
+            },
+            {
+              "@type": "City",
+              "name": "Paltha"
+            },
+            {
+              "@type": "City",
+              "name": "Shivpuri"
+            },
+            {
+              "@type": "City",
+              "name": "Dhinoora"
+            },
+            {
+              "@type": "City",
+              "name": "Sona"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/kesarpur/",
+          "description": "School ERP, fee management, parent alerts and shop billing software for Kesarpur, 6 km from Sirauli. Staff training in Hindi, on-site setup, support that answers."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/kesarpur/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Kesarpur from Sirauli?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "6 km. We schedule school training sessions during working hours so the office is not disrupted twice."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do parents have to install anything?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Receipts and absence alerts reach parents over WhatsApp and SMS."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we run the register in parallel at first?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, and we recommend it for the first two weeks so nothing is lost while staff adjust."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/kesarpur/#webpage",
+          "url": "/locations/kesarpur/",
+          "name": "School ERP & Shop Software in Kesarpur | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/gulriya/index.html",
+      "body": "location-gulriya.html",
+      "title": "Billing Software & Website Design in Gulriya | DKSFQ",
+      "description": "Retail billing software, udhaar ledgers and mobile-first websites for businesses in Gulriya, 15 km from Sirauli. Local visits, written scope, support after launch.",
+      "canonical": "/locations/gulriya/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Gulriya",
+          "url": "/locations/gulriya/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Fifteen kilometres out, Gulriya gets the same build.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Gulriya"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/gulriya/",
+          "description": "Retail billing software, udhaar ledgers and mobile-first websites for businesses in Gulriya, 15 km from Sirauli. Local visits, written scope, support after launch."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/gulriya/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Gulriya from your studio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "15 km from Sirauli — about half an hour. Visits are scheduled on fixed days rather than on demand."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens if something breaks after the visit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most issues are fixed remotely over a call the same day. Anything needing a physical visit goes into the next scheduled trip."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you bill in Hindi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — bill headers, item names and receipts print in Hindi or English."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/gulriya/#webpage",
+          "url": "/locations/gulriya/",
+          "name": "Billing Software & Website Design in Gulriya | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/dhanelli/index.html",
+      "body": "location-dhanelli.html",
+      "title": "School ERP & Shop Billing in Dhanelli | DKSFQ Tech",
+      "description": "School ERP, fee receipts, parent alerts and shop billing software for Dhanelli, 19 km from Sirauli. On-site rollout, staff training in Hindi, written quote before work starts.",
+      "canonical": "/locations/dhanelli/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Dhanelli",
+          "url": "/locations/dhanelli/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Dhanelli schools and shops, nineteen kilometres away.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Shahbaad"
+            },
+            {
+              "@type": "City",
+              "name": "Milak"
+            },
+            {
+              "@type": "City",
+              "name": "Ramnagar"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/dhanelli/",
+          "description": "School ERP, fee receipts, parent alerts and shop billing software for Dhanelli, 19 km from Sirauli. On-site rollout, staff training in Hindi, written quote before work starts."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/dhanelli/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Dhanelli from Sirauli?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "19 km. Visits are planned in advance — usually two or three sessions for a school rollout."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can the whole rollout be done remotely?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Setup can, and often is. Training lands better in person, so we prefer at least one on-site session for staff."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you support the system after go-live?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — by phone and WhatsApp, with scheduled visits when something needs hands on the machine."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/dhanelli/#webpage",
+          "url": "/locations/dhanelli/",
+          "name": "School ERP & Shop Billing in Dhanelli | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/alinganj/index.html",
+      "body": "location-alinganj.html",
+      "title": "Custom Software & Website Company in Alinganj | DKSFQ",
+      "description": "Custom software, School ERP, billing systems and websites for larger businesses in Alinganj, 35 km from Sirauli. Written scope, milestones and staff training across Bareilly district.",
+      "canonical": "/locations/alinganj/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        },
+        {
+          "name": "Alinganj",
+          "url": "/locations/alinganj/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Alinganj's bigger businesses, running real systems.",
+          "provider": {
+            "@id": "#localbusiness"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Alinganj"
+            },
+            {
+              "@type": "City",
+              "name": "Aonla"
+            },
+            {
+              "@type": "City",
+              "name": "Milak"
+            },
+            {
+              "@type": "City",
+              "name": "Dhanelli"
+            },
+            {
+              "@type": "City",
+              "name": "Meerganj"
+            },
+            {
+              "@type": "City",
+              "name": "Sirauli"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/locations/alinganj/",
+          "description": "Custom software, School ERP, billing systems and websites for larger businesses in Alinganj, 35 km from Sirauli. Written scope, milestones and staff training across Bareilly district."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/locations/alinganj/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Alinganj from your studio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "35 km. Scoping happens over a call or one planned visit; training is scheduled as fixed sessions after that."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you handle multi-branch operations?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — multiple counters or branches with shared stock, staff roles and a consolidated report for the owner."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does custom software cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It depends on screens, integrations and data. You get a written scope and price before any code is written, and the quoted price holds for the agreed scope."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/locations/alinganj/#webpage",
+          "url": "/locations/alinganj/",
+          "name": "Custom Software & Website Company in Alinganj | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "industries/schools/index.html",
+      "body": "industry-schools.html",
+      "title": "Software for Schools — Fees, Attendance & Exams | DKSFQ",
+      "description": "School software for fees, receipts, attendance, parent alerts and exam practice. Built for Indian schools that run on registers and WhatsApp — set up and staff-trained by DKSFQ Tech.",
+      "canonical": "/industries/schools/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Industries",
+          "url": "/industries/schools/"
+        },
+        {
+          "name": "Schools & Coaching",
+          "url": "/industries/schools/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Software for schools that survives staff turnover.",
+          "provider": {
+            "@id": "#organization"
+          },
+          "audience": {
+            "@type": "Audience",
+            "audienceType": "Schools & Coaching"
+          },
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/industries/schools/",
+          "description": "School software for fees, receipts, attendance, parent alerts and exam practice. Built for Indian schools that run on registers and WhatsApp — set up and staff-trained by DKSFQ Tech."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/industries/schools/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do teachers need computer training?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "They need about twenty minutes. We train the office and a few teachers in Hindi on your own desks, and leave a one-page cheat sheet. If your staff can use WhatsApp, they can mark attendance."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we keep our existing fee structure?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Fee heads, instalments, concessions and late fees are configured to match what your school already does — we do not force a standard template on you."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/industries/schools/#webpage",
+          "url": "/industries/schools/",
+          "name": "Software for Schools — Fees, Attendance & Exams | DKSFQ",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "industries/retail-shops/index.html",
+      "body": "industry-retail-shops.html",
+      "title": "Billing Software for Kirana & Retail Shops | DKSFQ Tech",
+      "description": "Shop billing software for kirana stores, general stores, hardware and mobile shops. Ten-second counter billing, stock alerts, udhaar ledger and daily profit clarity. Works on phone and desktop.",
+      "canonical": "/industries/retail-shops/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Industries",
+          "url": "/industries/retail-shops/"
+        },
+        {
+          "name": "Retail & Kirana",
+          "url": "/industries/retail-shops/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Billing that takes ten seconds, udhaar that never gets forgotten.",
+          "provider": {
+            "@id": "#organization"
+          },
+          "audience": {
+            "@type": "Audience",
+            "audienceType": "Retail & Kirana"
+          },
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/industries/retail-shops/",
+          "description": "Shop billing software for kirana stores, general stores, hardware and mobile shops. Ten-second counter billing, stock alerts, udhaar ledger and daily profit clarity. Works on phone and desktop."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/industries/retail-shops/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Will it work on a normal Android phone?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes — it runs on the phone you already have. A desktop counter setup is optional, not required."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can my staff learn it in one day?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually in one shift. The demo on this site is the same flow: tap items, choose cash or udhaar, save. That is the whole counter experience."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/industries/retail-shops/#webpage",
+          "url": "/industries/retail-shops/",
+          "name": "Billing Software for Kirana & Retail Shops | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "industries/housing-societies/index.html",
+      "body": "industry-housing-societies.html",
+      "title": "Society Gate Security & Visitor Management | DKSFQ Tech",
+      "description": "Visitor management and gate security for housing societies and offices: token-based entry, searchable visitor logs, guard app and audit trail. Replaces the paper register.",
+      "canonical": "/industries/housing-societies/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Industries",
+          "url": "/industries/housing-societies/"
+        },
+        {
+          "name": "Housing Societies",
+          "url": "/industries/housing-societies/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "A gate register that cannot be argued with.",
+          "provider": {
+            "@id": "#organization"
+          },
+          "audience": {
+            "@type": "Audience",
+            "audienceType": "Housing Societies"
+          },
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/industries/housing-societies/",
+          "description": "Visitor management and gate security for housing societies and offices: token-based entry, searchable visitor logs, guard app and audit trail. Replaces the paper register."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/industries/housing-societies/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does it need internet at the gate?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A basic connection is recommended. Where connectivity is weak, we design the flow so entries queue locally and sync when the network returns."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who owns the visitor data?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The society does. We do not sell or share it, and you can export or delete it at any time — this is written into our terms."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/industries/housing-societies/#webpage",
+          "url": "/industries/housing-societies/",
+          "name": "Society Gate Security & Visitor Management | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "industries/pharmacies/index.html",
+      "body": "industry-pharmacies.html",
+      "title": "Pharmacy Billing & Stock Software | DKSFQ Tech",
+      "description": "Billing and inventory software for pharmacies and clinics: fast counter billing, batch and expiry tracking, low-stock alerts and daily sales clarity. Set up in Bareilly, used across India.",
+      "canonical": "/industries/pharmacies/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Industries",
+          "url": "/industries/pharmacies/"
+        },
+        {
+          "name": "Pharmacies & Clinics",
+          "url": "/industries/pharmacies/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Service",
+          "name": "Stock that warns you before expiry, not after.",
+          "provider": {
+            "@id": "#organization"
+          },
+          "audience": {
+            "@type": "Audience",
+            "audienceType": "Pharmacies & Clinics"
+          },
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "url": "https://dksfq.superfastquiz.in/industries/pharmacies/",
+          "description": "Billing and inventory software for pharmacies and clinics: fast counter billing, batch and expiry tracking, low-stock alerts and daily sales clarity. Set up in Bareilly, used across India."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/industries/pharmacies/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can it print bills on a thermal printer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, thermal counter printers are supported. Tell us the model at setup and we configure the format."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is patient data kept private?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Customer records stay in your system, we do not sell or share them, and access is restricted by role."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/industries/pharmacies/#webpage",
+          "url": "/industries/pharmacies/",
+          "name": "Pharmacy Billing & Stock Software | DKSFQ Tech",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "locations/index.html",
+      "body": "locations.html",
+      "title": "Locations — 15 Towns Around Sirauli, Bareilly | DKSFQ Tech",
+      "description": "DKSFQ Tech is based in Sirauli, Bareilly (PIN 243303). Distances from our studio: Dhinoora 2 km, Shivpuri 4 km, Meerganj and Shahbaad 15 km, Aonla 37 km, Bareilly 58 km — plus all of India remotely.",
+      "canonical": "/locations/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Locations",
+          "url": "/locations/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "CollectionPage",
+          "@id": "/locations/#webpage",
+          "url": "/locations/",
+          "name": "DKSFQ Tech locations",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN",
+          "about": {
+            "@id": "#localbusiness"
+          }
+        },
+        {
+          "@type": "ItemList",
+          "name": "Areas served",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Sirauli",
+              "url": "https://dksfq.superfastquiz.in/locations/sirauli/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Bareilly",
+              "url": "https://dksfq.superfastquiz.in/locations/bareilly/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Meerganj",
+              "url": "https://dksfq.superfastquiz.in/locations/meerganj/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Aonla",
+              "url": "https://dksfq.superfastquiz.in/locations/aonla/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Shahbaad",
+              "url": "https://dksfq.superfastquiz.in/locations/shahbaad/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Milak",
+              "url": "https://dksfq.superfastquiz.in/locations/milak/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Ramnagar",
+              "url": "https://dksfq.superfastquiz.in/locations/ramnagar/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Dhinoora",
+              "url": "https://dksfq.superfastquiz.in/locations/dhinoora/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Sona",
+              "url": "https://dksfq.superfastquiz.in/locations/sona/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Shivpuri",
+              "url": "https://dksfq.superfastquiz.in/locations/shivpuri/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "Paltha",
+              "url": "https://dksfq.superfastquiz.in/locations/paltha/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "Kesarpur",
+              "url": "https://dksfq.superfastquiz.in/locations/kesarpur/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "Gulriya",
+              "url": "https://dksfq.superfastquiz.in/locations/gulriya/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "Dhanelli",
+              "url": "https://dksfq.superfastquiz.in/locations/dhanelli/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "Alinganj",
+              "url": "https://dksfq.superfastquiz.in/locations/alinganj/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

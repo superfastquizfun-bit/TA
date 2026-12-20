@@ -1,0 +1,839 @@
+{
+  "pages": [
+    {
+      "out": "blog/school-erp-cost-in-india/index.html",
+      "body": "blog-school-erp-cost-in-india.html",
+      "title": "School ERP Cost in India: What Actually Decides the Price | DKSFQ Tech",
+      "description": "What a school ERP really costs in India and why quotes range from ₹15,000 to ₹15 lakh — the five cost drivers, what cheap software actually costs you, and what to demand in writing.",
+      "canonical": "/blog/school-erp-cost-in-india/",
+      "og_type": "article",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "name": "School ERP Cost in India: What Actually Decides the Price",
+          "url": "/blog/school-erp-cost-in-india/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "BlogPosting",
+          "@id": "/blog/school-erp-cost-in-india/#article",
+          "headline": "School ERP Cost in India: What Actually Decides the Price",
+          "description": "What a school ERP really costs in India and why quotes range from ₹15,000 to ₹15 lakh — the five cost drivers, what cheap software actually costs you, and what to demand in writing.",
+          "datePublished": "2026-12-19",
+          "dateModified": "2026-12-19",
+          "articleSection": "Schools",
+          "wordCount": 502,
+          "author": {
+            "@id": "#organization"
+          },
+          "publisher": {
+            "@id": "#organization"
+          },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "mainEntityOfPage": {
+            "@id": "/blog/school-erp-cost-in-india/#webpage"
+          },
+          "inLanguage": "en-IN",
+          "url": "https://dksfq.superfastquiz.in/blog/school-erp-cost-in-india/"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/blog/school-erp-cost-in-india/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is a yearly subscription better than a one-time price?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A subscription is cheaper in year one and more expensive by year four. A one-time build with an optional support plan costs more upfront and less over time. Choose based on how long you intend to keep the system, not on which number is smaller today."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we keep our fee structure exactly as it is?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You should. Fee heads, instalments, concessions and late fees are configuration, not custom development. If a vendor insists on changing your process to fit their software, that tells you something."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if our staff is not comfortable with computers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Then training is the entire project. Budget for on-site sessions in Hindi, at your own desks, with the people who actually bill — not a demo to the principal followed by a PDF."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/blog/school-erp-cost-in-india/#webpage",
+          "url": "/blog/school-erp-cost-in-india/",
+          "name": "School ERP Cost in India: What Actually Decides the Price",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "blog/kirana-billing-software-guide/index.html",
+      "body": "blog-kirana-billing-software-guide.html",
+      "title": "Billing Software for a Kirana Shop: 9 Questions Before You Pay | DKSFQ Tech",
+      "description": "A practical checklist for choosing kirana and general-store billing software in India — speed at the counter, udhaar ledgers, stock alerts, offline billing and data export.",
+      "canonical": "/blog/kirana-billing-software-guide/",
+      "og_type": "article",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "name": "Billing Software for a Kirana Shop: 9 Questions Before You Pay",
+          "url": "/blog/kirana-billing-software-guide/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "BlogPosting",
+          "@id": "/blog/kirana-billing-software-guide/#article",
+          "headline": "Billing Software for a Kirana Shop: 9 Questions Before You Pay",
+          "description": "A practical checklist for choosing kirana and general-store billing software in India — speed at the counter, udhaar ledgers, stock alerts, offline billing and data export.",
+          "datePublished": "2026-12-19",
+          "dateModified": "2026-12-19",
+          "articleSection": "Retail",
+          "wordCount": 468,
+          "author": {
+            "@id": "#organization"
+          },
+          "publisher": {
+            "@id": "#organization"
+          },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "mainEntityOfPage": {
+            "@id": "/blog/kirana-billing-software-guide/#webpage"
+          },
+          "inLanguage": "en-IN",
+          "url": "https://dksfq.superfastquiz.in/blog/kirana-billing-software-guide/"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/blog/kirana-billing-software-guide/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Do I need a computer or is a phone enough?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A phone is enough for a single counter. A desktop becomes worthwhile when you want a thermal printer, a customer-facing display or two counters billing at once."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is there usually a monthly fee?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It varies. Some vendors charge monthly for hosting and updates; others sell a one-time licence. Ask for the total cost over three years, not the first invoice — that number is usually very different."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can it handle GST billing?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "If you are GST-registered, yes — invoices with GSTIN and HSN codes are standard. Tell the vendor at scoping, because retrofitting a tax format into a billing screen is more work than building it in."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/blog/kirana-billing-software-guide/#webpage",
+          "url": "/blog/kirana-billing-software-guide/",
+          "name": "Billing Software for a Kirana Shop: 9 Questions Before You Pay",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "blog/website-speed-small-business/index.html",
+      "body": "blog-website-speed-small-business.html",
+      "title": "Why Your Website Takes 9 Seconds on 4G | DKSFQ Tech",
+      "description": "The five things that make Indian small-business websites slow on mobile — page builders, uncompressed images, render-blocking scripts — and how to check your own site in 60 seconds.",
+      "canonical": "/blog/website-speed-small-business/",
+      "og_type": "article",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "name": "Why Your Website Takes 9 Seconds on 4G",
+          "url": "/blog/website-speed-small-business/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "BlogPosting",
+          "@id": "/blog/website-speed-small-business/#article",
+          "headline": "Why Your Website Takes 9 Seconds on 4G",
+          "description": "The five things that make Indian small-business websites slow on mobile — page builders, uncompressed images, render-blocking scripts — and how to check your own site in 60 seconds.",
+          "datePublished": "2026-12-19",
+          "dateModified": "2026-12-19",
+          "articleSection": "Web",
+          "wordCount": 376,
+          "author": {
+            "@id": "#organization"
+          },
+          "publisher": {
+            "@id": "#organization"
+          },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "mainEntityOfPage": {
+            "@id": "/blog/website-speed-small-business/#webpage"
+          },
+          "inLanguage": "en-IN",
+          "url": "https://dksfq.superfastquiz.in/blog/website-speed-small-business/"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/blog/website-speed-small-business/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Will a cheaper host fix my speed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rarely. Hosting matters, but a 9-second page is usually carrying 8 MB of images. Fix the weight first — it is free."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I have to redesign the whole site?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Most slow sites can be brought under 2.5 seconds with image compression, script deferral and removing what nobody uses."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does speed affect Google ranking?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, page experience is a ranking input. But the bigger effect is human: slow pages lose visitors before ranking ever gets a chance to matter."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/blog/website-speed-small-business/#webpage",
+          "url": "/blog/website-speed-small-business/",
+          "name": "Why Your Website Takes 9 Seconds on 4G",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "blog/whatsapp-business-automation/index.html",
+      "body": "blog-whatsapp-business-automation.html",
+      "title": "WhatsApp Automation Without Losing Customers | DKSFQ Tech",
+      "description": "How small businesses should use WhatsApp automation in India: three flows worth building first, where bots lose customers, the API costs nobody mentions, and a seven-day rollout.",
+      "canonical": "/blog/whatsapp-business-automation/",
+      "og_type": "article",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "name": "WhatsApp Automation Without Losing Customers",
+          "url": "/blog/whatsapp-business-automation/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "BlogPosting",
+          "@id": "/blog/whatsapp-business-automation/#article",
+          "headline": "WhatsApp Automation Without Losing Customers",
+          "description": "How small businesses should use WhatsApp automation in India: three flows worth building first, where bots lose customers, the API costs nobody mentions, and a seven-day rollout.",
+          "datePublished": "2026-12-19",
+          "dateModified": "2026-12-19",
+          "articleSection": "Automation",
+          "wordCount": 367,
+          "author": {
+            "@id": "#organization"
+          },
+          "publisher": {
+            "@id": "#organization"
+          },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "mainEntityOfPage": {
+            "@id": "/blog/whatsapp-business-automation/#webpage"
+          },
+          "inLanguage": "en-IN",
+          "url": "https://dksfq.superfastquiz.in/blog/whatsapp-business-automation/"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/blog/whatsapp-business-automation/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Will customers know it is a bot?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "They should. Say so in the first message. Pretending otherwise is the fastest way to lose trust permanently."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need the paid API?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For reliable, high-volume official automation, yes. For low volume you can start with simpler tooling and upgrade when the numbers justify it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who owns the conversation data?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You do. Insist on exportable storage you control, and avoid vendors who treat your customer list as their asset."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/blog/whatsapp-business-automation/#webpage",
+          "url": "/blog/whatsapp-business-automation/",
+          "name": "WhatsApp Automation Without Losing Customers",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "blog/society-gate-security-register/index.html",
+      "body": "blog-society-gate-security-register.html",
+      "title": "Paper Gate Register vs Token Access: What Societies Actually Need | DKSFQ Tech",
+      "description": "Why housing society gate registers fail when an incident happens, what token-based visitor management changes, privacy obligations, and a rollout plan for a 200-flat society.",
+      "canonical": "/blog/society-gate-security-register/",
+      "og_type": "article",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "name": "Paper Gate Register vs Token Access: What Societies Actually Need",
+          "url": "/blog/society-gate-security-register/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "BlogPosting",
+          "@id": "/blog/society-gate-security-register/#article",
+          "headline": "Paper Gate Register vs Token Access: What Societies Actually Need",
+          "description": "Why housing society gate registers fail when an incident happens, what token-based visitor management changes, privacy obligations, and a rollout plan for a 200-flat society.",
+          "datePublished": "2026-12-19",
+          "dateModified": "2026-12-19",
+          "articleSection": "Societies",
+          "wordCount": 385,
+          "author": {
+            "@id": "#organization"
+          },
+          "publisher": {
+            "@id": "#organization"
+          },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "mainEntityOfPage": {
+            "@id": "/blog/society-gate-security-register/#webpage"
+          },
+          "inLanguage": "en-IN",
+          "url": "https://dksfq.superfastquiz.in/blog/society-gate-security-register/"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/blog/society-gate-security-register/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does the gate need internet?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Recommended, but a well-built flow queues entries locally when the line drops and syncs when it returns. Ask specifically what happens during an outage."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What about visitors who do not have a phone?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The guard-side app still records the entry manually. The system should never block a legitimate visitor because they lack a smartphone."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who owns the visitor data?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The society. Insist on export and a deletion schedule in writing before you sign anything."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/blog/society-gate-security-register/#webpage",
+          "url": "/blog/society-gate-security-register/",
+          "name": "Paper Gate Register vs Token Access: What Societies Actually Need",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "blog/local-seo-bareilly-business/index.html",
+      "body": "blog-local-seo-bareilly-business.html",
+      "title": "Local SEO for a Bareilly Business: The 7 Things That Matter | DKSFQ Tech",
+      "description": "A practical local SEO guide for businesses in Bareilly district — Google Business Profile, NAP consistency, reviews, local pages, and the tactics that waste money.",
+      "canonical": "/blog/local-seo-bareilly-business/",
+      "og_type": "article",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "name": "Local SEO for a Bareilly Business: The 7 Things That Matter",
+          "url": "/blog/local-seo-bareilly-business/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "BlogPosting",
+          "@id": "/blog/local-seo-bareilly-business/#article",
+          "headline": "Local SEO for a Bareilly Business: The 7 Things That Matter",
+          "description": "A practical local SEO guide for businesses in Bareilly district — Google Business Profile, NAP consistency, reviews, local pages, and the tactics that waste money.",
+          "datePublished": "2026-12-19",
+          "dateModified": "2026-12-19",
+          "articleSection": "Local SEO",
+          "wordCount": 437,
+          "author": {
+            "@id": "#organization"
+          },
+          "publisher": {
+            "@id": "#organization"
+          },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "mainEntityOfPage": {
+            "@id": "/blog/local-seo-bareilly-business/#webpage"
+          },
+          "inLanguage": "en-IN",
+          "url": "https://dksfq.superfastquiz.in/blog/local-seo-bareilly-business/"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/blog/local-seo-bareilly-business/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How long until we see results?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Profile fixes can show movement in two to six weeks. Competitive search terms take months. Anyone promising page one in a week is selling you something that will not last."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do we need a website if we have a profile?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The profile wins the call. The website wins the comparison after the call, when the customer checks whether you look credible. Both matter, for different moments."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are local pages worth it for small towns?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, if they are real. A page with genuine local content, distances and answers helps. Ten pages with the town name swapped in helps nothing and looks like what it is."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/blog/local-seo-bareilly-business/#webpage",
+          "url": "/blog/local-seo-bareilly-business/",
+          "name": "Local SEO for a Bareilly Business: The 7 Things That Matter",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "blog/school-erp-full-cost-breakdown/index.html",
+      "body": "blog-school-erp-full-cost-breakdown.html",
+      "title": "School ERP Cost in India: The Full Breakdown (Deep Dive) | DKSFQ Tech",
+      "description": "A complete cost anatomy of school ERP in India: the four purchase models, what each includes, hidden year-two costs, migration and training effort, and the questions that decide your real budget.",
+      "canonical": "/blog/school-erp-full-cost-breakdown/",
+      "og_type": "article",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "name": "School ERP Cost in India: The Full Breakdown (Deep Dive)",
+          "url": "/blog/school-erp-full-cost-breakdown/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "BlogPosting",
+          "@id": "/blog/school-erp-full-cost-breakdown/#article",
+          "headline": "School ERP Cost in India: The Full Breakdown (Deep Dive)",
+          "description": "A complete cost anatomy of school ERP in India: the four purchase models, what each includes, hidden year-two costs, migration and training effort, and the questions that decide your real budget.",
+          "datePublished": "2026-12-19",
+          "dateModified": "2026-12-19",
+          "articleSection": "Schools",
+          "wordCount": 949,
+          "author": {
+            "@id": "#organization"
+          },
+          "publisher": {
+            "@id": "#organization"
+          },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "mainEntityOfPage": {
+            "@id": "/blog/school-erp-full-cost-breakdown/#webpage"
+          },
+          "inLanguage": "en-IN",
+          "url": "https://dksfq.superfastquiz.in/blog/school-erp-full-cost-breakdown/"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/blog/school-erp-full-cost-breakdown/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Should a school with under 200 students buy ERP at all?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Only if fee collection and parent communication are genuinely painful. Below that size, a disciplined spreadsheet and a WhatsApp broadcast can carry you for another year, and we will say so rather than sell you a system you do not need yet."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is cloud hosting safe for student data?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It can be safer than a desktop machine in a room with one unlocked door, provided backups are tested and access is role-based. Ask who holds the backup, where it lives, and how a restore has been tested."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we keep our existing fee structure exactly?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You should. Fee heads, instalments, concessions and late fees are configuration. If a vendor wants to change your process to fit their product, that is a product limitation, not a best practice."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What should be in writing before we pay?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Module list with explicit exclusions, migration scope and reconciliation report, training count and language, hosting and backup responsibility, support response time in fee season, and exit terms for data export."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/blog/school-erp-full-cost-breakdown/#webpage",
+          "url": "/blog/school-erp-full-cost-breakdown/",
+          "name": "School ERP Cost in India: The Full Breakdown (Deep Dive)",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "blog/kirana-billing-software-full-guide/index.html",
+      "body": "blog-kirana-billing-software-full-guide.html",
+      "title": "Billing Software for Kirana Shops: The Complete Buyer's Guide | DKSFQ Tech",
+      "description": "A long-form guide to kirana and general-store billing software in India: the three kinds on the market, cost anatomy, the nine questions that matter, udhaar ledgers, data lock-in and a migration plan.",
+      "canonical": "/blog/kirana-billing-software-full-guide/",
+      "og_type": "article",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "name": "Billing Software for Kirana Shops: The Complete Buyer's Guide",
+          "url": "/blog/kirana-billing-software-full-guide/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "BlogPosting",
+          "@id": "/blog/kirana-billing-software-full-guide/#article",
+          "headline": "Billing Software for Kirana Shops: The Complete Buyer's Guide",
+          "description": "A long-form guide to kirana and general-store billing software in India: the three kinds on the market, cost anatomy, the nine questions that matter, udhaar ledgers, data lock-in and a migration plan.",
+          "datePublished": "2026-12-19",
+          "dateModified": "2026-12-19",
+          "articleSection": "Retail",
+          "wordCount": 793,
+          "author": {
+            "@id": "#organization"
+          },
+          "publisher": {
+            "@id": "#organization"
+          },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "mainEntityOfPage": {
+            "@id": "/blog/kirana-billing-software-full-guide/#webpage"
+          },
+          "inLanguage": "en-IN",
+          "url": "https://dksfq.superfastquiz.in/blog/kirana-billing-software-full-guide/"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/blog/kirana-billing-software-full-guide/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is a phone enough, or do I need a computer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For a single counter, a phone is enough. A desktop earns its place when you want a thermal printer, a customer-facing display, or two counters billing simultaneously."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does it cost over three years?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ask every vendor for that number specifically, including add-ons and renewals. The three-year figure usually reorders the shortlist compared to year one."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can it handle GST billing and filing exports?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, if you tell them at scoping. Retrofitting a tax format into a billing screen costs more than building it correctly the first time."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if I buy it and my staff refuses to use it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "That is a training problem, and it is the most common cause of failure — not the software. Buy from someone who will stand at your counter until the person billing is comfortable."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/blog/kirana-billing-software-full-guide/#webpage",
+          "url": "/blog/kirana-billing-software-full-guide/",
+          "name": "Billing Software for Kirana Shops: The Complete Buyer's Guide",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "blog/index.html",
+      "body": "blog-index.html",
+      "title": "Blog — Software, Websites & Local SEO for Indian Business | DKSFQ",
+      "description": "Practical articles on school ERP costs, kirana billing software, website speed, WhatsApp automation, society gate security and local SEO — written by the team at DKSFQ Tech, Sirauli.",
+      "canonical": "/blog/",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "Blog",
+          "@id": "/blog/#blog",
+          "name": "DKSFQ Tech blog",
+          "url": "https://dksfq.superfastquiz.in/blog/",
+          "publisher": {
+            "@id": "#organization"
+          },
+          "inLanguage": "en-IN",
+          "blogPost": [
+            {
+              "@type": "BlogPosting",
+              "headline": "School ERP Cost in India: What Actually Decides the Price",
+              "url": "https://dksfq.superfastquiz.in/blog/school-erp-cost-in-india/",
+              "datePublished": "2026-12-19",
+              "description": "What a school ERP really costs in India and why quotes range from ₹15,000 to ₹15 lakh — the five cost drivers, what cheap software actually costs you, and what to demand in writing."
+            },
+            {
+              "@type": "BlogPosting",
+              "headline": "Billing Software for a Kirana Shop: 9 Questions Before You Pay",
+              "url": "https://dksfq.superfastquiz.in/blog/kirana-billing-software-guide/",
+              "datePublished": "2026-12-19",
+              "description": "A practical checklist for choosing kirana and general-store billing software in India — speed at the counter, udhaar ledgers, stock alerts, offline billing and data export."
+            },
+            {
+              "@type": "BlogPosting",
+              "headline": "Why Your Website Takes 9 Seconds on 4G",
+              "url": "https://dksfq.superfastquiz.in/blog/website-speed-small-business/",
+              "datePublished": "2026-12-19",
+              "description": "The five things that make Indian small-business websites slow on mobile — page builders, uncompressed images, render-blocking scripts — and how to check your own site in 60 seconds."
+            },
+            {
+              "@type": "BlogPosting",
+              "headline": "WhatsApp Automation Without Losing Customers",
+              "url": "https://dksfq.superfastquiz.in/blog/whatsapp-business-automation/",
+              "datePublished": "2026-12-19",
+              "description": "How small businesses should use WhatsApp automation in India: three flows worth building first, where bots lose customers, the API costs nobody mentions, and a seven-day rollout."
+            },
+            {
+              "@type": "BlogPosting",
+              "headline": "Paper Gate Register vs Token Access: What Societies Actually Need",
+              "url": "https://dksfq.superfastquiz.in/blog/society-gate-security-register/",
+              "datePublished": "2026-12-19",
+              "description": "Why housing society gate registers fail when an incident happens, what token-based visitor management changes, privacy obligations, and a rollout plan for a 200-flat society."
+            },
+            {
+              "@type": "BlogPosting",
+              "headline": "Local SEO for a Bareilly Business: The 7 Things That Matter",
+              "url": "https://dksfq.superfastquiz.in/blog/local-seo-bareilly-business/",
+              "datePublished": "2026-12-19",
+              "description": "A practical local SEO guide for businesses in Bareilly district — Google Business Profile, NAP consistency, reviews, local pages, and the tactics that waste money."
+            },
+            {
+              "@type": "BlogPosting",
+              "headline": "School ERP Cost in India: The Full Breakdown (Deep Dive)",
+              "url": "https://dksfq.superfastquiz.in/blog/school-erp-full-cost-breakdown/",
+              "datePublished": "2026-12-19",
+              "description": "A complete cost anatomy of school ERP in India: the four purchase models, what each includes, hidden year-two costs, migration and training effort, and the questions that decide your real budget."
+            },
+            {
+              "@type": "BlogPosting",
+              "headline": "Billing Software for Kirana Shops: The Complete Buyer's Guide",
+              "url": "https://dksfq.superfastquiz.in/blog/kirana-billing-software-full-guide/",
+              "datePublished": "2026-12-19",
+              "description": "A long-form guide to kirana and general-store billing software in India: the three kinds on the market, cost anatomy, the nine questions that matter, udhaar ledgers, data lock-in and a migration plan."
+            }
+          ]
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "/blog/#webpage",
+          "url": "/blog/",
+          "name": "DKSFQ Tech blog",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    }
+  ]
+}

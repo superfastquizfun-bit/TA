@@ -1,0 +1,204 @@
+/* Self-hosted fonts (no third-party request) */
+  @font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/assets/fonts/dm-sans-latin-400-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/assets/fonts/dm-sans-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/assets/fonts/dm-sans-latin-700-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Manrope';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/assets/fonts/manrope-latin-600-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Manrope';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/assets/fonts/manrope-latin-700-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Manrope';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('/assets/fonts/manrope-latin-800-normal.woff2') format('woff2');
+  }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   DKSFQ Tech — custom layer (ported 1:1 from the original inline <style>)
+   Compiled output: /assets/css/site.css
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #050b1a;
+  color: #e2e8f0;
+  overflow-x: clip;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Manrope', 'DM Sans', sans-serif;
+}
+
+/* --- scroll reveal ------------------------------------------------------- */
+.reveal-on-scroll {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1), transform 0.78s cubic-bezier(0.16, 1, 0.3, 1), filter 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+.reveal-card {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translate3d(0, 18px, 0) scale(0.98);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+.reveal-card.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+/* --- header -------------------------------------------------------------- */
+.header-scrolled {
+  background-color: rgba(4, 8, 20, 0.96) !important;
+  border-bottom-color: rgba(34, 211, 238, 0.22) !important;
+  box-shadow: 0 12px 34px -10px rgba(4, 8, 20, 0.85);
+}
+
+/* --- brand utilities ----------------------------------------------------- */
+.grad-btn {
+  background: linear-gradient(135deg, #22d3ee 0%, #6366f1 100%);
+}
+.grad-btn:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+}
+
+.paper-blueprint {
+  background-color: #f4f2eb;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(200, 238, 109, 0.16), transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(99, 102, 241, 0.08), transparent 45%),
+    repeating-linear-gradient(0deg, rgba(15, 23, 42, 0.018) 0px, rgba(15, 23, 42, 0.018) 1px, transparent 1px, transparent 4px);
+}
+
+@keyframes flowPulse {
+  0% { left: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+.flow-dot {
+  animation: flowPulse 3.4s linear infinite;
+}
+
+.shield-blend {
+  -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, #000 42%, transparent 92%);
+  mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, #000 42%, transparent 92%);
+}
+@keyframes shieldPulse {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.45)); }
+  50% { filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.85)); }
+}
+.shield-glow {
+  animation: shieldPulse 3s ease-in-out infinite;
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.radar-spin {
+  transform-origin: 320px 178px;
+  animation: spinSlow 18s linear infinite;
+}
+.shield-node {
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.shield-node:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -6px rgba(34, 211, 238, 0.28);
+}
+
+/* --- accessibility & motion --------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-on-scroll, .reveal-card {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .shield-glow, .radar-spin, .flow-dot {
+    animation: none !important;
+  }
+}
+
+/* visible keyboard focus on every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #c8ee6d;
+  color: #040814;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus {
+  left: 0;
+}
