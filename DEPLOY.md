@@ -1,5 +1,37 @@
 # Deploying DKSFQ Tech (private repo → Cloudflare Pages)
 
+> ## ⚠️ Read this first: the current repo is PUBLIC
+>
+> `github.com/superfastquizfun-bit/TA` is currently a **public** repository. That means
+> these are readable by anyone, and indexable by Google:
+>
+> - `docs/` — GEO plan, split plan, this SEO audit (**commercial strategy**)
+> - `src/` — build system and all content JSON
+> - every generated page and the full git history
+>
+> No credentials have leaked (the secret scan is clean), but strategy has. Two fixes,
+> pick one:
+>
+> **A. Make the existing repo private** (keeps history, one command):
+> ```bash
+> gh repo edit superfastquizfun-bit/TA --visibility private --accept-visibility-change-consequences
+> ```
+> GitHub then returns 404 to the public. Pages already cached by Google fade out; if a
+> URL still appears in results, use Search Console → Removals.
+>
+> **B. Copy to a fresh private repo without the history** (cleanest — nothing old is
+> inherited):
+> ```bash
+> rsync -a --exclude .git --exclude node_modules --exclude dist \
+>   /path/to/TA/ /path/to/TA-private/
+> cd /path/to/TA-private && git init && git add -A \
+>   && git commit -m "Initial commit" && git branch -M main
+> gh repo create dksfq-site --private --source=. --push
+> ```
+>
+> Either way, do it **before** pointing Cloudflare at the repo.
+
+
 ## How the repo is structured
 
 ```
@@ -78,6 +110,38 @@ Things that **must** stay public (they are in `dist/` on purpose):
 | `robots.txt`, `sitemap.xml` | Crawl directives. |
 | `manifest.json` | PWA metadata referenced from `<head>`. |
 | `assets/js/config.js` | Contains only the public phone, email, WhatsApp and Telegram. If a key ever needs adding, it goes server-side — this file is world-readable by design. |
+
+## Secret gate (runs automatically)
+
+```bash
+npm run scan        # repository, tracked files only
+npm run scan:dist   # the build output
+```
+
+`npm run deploy` runs the gate on `dist/` and **aborts the build** if it finds a
+credential-looking string, a credential file (`.env`, `*.pem`, `service-account*.json`,
+`.netrc`…) or a forbidden directory (`src/`, `docs/`, `tools/`) inside the output.
+
+Exit code 1 means "do not ship". Verified against a planted AWS key and a planted `.env`
+— it caught both and refused.
+
+What it catches: AWS/GCP/Stripe/Razorpay/GitHub/Slack/Cloudflare keys, private key blocks,
+JWTs, hardcoded `api_key=`, `password=`, `token=` assignments, and credential filenames.
+
+What it cannot catch: a secret pasted as ordinary-looking text, e.g. a plain password in a
+sentence. That is why `docs/` stays out of `dist/` entirely.
+
+## Manual copy: pre-flight checklist
+
+Before copying to the new repo, confirm:
+
+1. `git status` is clean — no half-finished edits.
+2. `npm run scan` is clean.
+3. `ls -a` shows no `.env`, `.dev.vars`, `wrangler.toml` with a token, or key files.
+4. `docs/` goes **only** into a private repo. Never into a public one, never into `dist/`.
+5. `docs/source/` (the archived original site) is reference material — keep it, but it must
+   never be copied into `dist/`.
+6. `node_modules/` and `dist/` are excluded — they are rebuilt, not copied.
 
 ## Post-deploy checklist
 

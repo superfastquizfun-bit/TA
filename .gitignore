@@ -4,3 +4,20 @@ dist/
 __pycache__/
 *.pyc
 .DS_Store
+
+# --- never commit credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.netrc
+.git-credentials
+credentials.json
+service-account*.json
+wrangler.toml
+.dev.vars

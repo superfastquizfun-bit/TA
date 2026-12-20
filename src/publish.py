@@ -15,6 +15,7 @@ the open web.
 """
 import os
 import shutil
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
@@ -65,6 +66,15 @@ def main():
 
     if os.path.isdir(os.path.join(DIST, "src")) or os.path.isdir(os.path.join(DIST, "docs")):
         raise SystemExit("publish aborted — source or docs leaked into dist")
+
+    # secret gate — fail the deploy rather than publish anything sensitive
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import secret_scan
+    findings = secret_scan.scan(DIST)
+    if findings:
+        for path, kind, detail in findings:
+            print(f"  {kind:<16} {path}  ({detail})", file=sys.stderr)
+        raise SystemExit("publish aborted — secret scan failed on dist/")
 
     total = sum(
         os.path.getsize(os.path.join(dp, f))

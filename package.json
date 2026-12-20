@@ -9,7 +9,9 @@
     "serve": "python3 -m http.server 8080",
     "gen": "python3 src/gen_extra.py && python3 src/gen_blog.py",
     "publish": "python3 src/publish.py",
-    "deploy": "npm run build && npm run publish"
+    "deploy": "npm run build && npm run publish",
+    "scan": "python3 src/secret_scan.py",
+    "scan:dist": "python3 src/secret_scan.py dist"
   },
   "devDependencies": {
     "jsdom": "^31.3.0",
