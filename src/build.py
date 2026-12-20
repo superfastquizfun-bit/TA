@@ -239,6 +239,12 @@ STICKY_CTA = """
 """
 
 
+MISSING_ASSETS = []
+
+
+MISSING_ASSETS = []
+
+
 def build_page(page):
     body = read(os.path.join(PAGES, page["body"]))
 
@@ -299,6 +305,16 @@ def build_page(page):
     html += STICKY_CTA
     html += "\n</body>\n</html>\n"
 
+    # asset existence gate: a referenced-but-missing file is a silent visual break
+    for ref in set(re.findall(r'(?:src|srcset|href)="(/(?:library|assets)/[^"\s,]+)"', html)):
+        if not os.path.exists(os.path.join(ROOT, ref.lstrip("/"))):
+            MISSING_ASSETS.append((page["out"], ref))
+
+    # asset gate: a referenced-but-missing local file is a silent visual break
+    for ref in set(re.findall(r'(?:src|srcset|href)="(/(?:library|assets)/[^"\s,]+)"', html)):
+        if not os.path.exists(os.path.join(ROOT, ref.lstrip("/"))):
+            MISSING_ASSETS.append((page["out"], ref))
+
     out_path = os.path.join(ROOT, page["out"])
     os.makedirs(os.path.dirname(out_path) or ROOT, exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as fh:
@@ -349,6 +365,12 @@ def main():
         built.append(build_page(page))
         print(f"  ✓ {page['out']:<40} footer={page.get('footer','full'):<5} robots={page.get('robots','index, follow')}")
     n = build_sitemap(built)
+    if MISSING_ASSETS:
+        print("\n  MISSING LOCAL ASSET(S) — a page references a file that does not exist:")
+        for out, ref in sorted(set(MISSING_ASSETS)):
+            print(f"    {out}: {ref}")
+        raise SystemExit(1)
+
     print(f"\n{len(built)} pages written · sitemap.xml with {n} indexable URLs")
     print("Done. Serve locally with: python3 -m http.server 8080")
 
