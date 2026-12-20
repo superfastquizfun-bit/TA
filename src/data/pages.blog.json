@@ -541,6 +541,202 @@
       ]
     },
     {
+      "out": "blog/school-erp-full-cost-breakdown/index.html",
+      "body": "blog-school-erp-full-cost-breakdown.html",
+      "title": "School ERP Cost in India: The Full Breakdown (Deep Dive) | DKSFQ Tech",
+      "description": "A complete cost anatomy of school ERP in India: the four purchase models, what each includes, hidden year-two costs, migration and training effort, and the questions that decide your real budget.",
+      "canonical": "/blog/school-erp-full-cost-breakdown/",
+      "og_type": "article",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "name": "School ERP Cost in India: The Full Breakdown (Deep Dive)",
+          "url": "/blog/school-erp-full-cost-breakdown/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "BlogPosting",
+          "@id": "/blog/school-erp-full-cost-breakdown/#article",
+          "headline": "School ERP Cost in India: The Full Breakdown (Deep Dive)",
+          "description": "A complete cost anatomy of school ERP in India: the four purchase models, what each includes, hidden year-two costs, migration and training effort, and the questions that decide your real budget.",
+          "datePublished": "2026-12-19",
+          "dateModified": "2026-12-19",
+          "articleSection": "Schools",
+          "wordCount": 949,
+          "author": {
+            "@id": "#organization"
+          },
+          "publisher": {
+            "@id": "#organization"
+          },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "mainEntityOfPage": {
+            "@id": "/blog/school-erp-full-cost-breakdown/#webpage"
+          },
+          "inLanguage": "en-IN",
+          "url": "https://dksfq.superfastquiz.in/blog/school-erp-full-cost-breakdown/"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/blog/school-erp-full-cost-breakdown/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Should a school with under 200 students buy ERP at all?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Only if fee collection and parent communication are genuinely painful. Below that size, a disciplined spreadsheet and a WhatsApp broadcast can carry you for another year, and we will say so rather than sell you a system you do not need yet."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is cloud hosting safe for student data?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It can be safer than a desktop machine in a room with one unlocked door, provided backups are tested and access is role-based. Ask who holds the backup, where it lives, and how a restore has been tested."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we keep our existing fee structure exactly?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You should. Fee heads, instalments, concessions and late fees are configuration. If a vendor wants to change your process to fit their product, that is a product limitation, not a best practice."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What should be in writing before we pay?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Module list with explicit exclusions, migration scope and reconciliation report, training count and language, hosting and backup responsibility, support response time in fee season, and exit terms for data export."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/blog/school-erp-full-cost-breakdown/#webpage",
+          "url": "/blog/school-erp-full-cost-breakdown/",
+          "name": "School ERP Cost in India: The Full Breakdown (Deep Dive)",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
+      "out": "blog/kirana-billing-software-full-guide/index.html",
+      "body": "blog-kirana-billing-software-full-guide.html",
+      "title": "Billing Software for Kirana Shops: The Complete Buyer's Guide | DKSFQ Tech",
+      "description": "A long-form guide to kirana and general-store billing software in India: the three kinds on the market, cost anatomy, the nine questions that matter, udhaar ledgers, data lock-in and a migration plan.",
+      "canonical": "/blog/kirana-billing-software-full-guide/",
+      "og_type": "article",
+      "footer": "full",
+      "robots": "index, follow, max-image-preview:large",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "url": "/"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog/"
+        },
+        {
+          "name": "Billing Software for Kirana Shops: The Complete Buyer's Guide",
+          "url": "/blog/kirana-billing-software-full-guide/"
+        }
+      ],
+      "schema": [
+        {
+          "@type": "BlogPosting",
+          "@id": "/blog/kirana-billing-software-full-guide/#article",
+          "headline": "Billing Software for Kirana Shops: The Complete Buyer's Guide",
+          "description": "A long-form guide to kirana and general-store billing software in India: the three kinds on the market, cost anatomy, the nine questions that matter, udhaar ledgers, data lock-in and a migration plan.",
+          "datePublished": "2026-12-19",
+          "dateModified": "2026-12-19",
+          "articleSection": "Retail",
+          "wordCount": 793,
+          "author": {
+            "@id": "#organization"
+          },
+          "publisher": {
+            "@id": "#organization"
+          },
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "mainEntityOfPage": {
+            "@id": "/blog/kirana-billing-software-full-guide/#webpage"
+          },
+          "inLanguage": "en-IN",
+          "url": "https://dksfq.superfastquiz.in/blog/kirana-billing-software-full-guide/"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "/blog/kirana-billing-software-full-guide/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is a phone enough, or do I need a computer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For a single counter, a phone is enough. A desktop earns its place when you want a thermal printer, a customer-facing display, or two counters billing simultaneously."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does it cost over three years?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ask every vendor for that number specifically, including add-ons and renewals. The three-year figure usually reorders the shortlist compared to year one."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can it handle GST billing and filing exports?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, if you tell them at scoping. Retrofitting a tax format into a billing screen costs more than building it correctly the first time."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if I buy it and my staff refuses to use it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "That is a training problem, and it is the most common cause of failure — not the software. Buy from someone who will stand at your counter until the person billing is comfortable."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "/blog/kirana-billing-software-full-guide/#webpage",
+          "url": "/blog/kirana-billing-software-full-guide/",
+          "name": "Billing Software for Kirana Shops: The Complete Buyer's Guide",
+          "isPartOf": {
+            "@id": "#website"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    {
       "out": "blog/index.html",
       "body": "blog-index.html",
       "title": "Blog — Software, Websites & Local SEO for Indian Business | DKSFQ",
@@ -610,6 +806,20 @@
               "url": "https://dksfq.superfastquiz.in/blog/local-seo-bareilly-business/",
               "datePublished": "2026-12-19",
               "description": "A practical local SEO guide for businesses in Bareilly district — Google Business Profile, NAP consistency, reviews, local pages, and the tactics that waste money."
+            },
+            {
+              "@type": "BlogPosting",
+              "headline": "School ERP Cost in India: The Full Breakdown (Deep Dive)",
+              "url": "https://dksfq.superfastquiz.in/blog/school-erp-full-cost-breakdown/",
+              "datePublished": "2026-12-19",
+              "description": "A complete cost anatomy of school ERP in India: the four purchase models, what each includes, hidden year-two costs, migration and training effort, and the questions that decide your real budget."
+            },
+            {
+              "@type": "BlogPosting",
+              "headline": "Billing Software for Kirana Shops: The Complete Buyer's Guide",
+              "url": "https://dksfq.superfastquiz.in/blog/kirana-billing-software-full-guide/",
+              "datePublished": "2026-12-19",
+              "description": "A long-form guide to kirana and general-store billing software in India: the three kinds on the market, cost anatomy, the nine questions that matter, udhaar ledgers, data lock-in and a migration plan."
             }
           ]
         },

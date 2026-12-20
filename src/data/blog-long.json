@@ -1,0 +1,216 @@
+{
+  "posts": [
+    {
+      "slug": "school-erp-full-cost-breakdown",
+      "title": "School ERP Cost in India: The Full Breakdown (Deep Dive)",
+      "h1": "The full school ERP cost breakdown — every line, every year.",
+      "eyebrow": "Blog · Schools · Deep dive",
+      "category": "Schools",
+      "description": "A complete cost anatomy of school ERP in India: the four purchase models, what each includes, hidden year-two costs, migration and training effort, and the questions that decide your real budget.",
+      "date": "2026-12-19",
+      "read": 15,
+      "excerpt": "The long version. Four purchase models compared, the hidden costs that appear in year two, what migration actually takes, and the single question that decides what you should spend.",
+      "also": { "slug": "school-erp-cost-in-india", "label": "Short on time? Read the 8-minute version" },
+      "sections": [
+        {
+          "h2": "Start with what you are actually buying",
+          "paras": [
+            "A school ERP is not one product. It is a bundle of five or six separate systems that happen to share a login: fee collection, attendance, examination records, admissions, staff records, and parent communication. Some vendors sell all of it, some sell two of them and call it a suite, and some sell a fee receipt printer with a dashboard painted on top.",
+            "This matters for budgeting because the expensive part is never the software itself. It is the migration of your existing records, the training of the people who will use it every day, and the discipline of changing how your office works. A school that budgets only for the licence will run out of patience before it runs out of money.",
+            "So before comparing any quote, write down the three problems you want solved in the next twelve months. Not the twelve things you might eventually want. Three. Everything else in the discussion is a distraction, and every vendor will happily sell you the twelve."
+          ]
+        },
+        {
+          "h2": "The four ways schools buy this",
+          "paras": [
+            "Every quote you receive will be one of four commercial models. They are not interchangeable, and the cheapest in year one is rarely the cheapest in year four."
+          ],
+          "table": {
+            "head": ["Model", "What you pay for", "Best when", "Watch out for"],
+            "rows": [
+              ["Annual subscription", "Per year, per student or per branch, hosted by the vendor", "You want zero infrastructure work and predictable cash outflow", "Total cost keeps rising with enrolment; data usually leaves with you only if you ask"],
+              ["One-time licence", "Upfront purchase, you host it or pay for hosting", "You intend to keep it five years or more", "Upgrades, backups and security become your responsibility"],
+              ["Custom build", "Screens built around your exact process", "Your process is genuinely unusual, or you need integration with other systems", "Scope creep; insist on written milestones"],
+              ["Free or near-free tool", "Nothing, or a token amount", "You need receipts only, and nothing else", "Support is the product — there usually is none, and exports are often locked"]
+            ]
+          },
+          "paras_after": [
+            "The pattern we see in practice: schools with under 300 students often do fine on the first model, schools that have already been burned twice prefer the second, and schools with multiple branches or unusual fee structures end up needing the third. The fourth model is fine until the day a parent disputes a receipt."
+          ]
+        },
+        {
+          "h2": "The cost anatomy, line by line",
+          "paras": [
+            "Whatever the model, the money goes to the same seven places. Ask any vendor to price each line separately — a single lump-sum number is designed to stop you from asking."
+          ],
+          "list": [
+            "Modules — fees, attendance, exams, transport, hostel, library, inventory. Each one is paid development and paid support.",
+            "Student data migration — how many records, who types them, how errors are handled, and whether they will import your old Excel or PDF.",
+            "Staff accounts and roles — how many logins, whether the principal can see everything and a teacher only their class.",
+            "Training — the number of on-site sessions, the language, and whether the people who actually bill are in the room.",
+            "Hosting, SSL, backup — included or billed annually, and who is responsible when it fails on a fee-collection day.",
+            "Support — response time, channels, and whether fee season has a different SLA from the rest of the year.",
+            "Exit — how you get your data out, in what format, and at what cost."
+          ]
+        },
+        {
+          "h2": "The hidden costs that show up in year two",
+          "paras": [
+            "Year one is a project. Year two is a relationship, and relationships get invoiced. These are the items that surprise principals most often."
+          ],
+          "list": [
+            "Per-student escalation — growth is good news for the school and a line item on the renewal invoice.",
+            "Overages — extra logins, extra SMS or WhatsApp credits, extra storage. Usually pennies each, and then not.",
+            "Hardware that was never in the plan — biometric devices, thermal printers, a router that can handle the office.",
+            "Staff time — the office manager who becomes the unofficial administrator of the system, unpaid.",
+            "Retraining — every new clerk needs the same training again, and vendors charge per session after the first batch.",
+            "Re-migration — if the data model was wrong, correcting 600 student records is a paid job."
+          ]
+        },
+        {
+          "h2": "What migration actually takes",
+          "paras": [
+            "This is the step that decides whether your rollout succeeds, and the one most often hand-waved in the proposal. A 600-student school typically has: a fee register, an admissions notebook, examination marks in Excel or on paper, and a staff file. That is four sources, four formats and four sets of inconsistencies.",
+            "Expect the vendor to import fee and student master data, and expect to type or verify the rest yourself. A realistic timeline is one to two weeks of part-time effort by one office person, not a single evening. If a vendor claims migration is two hours, they mean they will import a CSV and whatever does not match will be fixed by your staff later, without telling you.",
+            "Insist on a reconciliation report: total students imported, total fee records imported, and a list of every record that failed. If that list does not exist, your data is quietly incomplete."
+          ]
+        },
+        {
+          "h2": "The question that decides your budget",
+          "paras": [
+            "Forget feature lists. Ask this instead: how many staff hours per month does this remove, and what is an hour of that person's time worth to the school?",
+            "A school with 600 students typically spends a lot of time on three things: telling parents what they paid, chasing fee reminders, and answering attendance queries. If a system removes even half of that, the arithmetic is usually straightforward — and it gives you a rational ceiling for what you should spend, instead of a number a salesperson chose.",
+            "This is also the test to apply to a cheaper quote. If the cheaper system saves half as many hours, it is not cheaper; it is just a smaller invoice attached to the same problem."
+          ]
+        },
+        {
+          "h2": "Red flags in a demo",
+          "list": [
+            "The demo data is a school with four students and perfect records.",
+            "They cannot show you a printed receipt — only a screen.",
+            "They say \"that requires customisation\" more than twice for basic things like concessions or instalments.",
+            "No answer for what happens when the internet is down during fee collection.",
+            "The person demoing cannot answer a support question and hands you to sales.",
+            "They ask for full payment before migration begins."
+          ]
+        },
+        {
+          "h2": "A 30-60-90 rollout that survives",
+          "paras": [
+            "Days 1 to 30: fees only. Import students, configure fee heads, print receipts, run the register in parallel. Nobody strangles anyone.",
+            "Days 31 to 60: attendance and parent alerts. This is the change parents notice, and the one that generates the most questions, so give the office a scripted reply for the first fortnight.",
+            "Days 61 to 90: exams and reporting. Marks entry, report cards, and the principal's monthly summary. Only now do you switch the old register off — and only if the parallel numbers have matched for two consecutive cycles.",
+            "Schools that compress this into one week usually end up with three systems running in month three, which is worse than any of them alone."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Should a school with under 200 students buy ERP at all?", "a": "Only if fee collection and parent communication are genuinely painful. Below that size, a disciplined spreadsheet and a WhatsApp broadcast can carry you for another year, and we will say so rather than sell you a system you do not need yet." },
+        { "q": "Is cloud hosting safe for student data?", "a": "It can be safer than a desktop machine in a room with one unlocked door, provided backups are tested and access is role-based. Ask who holds the backup, where it lives, and how a restore has been tested." },
+        { "q": "Can we keep our existing fee structure exactly?", "a": "You should. Fee heads, instalments, concessions and late fees are configuration. If a vendor wants to change your process to fit their product, that is a product limitation, not a best practice." },
+        { "q": "What should be in writing before we pay?", "a": "Module list with explicit exclusions, migration scope and reconciliation report, training count and language, hosting and backup responsibility, support response time in fee season, and exit terms for data export." }
+      ]
+    },
+    {
+      "slug": "kirana-billing-software-full-guide",
+      "title": "Billing Software for Kirana Shops: The Complete Buyer's Guide",
+      "h1": "The complete guide to buying billing software for a kirana shop.",
+      "eyebrow": "Blog · Retail · Deep dive",
+      "category": "Retail",
+      "description": "A long-form guide to kirana and general-store billing software in India: the three kinds on the market, cost anatomy, the nine questions that matter, udhaar ledgers, data lock-in and a migration plan.",
+      "date": "2026-12-19",
+      "read": 14,
+      "excerpt": "The long version. Three kinds of software, what you are really paying for, the udhaar feature nobody prices correctly, and how to switch without losing four years of history.",
+      "also": { "slug": "kirana-billing-software-guide", "label": "Short on time? Read the 7-minute version" },
+      "sections": [
+        {
+          "h2": "What the counter actually needs",
+          "paras": [
+            "A billing screen has one job: get the customer out with a correct bill before they get impatient. Reports, stock valuation and customer analytics matter — but they matter at 9 pm, not at 7 pm with a queue.",
+            "Software is usually built by people who have never stood behind a counter during a festival rush. That is why so many screens ask for twenty fields when the customer wants to buy two things and leave. When you evaluate a system, evaluate it against the queue, not against the feature list."
+          ]
+        },
+        {
+          "h2": "Three kinds of billing software on the market",
+          "paras": [
+            "Almost every product you will be shown is one of three types, and each has a different failure mode."
+          ],
+          "table": {
+            "head": ["Type", "How it works", "Strength", "Failure mode"],
+            "rows": [
+              ["Desktop, offline-first", "Installed on a counter PC, local database, optional sync", "Keeps billing when the internet drops", "Data trapped on one machine; backup is your job"],
+              ["Cloud / SaaS", "Browser or app, data on the vendor's server", "Works on any device, vendor handles backups", "Stops billing when the connection does"],
+              ["Hardware-locked POS", "Sold with a specific machine or printer", "Fast, integrated billing hardware", "Replacing the machine means replacing the software"]
+            ]
+          },
+          "paras_after": [
+            "The right answer depends on your connection, not your ambition. A shop on an unreliable line needs offline-first billing, full stop. A shop with two counters and stable fibre is better served by cloud, because the reports reconcile themselves."
+          ]
+        },
+        {
+          "h2": "Cost anatomy: what you are really paying for",
+          "list": [
+            "The licence or subscription — the number everyone compares first, and usually the least important over three years.",
+            "Item and customer migration — 4,000 item names and 800 customer ledgers is a real job, whether it is done by import or by typing.",
+            "Hardware — thermal printer, cash drawer, barcode scanner, a UPS if you have voltage problems.",
+            "Training — one shift for a simple counter, more if you use credit ledgers and purchase entries.",
+            "Support and updates — who fixes it when the printer driver breaks after a Windows update.",
+            "Add-ons — WhatsApp alerts, GST filing exports, multi-counter sync. These are frequently priced separately."
+          ]
+        },
+        {
+          "h2": "The nine questions, and why each one matters",
+          "list": [
+            "How many taps from opening the app to a saved bill for three items? Under about eight. More than that and your queue grows during peak hours.",
+            "Does it bill offline? If the answer is no and your connection is patchy, this is disqualifying rather than inconvenient.",
+            "Can a new employee bill after one shift? If it needs a week of training, it will be abandoned the first time you are short-staffed.",
+            "Does the udhaar ledger show dates, part payments and a printable statement per customer? Without dates, a balance is an opinion rather than a record.",
+            "Can you find a customer by name or phone in one screen? Your regulars will ask, and the answer decides whether you look organised.",
+            "Does it warn before stock runs out, and can that warning reach your phone? This single feature prevents most lost sales.",
+            "Can you export items and customers to Excel? Your data must be yours, in a format you can open without the vendor.",
+            "What does the printer cost, and can you buy it locally? A proprietary printer that takes a week to replace stops your business.",
+            "Where is the data hosted and who owns it? Ask what happens if the vendor shuts down — the honest answer matters more than the price."
+          ]
+        },
+        {
+          "h2": "Udhaar: the feature nobody prices correctly",
+          "paras": [
+            "Credit is where a small shop quietly loses money, and it is not because customers refuse to pay. It is because nobody wants to be the person who asks, so the notebook ages and the amount becomes socially expensive to mention.",
+            "A ledger that stamps every entry with a date changes the conversation from an accusation to a statement. \"Your balance as of the third is this much\" is a fact; \"you owe me about four thousand\" is an argument.",
+            "When you evaluate software, ask to see a customer statement, not a dashboard. Print it. If it does not look like something you would be comfortable handing across the counter, the feature is decorative."
+          ]
+        },
+        {
+          "h2": "Data lock-in: the question to ask before you sign",
+          "paras": [
+            "You will keep this software for years, which means the exit is as important as the entry. Ask for a sample export file before you pay anything. Open it. If it contains cryptic IDs instead of item names and customer names, you are not exporting your data — you are exporting references to data you do not own.",
+            "A reasonable vendor will give you: items with names, prices and stock; customers with names, phones and balances; and sales history by date. If any of that is refused, the price is irrelevant."
+          ]
+        },
+        {
+          "h2": "Switching without losing four years of history",
+          "paras": [
+            "Do not switch on a Monday and hope. Run both systems in parallel for two weeks: bill on the new one, keep the old one open for verification at closing. It costs you a little speed for a fortnight and removes the risk of a week of bills nobody can verify.",
+            "Import items first, customers second, opening stock third. Then reconcile the totals against your old system out loud, on paper, before you trust either one.",
+            "Keep a printed copy of your customer balances on switching day. It is the one artefact that settles every argument in the first month."
+          ]
+        },
+        {
+          "h2": "What to do in the first month",
+          "list": [
+            "Week 1 — bill everything, but keep the old register for history.",
+            "Week 2 — reconcile closing totals daily; fix item names and prices as they surface.",
+            "Week 3 — start using the stock alerts and the customer ledger in conversation.",
+            "Week 4 — stop entering data in the old system, and keep it read-only for one month before archiving."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Is a phone enough, or do I need a computer?", "a": "For a single counter, a phone is enough. A desktop earns its place when you want a thermal printer, a customer-facing display, or two counters billing simultaneously." },
+        { "q": "What does it cost over three years?", "a": "Ask every vendor for that number specifically, including add-ons and renewals. The three-year figure usually reorders the shortlist compared to year one." },
+        { "q": "Can it handle GST billing and filing exports?", "a": "Yes, if you tell them at scoping. Retrofitting a tax format into a billing screen costs more than building it correctly the first time." },
+        { "q": "What if I buy it and my staff refuses to use it?", "a": "That is a training problem, and it is the most common cause of failure — not the software. Buy from someone who will stand at your counter until the person billing is comfortable." }
+      ]
+    }
+  ]
+}

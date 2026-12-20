@@ -20,7 +20,9 @@
         },
         {
           "h2": "The five things that actually decide your cost",
-          "paras": ["Before you compare a single quote, make each vendor answer these five. The answers, not the price, tell you what you are buying."],
+          "paras": [
+            "Before you compare a single quote, make each vendor answer these five. The answers, not the price, tell you what you are buying."
+          ],
           "list": [
             "Number of modules — fees alone is a small job. Fees plus attendance plus exams plus transport plus hostel is a different category of software and a different category of support.",
             "Student data import — if they will not import your existing register, your office will type 600 students by hand. Ask who does that work and whether it is in the price.",
@@ -56,10 +58,23 @@
         }
       ],
       "faqs": [
-        { "q": "Is a yearly subscription better than a one-time price?", "a": "A subscription is cheaper in year one and more expensive by year four. A one-time build with an optional support plan costs more upfront and less over time. Choose based on how long you intend to keep the system, not on which number is smaller today." },
-        { "q": "Can we keep our fee structure exactly as it is?", "a": "You should. Fee heads, instalments, concessions and late fees are configuration, not custom development. If a vendor insists on changing your process to fit their software, that tells you something." },
-        { "q": "What if our staff is not comfortable with computers?", "a": "Then training is the entire project. Budget for on-site sessions in Hindi, at your own desks, with the people who actually bill — not a demo to the principal followed by a PDF." }
-      ]
+        {
+          "q": "Is a yearly subscription better than a one-time price?",
+          "a": "A subscription is cheaper in year one and more expensive by year four. A one-time build with an optional support plan costs more upfront and less over time. Choose based on how long you intend to keep the system, not on which number is smaller today."
+        },
+        {
+          "q": "Can we keep our fee structure exactly as it is?",
+          "a": "You should. Fee heads, instalments, concessions and late fees are configuration, not custom development. If a vendor insists on changing your process to fit their software, that tells you something."
+        },
+        {
+          "q": "What if our staff is not comfortable with computers?",
+          "a": "Then training is the entire project. Budget for on-site sessions in Hindi, at your own desks, with the people who actually bill — not a demo to the principal followed by a PDF."
+        }
+      ],
+      "also": {
+        "slug": "school-erp-full-cost-breakdown",
+        "label": "Want the full breakdown? Read the deep dive"
+      }
     },
     {
       "slug": "kirana-billing-software-guide",
@@ -116,10 +131,23 @@
         }
       ],
       "faqs": [
-        { "q": "Do I need a computer or is a phone enough?", "a": "A phone is enough for a single counter. A desktop becomes worthwhile when you want a thermal printer, a customer-facing display or two counters billing at once." },
-        { "q": "Is there usually a monthly fee?", "a": "It varies. Some vendors charge monthly for hosting and updates; others sell a one-time licence. Ask for the total cost over three years, not the first invoice — that number is usually very different." },
-        { "q": "Can it handle GST billing?", "a": "If you are GST-registered, yes — invoices with GSTIN and HSN codes are standard. Tell the vendor at scoping, because retrofitting a tax format into a billing screen is more work than building it in." }
-      ]
+        {
+          "q": "Do I need a computer or is a phone enough?",
+          "a": "A phone is enough for a single counter. A desktop becomes worthwhile when you want a thermal printer, a customer-facing display or two counters billing at once."
+        },
+        {
+          "q": "Is there usually a monthly fee?",
+          "a": "It varies. Some vendors charge monthly for hosting and updates; others sell a one-time licence. Ask for the total cost over three years, not the first invoice — that number is usually very different."
+        },
+        {
+          "q": "Can it handle GST billing?",
+          "a": "If you are GST-registered, yes — invoices with GSTIN and HSN codes are standard. Tell the vendor at scoping, because retrofitting a tax format into a billing screen is more work than building it in."
+        }
+      ],
+      "also": {
+        "slug": "kirana-billing-software-full-guide",
+        "label": "Want the complete guide? Read the deep dive"
+      }
     },
     {
       "slug": "website-speed-small-business",
@@ -175,9 +203,18 @@
         }
       ],
       "faqs": [
-        { "q": "Will a cheaper host fix my speed?", "a": "Rarely. Hosting matters, but a 9-second page is usually carrying 8 MB of images. Fix the weight first — it is free." },
-        { "q": "Do I have to redesign the whole site?", "a": "No. Most slow sites can be brought under 2.5 seconds with image compression, script deferral and removing what nobody uses." },
-        { "q": "Does speed affect Google ranking?", "a": "Yes, page experience is a ranking input. But the bigger effect is human: slow pages lose visitors before ranking ever gets a chance to matter." }
+        {
+          "q": "Will a cheaper host fix my speed?",
+          "a": "Rarely. Hosting matters, but a 9-second page is usually carrying 8 MB of images. Fix the weight first — it is free."
+        },
+        {
+          "q": "Do I have to redesign the whole site?",
+          "a": "No. Most slow sites can be brought under 2.5 seconds with image compression, script deferral and removing what nobody uses."
+        },
+        {
+          "q": "Does speed affect Google ranking?",
+          "a": "Yes, page experience is a ranking input. But the bigger effect is human: slow pages lose visitors before ranking ever gets a chance to matter."
+        }
       ]
     },
     {
@@ -231,9 +268,18 @@
         }
       ],
       "faqs": [
-        { "q": "Will customers know it is a bot?", "a": "They should. Say so in the first message. Pretending otherwise is the fastest way to lose trust permanently." },
-        { "q": "Do I need the paid API?", "a": "For reliable, high-volume official automation, yes. For low volume you can start with simpler tooling and upgrade when the numbers justify it." },
-        { "q": "Who owns the conversation data?", "a": "You do. Insist on exportable storage you control, and avoid vendors who treat your customer list as their asset." }
+        {
+          "q": "Will customers know it is a bot?",
+          "a": "They should. Say so in the first message. Pretending otherwise is the fastest way to lose trust permanently."
+        },
+        {
+          "q": "Do I need the paid API?",
+          "a": "For reliable, high-volume official automation, yes. For low volume you can start with simpler tooling and upgrade when the numbers justify it."
+        },
+        {
+          "q": "Who owns the conversation data?",
+          "a": "You do. Insist on exportable storage you control, and avoid vendors who treat your customer list as their asset."
+        }
       ]
     },
     {
@@ -287,9 +333,18 @@
         }
       ],
       "faqs": [
-        { "q": "Does the gate need internet?", "a": "Recommended, but a well-built flow queues entries locally when the line drops and syncs when it returns. Ask specifically what happens during an outage." },
-        { "q": "What about visitors who do not have a phone?", "a": "The guard-side app still records the entry manually. The system should never block a legitimate visitor because they lack a smartphone." },
-        { "q": "Who owns the visitor data?", "a": "The society. Insist on export and a deletion schedule in writing before you sign anything." }
+        {
+          "q": "Does the gate need internet?",
+          "a": "Recommended, but a well-built flow queues entries locally when the line drops and syncs when it returns. Ask specifically what happens during an outage."
+        },
+        {
+          "q": "What about visitors who do not have a phone?",
+          "a": "The guard-side app still records the entry manually. The system should never block a legitimate visitor because they lack a smartphone."
+        },
+        {
+          "q": "Who owns the visitor data?",
+          "a": "The society. Insist on export and a deletion schedule in writing before you sign anything."
+        }
       ]
     },
     {
@@ -348,9 +403,18 @@
         }
       ],
       "faqs": [
-        { "q": "How long until we see results?", "a": "Profile fixes can show movement in two to six weeks. Competitive search terms take months. Anyone promising page one in a week is selling you something that will not last." },
-        { "q": "Do we need a website if we have a profile?", "a": "The profile wins the call. The website wins the comparison after the call, when the customer checks whether you look credible. Both matter, for different moments." },
-        { "q": "Are local pages worth it for small towns?", "a": "Yes, if they are real. A page with genuine local content, distances and answers helps. Ten pages with the town name swapped in helps nothing and looks like what it is." }
+        {
+          "q": "How long until we see results?",
+          "a": "Profile fixes can show movement in two to six weeks. Competitive search terms take months. Anyone promising page one in a week is selling you something that will not last."
+        },
+        {
+          "q": "Do we need a website if we have a profile?",
+          "a": "The profile wins the call. The website wins the comparison after the call, when the customer checks whether you look credible. Both matter, for different moments."
+        },
+        {
+          "q": "Are local pages worth it for small towns?",
+          "a": "Yes, if they are real. A page with genuine local content, distances and answers helps. Ten pages with the town name swapped in helps nothing and looks like what it is."
+        }
       ]
     }
   ]

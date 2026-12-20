@@ -60,6 +60,8 @@ Never edit generated HTML by hand — edit `src/` and rebuild.
 | `/blog/whatsapp-business-automation/` | Article (Automation) | full |
 | `/blog/society-gate-security-register/` | Article (Societies) | full |
 | `/blog/local-seo-bareilly-business/` | Article (Local SEO) | full |
+| `/blog/school-erp-full-cost-breakdown/` | **Deep dive** (1,500 words, tables) | full |
+| `/blog/kirana-billing-software-full-guide/` | **Deep dive** (1,250 words, tables) | full |
 | `/privacy-policy/`, `/terms/` | Legal | slim |
 | `/refund-cancellation-policy/` | Refund & cancellation | slim |
 | `/nda-confidentiality-policy/` | Confidentiality / NDA | slim |
@@ -101,7 +103,11 @@ Still to build: `/pricing/`, `/faq/`, `/process/`, `/services/*` detail pages,
 
 ## Adding a blog post
 
-1. Add an object to `src/data/blog.json` (`slug, title, h1, eyebrow, category, description, date, read, excerpt, sections[], faqs[]`).
+Posts come from two files: `src/data/blog.json` (short reads, 600–800 words) and
+`src/data/blog-long.json` (deep dives, 1,200+ words with tables). A short post and its
+deep dive cross-link through the optional `also` key.
+
+1. Add an object to `src/data/blog.json` (or `blog-long.json` for a deep dive) (`slug, title, h1, eyebrow, category, description, date, read, excerpt, sections[], faqs[]`).
 2. `npm run build`.
 3. `/blog/`, the post page, `sitemap.xml` and the Blog/BlogPosting/FAQPage schema are all generated automatically.
 

@@ -15,6 +15,9 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 POSTS = json.load(open(os.path.join(SRC, "data", "blog.json"), encoding="utf-8"))["posts"]
+_extra = os.path.join(SRC, "data", "blog-long.json")
+if os.path.exists(_extra):
+    POSTS = POSTS + json.load(open(_extra, encoding="utf-8"))["posts"]
 BASE = "https://dksfq.superfastquiz.in"
 
 MONTHS = ["January", "February", "March", "April", "May", "June",
@@ -47,6 +50,28 @@ def post_page(p, others):
         block = [f'          <h2 class="{cls} font-display text-base font-extrabold tracking-tight text-ink sm:text-2xl">{sec["h2"]}</h2>']
         for para in sec.get("paras", []):
             block.append(f'          <p class="mt-2.5 text-xs leading-relaxed text-ink-muted sm:text-[15px] sm:leading-7">{para}</p>')
+        if sec.get("table"):
+            t = sec["table"]
+            head = "".join(
+                f'<th class="px-3 py-2 text-left text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 sm:text-xs">{h}</th>'
+                for h in t["head"]
+            )
+            rows = ""
+            for r in t["rows"]:
+                cells = "".join(
+                    f'<td class="border-t border-ink/10 px-3 py-2 align-top text-[11px] leading-relaxed text-ink-muted sm:text-sm">{c}</td>'
+                    for c in r
+                )
+                rows += f"<tr>{cells}</tr>"
+            block.append(f"""          <div class="mt-3 overflow-x-auto rounded-2xl border border-ink/10 bg-white">
+            <table class="w-full min-w-[560px] border-collapse">
+              <thead class="bg-paper-100"><tr>{head}</tr></thead>
+              <tbody>{rows}</tbody>
+            </table>
+          </div>""")
+        if sec.get("paras_after"):
+            for para in sec["paras_after"]:
+                block.append(f'          <p class="mt-3 text-xs leading-relaxed text-ink-muted sm:text-[15px] sm:leading-7">{para}</p>')
         if sec.get("list"):
             items = "\n".join(
                 f'            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600"></span><span>{item}</span></li>'
@@ -67,6 +92,15 @@ def post_page(p, others):
         for o in others[:3]
     )
 
+    also_html = ""
+    if p.get("also"):
+        also_html = (
+            f'<a href="/blog/{p["also"]["slug"]}/" '
+            'class="mt-4 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-50 '
+            'px-3.5 py-1.5 text-[11px] font-bold text-indigo-700 transition hover:border-indigo-500 sm:text-xs">'
+            f'<i data-lucide="file-text" class="h-3 w-3"></i><span>{p["also"]["label"]}</span></a>'
+        )
+
     return f"""    <section class="relative overflow-hidden bg-navy-900 py-10 text-white sm:py-14 lg:py-16">
       <img src="/library/bg/work-dark.jpg" alt="" width="900" height="494" loading="lazy" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20" />
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-900/60 via-navy-900/40 to-navy-900"></div>
@@ -86,6 +120,7 @@ def post_page(p, others):
     <article class="bg-paper-100 py-8 text-ink sm:py-12 lg:py-16">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <p class="border-l-2 border-indigo-500 pl-3 text-xs font-medium leading-relaxed text-ink sm:text-base sm:leading-7">{p['excerpt']}</p>
+        {also_html}
 {body}
 
         <div class="mt-8 rounded-2xl border border-ink/10 bg-white p-5 sm:p-6">
@@ -119,7 +154,7 @@ def index_page(posts):
         f"""          <a href="/blog/{p['slug']}/" class="group flex flex-col rounded-2xl border border-ink/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-indigo-400/60 hover:shadow-lg sm:p-5">
             <div class="flex items-center justify-between gap-2">
               <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">{p['category']}</p>
-              <span class="text-[10px] font-semibold text-ink-muted">{p['read']} min</span>
+              <span class="rounded-full {'bg-indigo-600 px-2 py-0.5 text-white' if p['read']>=12 else 'text-ink-muted'} text-[10px] font-semibold">{'Deep dive · ' if p['read']>=12 else ''}{p['read']} min</span>
             </div>
             <p class="mt-1.5 font-display text-sm font-extrabold leading-snug text-ink sm:text-base">{p['h1']}</p>
             <p class="mt-1.5 flex-1 text-xs leading-relaxed text-ink-muted">{p['excerpt']}</p>
