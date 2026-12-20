@@ -3,7 +3,7 @@ import { JSDOM } from 'jsdom';
 
 const pages = {
   'index.html': { need: ['shieldReadout','processStepsGrid','processDetailBox','faqAccordion','requirementForm','serviceSelect','featuredSpotlight'],
-                  js: ['config','data','core','app'], expect: w => w.document.querySelectorAll('#faqAccordion .faq-toggle-btn').length },
+                  js: ['config','data','core','app'], expect: w => w.document.querySelectorAll('#faqAccordion details').length },
   'work/index.html': { need: ['projectFilters','projectsGrid','featuredSpotlight','projectModal'],
                   js: ['config','data','core','app'], expect: w => w.document.querySelectorAll('#projectsGrid article').length },
   'products/school-erp/index.html': { need: ['erpTabs','erpPreviewBox','erpForm'],

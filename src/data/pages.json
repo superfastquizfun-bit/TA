@@ -11,8 +11,9 @@
       "region": "Uttar Pradesh",
       "postal": "243303",
       "country": "IN",
-      "lat": "28.3670",
-      "lng": "79.4304"
+      "lat": "",
+      "lng": "",
+      "geo_note": "Set lat/lng only from the verified Google Business Profile pin. Do NOT copy Bareilly city coordinates."
     },
     "area_served": [
       "Sirauli",
@@ -88,7 +89,8 @@
             }
           ]
         }
-      ]
+      ],
+      "auto_faq": true
     },
     {
       "out": "about/index.html",

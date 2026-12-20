@@ -7,7 +7,9 @@
     "css": "tailwindcss -c src/tailwind.config.js -i src/input.css -o assets/css/site.css --minify",
     "build": "python3 src/gen_extra.py && python3 src/gen_blog.py && python3 src/build.py && npm run css",
     "serve": "python3 -m http.server 8080",
-    "gen": "python3 src/gen_extra.py && python3 src/gen_blog.py"
+    "gen": "python3 src/gen_extra.py && python3 src/gen_blog.py",
+    "publish": "python3 src/publish.py",
+    "deploy": "npm run build && npm run publish"
   },
   "devDependencies": {
     "jsdom": "^31.3.0",

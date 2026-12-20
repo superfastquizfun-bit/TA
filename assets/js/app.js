@@ -145,6 +145,7 @@
     function renderFaqAccordion() {
           const box = document.getElementById('faqAccordion');
           if (!box) return;
+          if (box.dataset.ssr === '1' && box.children.length) return;
           box.innerHTML = FAQ_ITEMS.map((item, idx) => {
             const isOpen = idx === activeFaqIndex;
             return `

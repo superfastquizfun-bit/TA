@@ -12,17 +12,20 @@
   <meta name="theme-color" content="#050b1a" />
   <link rel="canonical" href="https://dksfq.superfastquiz.in/about/" />
 
-  <!-- Local SEO signals (regional hints for non-Google engines & directories) -->
+  <!-- Regional hints. Exact lat/lng is deliberately absent until the Google Business
+       Profile pin is verified — wrong coordinates are worse than none. -->
   <meta name="geo.region" content="IN-UP" />
   <meta name="geo.placename" content="Sirauli, Bareilly, Uttar Pradesh" />
-  <meta name="geo.position" content="28.3670;79.4304" />
-  <meta name="ICBM" content="28.3670, 79.4304" />
 
   <!-- Icons & PWA -->
   <link rel="icon" type="image/svg+xml" href="https://dksfq.superfastquiz.in/library/icons/dksfq.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://dksfq.superfastquiz.in/library/icons/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://dksfq.superfastquiz.in/library/icons/logo_apple.png" />
   <link rel="manifest" href="/manifest.json" />
+
+  <!-- Self-hosted fonts: no third-party render-blocking request -->
+  <link rel="preload" href="/assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -46,10 +49,6 @@
   <link rel="alternate" hreflang="x-default" href="https://dksfq.superfastquiz.in/about/" />
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-
   <!-- Compiled Tailwind + brand CSS (no CDN in production) -->
   <link rel="stylesheet" href="/assets/css/site.css" />
 
@@ -157,11 +156,6 @@
         "addressRegion": "Uttar Pradesh",
         "postalCode": "243303",
         "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "28.3670",
-        "longitude": "79.4304"
       },
       "areaServed": [
         {
@@ -398,11 +392,8 @@
               Clients work directly with the engineer and architect designing their platform—whether it is a bespoke enterprise workflow, a website, or one of our flagship products.
             </p>
             <div class="mt-4 overflow-hidden rounded-xl border border-ink/15 shadow-md sm:mt-6">
-              <img
-                src="/library/bg/about-workspace.jpg" loading="lazy" decoding="async"
-                alt="DKSFQ Tech studio workspace"
-                class="h-36 w-full object-cover sm:h-48"
-              />
+              <picture><source srcset="/library/bg/about-workspace.webp" type="image/webp" /><img
+                src="/library/bg/about-workspace.jpg" loading="eager" fetchpriority="high" decoding="async" alt="DKSFQ Tech studio workspace" class="h-36 w-full object-cover sm:h-48" /></picture>
             </div>
           </div>
 
@@ -516,6 +507,19 @@
       </div>
     </div>
   </footer>
+
+  <!-- Mobile conversion bar (call + WhatsApp), every page -->
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-900/95 backdrop-blur md:hidden" style="padding-bottom:env(safe-area-inset-bottom)">
+    <div class="grid grid-cols-2 divide-x divide-white/10">
+      <a href="tel:+917900364241" data-contact="tel" class="flex items-center justify-center gap-2 py-3 text-xs font-bold text-white">
+        <i data-lucide="phone" class="h-4 w-4 text-cyan-400"></i><span>Call now</span>
+      </a>
+      <a href="https://wa.me/917900364241" target="_blank" rel="noopener noreferrer" data-contact="whatsapp" class="flex items-center justify-center gap-2 py-3 text-xs font-bold text-white" style="background:#128C7E">
+        <i data-lucide="message-circle" class="h-4 w-4"></i><span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
+  <div class="h-12 md:hidden" aria-hidden="true"></div>
 
 </body>
 </html>

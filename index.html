@@ -12,17 +12,20 @@
   <meta name="theme-color" content="#050b1a" />
   <link rel="canonical" href="https://dksfq.superfastquiz.in/" />
 
-  <!-- Local SEO signals (regional hints for non-Google engines & directories) -->
+  <!-- Regional hints. Exact lat/lng is deliberately absent until the Google Business
+       Profile pin is verified — wrong coordinates are worse than none. -->
   <meta name="geo.region" content="IN-UP" />
   <meta name="geo.placename" content="Sirauli, Bareilly, Uttar Pradesh" />
-  <meta name="geo.position" content="28.3670;79.4304" />
-  <meta name="ICBM" content="28.3670, 79.4304" />
 
   <!-- Icons & PWA -->
   <link rel="icon" type="image/svg+xml" href="https://dksfq.superfastquiz.in/library/icons/dksfq.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://dksfq.superfastquiz.in/library/icons/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://dksfq.superfastquiz.in/library/icons/logo_apple.png" />
   <link rel="manifest" href="/manifest.json" />
+
+  <!-- Self-hosted fonts: no third-party render-blocking request -->
+  <link rel="preload" href="/assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -46,10 +49,6 @@
   <link rel="alternate" hreflang="x-default" href="https://dksfq.superfastquiz.in/" />
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-
   <!-- Compiled Tailwind + brand CSS (no CDN in production) -->
   <link rel="stylesheet" href="/assets/css/site.css" />
 
@@ -158,11 +157,6 @@
         "addressRegion": "Uttar Pradesh",
         "postalCode": "243303",
         "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "28.3670",
-        "longitude": "79.4304"
       },
       "areaServed": [
         {
@@ -307,6 +301,52 @@
           "url": "https://dksfq.superfastquiz.in/products/ezuqori-browser/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What kind of projects does DKSFQ Tech take on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Everything from custom business software, websites, domains/hosting, and mobile-friendly apps to society token-access systems, digital wedding/greeting cards, School ERP, and Shop OS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you improve or upgrade our existing website or software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We regularly modernize slow websites, fix security gaps, add WhatsApp/Telegram or AI automation, and connect scattered spreadsheets into one clean system."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work with small shops, schools, and individuals—not just big companies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely. Shop OS is built specifically for local retail counters, School ERP is built for school principals and staff, and we also craft single-event digital wedding invites."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are confidential or sensitive requirements handled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confidentiality is built into our workflow from message one. Private client systems stay off public portfolios, and we respect NDAs before any technical details are shared."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after I submit my requirement or message on WhatsApp/Telegram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We review your goal, ask a few simple clarifying questions, and share a clear roadmap with timeline and scope before writing any code."
+          }
+        }
+      ]
     }
   ]
 }
@@ -387,12 +427,8 @@
   </header>
   <main id="main">
     <section id="home" class="relative flex min-h-[calc(100vh-65px)] flex-col justify-center overflow-hidden bg-navy-900 pt-4 pb-8 sm:py-10 lg:py-12">
-      <img
-        src="/library/bg/hero-navy.jpg"
-        alt=""
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50"
-      />
+      <picture><source srcset="/library/bg/hero-navy.webp" type="image/webp" /><img
+        src="/library/bg/hero-navy.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50" /></picture>
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-900/55 via-navy-900/35 to-navy-900"></div>
 
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -479,11 +515,8 @@
                 <!-- Center Blended 3D Shield Core -->
                 <div class="relative z-10 col-span-4 flex justify-center sm:col-span-6">
                   <button id="shieldCoreBtn" type="button" aria-label="Inspect shield pillars" class="group relative cursor-pointer focus:outline-none">
-                    <img
-                      src="/library/bg/hero-navy.jpg"
-                      alt="DKSFQ Tech Security Shield"
-                      class="shield-blend h-36 w-auto select-none object-contain mix-blend-screen brightness-150 contrast-150 drop-shadow-[0_0_40px_rgba(34,211,238,0.65)] transition group-hover:scale-105 sm:h-96"
-                    />
+                    <picture><source srcset="/library/bg/hero-navy.webp" type="image/webp" /><img
+                      src="/library/bg/hero-navy.jpg" alt="DKSFQ Tech Security Shield" class="shield-blend h-36 w-auto select-none object-contain mix-blend-screen brightness-150 contrast-150 drop-shadow-[0_0_40px_rgba(34,211,238,0.65)] transition group-hover:scale-105 sm:h-96" /></picture>
                   </button>
                 </div>
 
@@ -610,12 +643,8 @@
     <!-- 02 / Selected Work & Products -->
 
     <section id="work" class="scroll-mt-16 reveal-on-scroll relative overflow-hidden bg-navy-800 py-10 text-white sm:py-16 lg:py-24">
-      <img
-        src="/library/bg/work-dark.jpg"
-        alt=""
-        aria-hidden="true"
-        data-parallax="0.12" class="pointer-events-none absolute -top-10 inset-x-0 h-[115%] w-full object-cover opacity-25 will-change-transform"
-      />
+      <picture><source srcset="/library/bg/work-dark.webp" type="image/webp" /><img
+        src="/library/bg/work-dark.jpg" alt="" aria-hidden="true" data-parallax="0.12" class="pointer-events-none absolute -top-10 inset-x-0 h-[115%] w-full object-cover opacity-25 will-change-transform" /></picture>
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 sm:gap-6 sm:pb-8 lg:flex-row lg:items-end">
           <div>
@@ -736,11 +765,8 @@
               Clients work directly with the engineer and architect designing their platform—whether it is a bespoke enterprise workflow, a website, or one of our flagship products.
             </p>
             <div class="mt-4 overflow-hidden rounded-xl border border-ink/15 shadow-md sm:mt-6">
-              <img
-                src="/library/bg/about-workspace.jpg" loading="lazy" decoding="async"
-                alt="DKSFQ Tech studio workspace"
-                class="h-36 w-full object-cover sm:h-48"
-              />
+              <picture><source srcset="/library/bg/about-workspace.webp" type="image/webp" /><img
+                src="/library/bg/about-workspace.jpg" loading="lazy" decoding="async" alt="DKSFQ Tech studio workspace" class="h-36 w-full object-cover sm:h-48" /></picture>
             </div>
           </div>
 
@@ -891,7 +917,63 @@
             </p>
           </div>
 
-          <div id="faqAccordion" class="space-y-2.5 sm:space-y-3 lg:col-span-8"></div>
+          <div id="faqAccordion" data-ssr="1" class="space-y-2.5 sm:space-y-3 lg:col-span-8">
+            <details class="group rounded-2xl border border-ink/10 bg-white open:shadow-sm">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left sm:px-5 sm:py-4">
+                <span class="font-display text-xs font-bold text-ink sm:text-base">What kind of projects does DKSFQ Tech take on?</span>
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-paper-100 text-ink transition-transform group-open:rotate-180 sm:h-7 sm:w-7">
+                  <i data-lucide="chevron-down" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+                </span>
+              </summary>
+              <div class="border-t border-ink/10 px-4 py-3 text-xs leading-relaxed text-ink-muted sm:px-5 sm:py-3.5 sm:text-sm">
+                Everything from custom business software, websites, domains/hosting, and mobile-friendly apps to society token-access systems, digital wedding/greeting cards, School ERP, and Shop OS.
+              </div>
+            </details>
+            <details class="group rounded-2xl border border-ink/10 bg-white open:shadow-sm">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left sm:px-5 sm:py-4">
+                <span class="font-display text-xs font-bold text-ink sm:text-base">Can you improve or upgrade our existing website or software?</span>
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-paper-100 text-ink transition-transform group-open:rotate-180 sm:h-7 sm:w-7">
+                  <i data-lucide="chevron-down" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+                </span>
+              </summary>
+              <div class="border-t border-ink/10 px-4 py-3 text-xs leading-relaxed text-ink-muted sm:px-5 sm:py-3.5 sm:text-sm">
+                Yes. We regularly modernize slow websites, fix security gaps, add WhatsApp/Telegram or AI automation, and connect scattered spreadsheets into one clean system.
+              </div>
+            </details>
+            <details class="group rounded-2xl border border-ink/10 bg-white open:shadow-sm">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left sm:px-5 sm:py-4">
+                <span class="font-display text-xs font-bold text-ink sm:text-base">Do you work with small shops, schools, and individuals—not just big companies?</span>
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-paper-100 text-ink transition-transform group-open:rotate-180 sm:h-7 sm:w-7">
+                  <i data-lucide="chevron-down" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+                </span>
+              </summary>
+              <div class="border-t border-ink/10 px-4 py-3 text-xs leading-relaxed text-ink-muted sm:px-5 sm:py-3.5 sm:text-sm">
+                Absolutely. Shop OS is built specifically for local retail counters, School ERP is built for school principals and staff, and we also craft single-event digital wedding invites.
+              </div>
+            </details>
+            <details class="group rounded-2xl border border-ink/10 bg-white open:shadow-sm">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left sm:px-5 sm:py-4">
+                <span class="font-display text-xs font-bold text-ink sm:text-base">How are confidential or sensitive requirements handled?</span>
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-paper-100 text-ink transition-transform group-open:rotate-180 sm:h-7 sm:w-7">
+                  <i data-lucide="chevron-down" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+                </span>
+              </summary>
+              <div class="border-t border-ink/10 px-4 py-3 text-xs leading-relaxed text-ink-muted sm:px-5 sm:py-3.5 sm:text-sm">
+                Confidentiality is built into our workflow from message one. Private client systems stay off public portfolios, and we respect NDAs before any technical details are shared.
+              </div>
+            </details>
+            <details class="group rounded-2xl border border-ink/10 bg-white open:shadow-sm">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left sm:px-5 sm:py-4">
+                <span class="font-display text-xs font-bold text-ink sm:text-base">What happens after I submit my requirement or message on WhatsApp/Telegram?</span>
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-paper-100 text-ink transition-transform group-open:rotate-180 sm:h-7 sm:w-7">
+                  <i data-lucide="chevron-down" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+                </span>
+              </summary>
+              <div class="border-t border-ink/10 px-4 py-3 text-xs leading-relaxed text-ink-muted sm:px-5 sm:py-3.5 sm:text-sm">
+                We review your goal, ask a few simple clarifying questions, and share a clear roadmap with timeline and scope before writing any code.
+              </div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -1111,6 +1193,19 @@
       </div>
     </div>
   </footer>
+
+  <!-- Mobile conversion bar (call + WhatsApp), every page -->
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-900/95 backdrop-blur md:hidden" style="padding-bottom:env(safe-area-inset-bottom)">
+    <div class="grid grid-cols-2 divide-x divide-white/10">
+      <a href="tel:+917900364241" data-contact="tel" class="flex items-center justify-center gap-2 py-3 text-xs font-bold text-white">
+        <i data-lucide="phone" class="h-4 w-4 text-cyan-400"></i><span>Call now</span>
+      </a>
+      <a href="https://wa.me/917900364241" target="_blank" rel="noopener noreferrer" data-contact="whatsapp" class="flex items-center justify-center gap-2 py-3 text-xs font-bold text-white" style="background:#128C7E">
+        <i data-lucide="message-circle" class="h-4 w-4"></i><span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
+  <div class="h-12 md:hidden" aria-hidden="true"></div>
 
 </body>
 </html>

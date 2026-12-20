@@ -224,4 +224,12 @@ window.PROJECT_PREVIEWS = {
       'confidential': '<div class="mt-4 rounded-xl border border-limebrand/25 bg-navy-950/90 p-3 text-[11px]"><div class="flex items-center justify-between text-limebrand"><span class="font-bold">NDA VAULT</span><span>Offline Archive</span></div><p class="mt-1 text-slate-400">Protected by mutual confidentiality from day one</p></div>'
     };
 
-window.DKSFQ_DATA = { SHIELD_PILLARS, PROCESS_STEPS, PROJECTS, FAQ_ITEMS, ERP_TABS, SHOP_CATALOG, PROJECT_PREVIEWS };
+window.DKSFQ_DATA = {
+  SHIELD_PILLARS: window.SHIELD_PILLARS,
+  PROCESS_STEPS: window.PROCESS_STEPS,
+  PROJECTS: window.PROJECTS,
+  FAQ_ITEMS: window.FAQ_ITEMS,
+  ERP_TABS: window.ERP_TABS,
+  SHOP_CATALOG: window.SHOP_CATALOG,
+  PROJECT_PREVIEWS: window.PROJECT_PREVIEWS
+};

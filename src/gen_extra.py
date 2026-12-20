@@ -57,7 +57,7 @@ def service_page(s):
     )
 
     return f"""    <section class="relative overflow-hidden bg-navy-900 py-12 text-white sm:py-16 lg:py-20">
-      <img src="/library/bg/work-dark.jpg" alt="" width="900" height="494" loading="lazy" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20" />
+      <picture><source srcset="/library/bg/work-dark.webp" type="image/webp" /><img src="/library/bg/work-dark.jpg" alt="" width="900" height="494" loading="eager" fetchpriority="high" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20" /></picture>
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-900/60 via-navy-900/40 to-navy-900"></div>
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400 sm:text-xs">{s['eyebrow']}</p>
@@ -151,7 +151,7 @@ def location_page(l, siblings):
     )
 
     return f"""    <section class="relative overflow-hidden bg-navy-900 py-12 text-white sm:py-16 lg:py-20">
-      <img src="/library/bg/hero-navy.jpg" alt="" width="1200" height="659" loading="lazy" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" />
+      <picture><source srcset="/library/bg/hero-navy.webp" type="image/webp" /><img src="/library/bg/hero-navy.jpg" alt="" width="1200" height="659" loading="lazy" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" /></picture>
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-900/60 via-navy-900/40 to-navy-900"></div>
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid items-start gap-8 lg:grid-cols-12">
@@ -242,7 +242,7 @@ def locations_index_page(all_locations):
         for l in all_locations
     )
     return f"""    <section class="relative overflow-hidden bg-navy-900 py-12 text-white sm:py-16 lg:py-20">
-      <img src="/library/bg/hero-navy.jpg" alt="" width="1200" height="659" loading="lazy" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" />
+      <picture><source srcset="/library/bg/hero-navy.webp" type="image/webp" /><img src="/library/bg/hero-navy.jpg" alt="" width="1200" height="659" loading="lazy" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" /></picture>
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-900/60 via-navy-900/40 to-navy-900"></div>
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400 sm:text-xs">Locations</p>
@@ -278,7 +278,7 @@ def industry_page(x):
         for o in x["outcomes"]
     )
     return f"""    <section class="relative overflow-hidden bg-navy-900 py-12 text-white sm:py-16 lg:py-20">
-      <img src="/library/bg/work-dark.jpg" alt="" width="900" height="494" loading="lazy" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20" />
+      <picture><source srcset="/library/bg/work-dark.webp" type="image/webp" /><img src="/library/bg/work-dark.jpg" alt="" width="900" height="494" loading="lazy" decoding="async" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20" /></picture>
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-900/60 via-navy-900/40 to-navy-900"></div>
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400 sm:text-xs">{x['eyebrow']}</p>

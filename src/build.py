@@ -14,6 +14,7 @@ Usage:  python3 src/build.py
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import date
 
@@ -123,7 +124,8 @@ def shared_graph():
                 "postalCode": a["postal"],
                 "addressCountry": a["country"],
             },
-            "geo": {"@type": "GeoCoordinates", "latitude": a["lat"], "longitude": a["lng"]},
+            **({"geo": {"@type": "GeoCoordinates", "latitude": a["lat"], "longitude": a["lng"]}}
+               if a.get("lat") and a.get("lng") else {}),
             "areaServed": [{"@type": "City", "name": city} for city in SITE["area_served"]]
             + [{"@type": "Country", "name": "India"}],
             "openingHoursSpecification": {
@@ -187,8 +189,77 @@ def breadcrumb_schema(items):
     }
 
 
+# --- homepage FAQ: single source (assets/js/data.js), rendered statically for crawlers ---
+def _load_faq_items():
+    """Read window.FAQ_ITEMS out of data.js via node, so HTML + schema share one source."""
+    try:
+        raw = subprocess.run(
+            ["node", "-e",
+             "global.window={};require('./assets/js/data.js');"
+             "console.log(JSON.stringify(window.FAQ_ITEMS||[]))"],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        ).stdout.strip()
+        return json.loads(raw)
+    except Exception:
+        return []
+
+
+def static_faq_html(items):
+    rows = []
+    for it in items:
+        rows.append(
+            '            <details class="group rounded-2xl border border-ink/10 bg-white open:shadow-sm">\n'
+            '              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left sm:px-5 sm:py-4">\n'
+            f'                <span class="font-display text-xs font-bold text-ink sm:text-base">{it["q"]}</span>\n'
+            '                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-paper-100 text-ink transition-transform group-open:rotate-180 sm:h-7 sm:w-7">\n'
+            '                  <i data-lucide="chevron-down" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>\n'
+            '                </span>\n'
+            '              </summary>\n'
+            '              <div class="border-t border-ink/10 px-4 py-3 text-xs leading-relaxed text-ink-muted sm:px-5 sm:py-3.5 sm:text-sm">\n'
+            f'                {it["a"]}\n'
+            '              </div>\n'
+            '            </details>'
+        )
+    return "\n".join(rows)
+
+
+STICKY_CTA = """
+  <!-- Mobile conversion bar (call + WhatsApp), every page -->
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-900/95 backdrop-blur md:hidden" style="padding-bottom:env(safe-area-inset-bottom)">
+    <div class="grid grid-cols-2 divide-x divide-white/10">
+      <a href="tel:+917900364241" data-contact="tel" class="flex items-center justify-center gap-2 py-3 text-xs font-bold text-white">
+        <i data-lucide="phone" class="h-4 w-4 text-cyan-400"></i><span>Call now</span>
+      </a>
+      <a href="https://wa.me/917900364241" target="_blank" rel="noopener noreferrer" data-contact="whatsapp" class="flex items-center justify-center gap-2 py-3 text-xs font-bold text-white" style="background:#128C7E">
+        <i data-lucide="message-circle" class="h-4 w-4"></i><span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
+  <div class="h-12 md:hidden" aria-hidden="true"></div>
+"""
+
+
 def build_page(page):
     body = read(os.path.join(PAGES, page["body"]))
+
+    # pages flagged auto_faq get their FAQ rendered as static HTML + FAQPage schema
+    if page.get("auto_faq"):
+        items = _load_faq_items()
+        if items:
+            body = body.replace(
+                '<div id="faqAccordion" class="space-y-2.5 sm:space-y-3 lg:col-span-8"></div>',
+                '<div id="faqAccordion" data-ssr="1" class="space-y-2.5 sm:space-y-3 lg:col-span-8">\n'
+                + static_faq_html(items) + "\n          </div>",
+            )
+            page.setdefault("schema", []).append({
+                "@type": "FAQPage",
+                "@id": f'{page.get("canonical", "/")}#faq',
+                "mainEntity": [
+                    {"@type": "Question", "name": it["q"],
+                     "acceptedAnswer": {"@type": "Answer", "text": it["a"]}}
+                    for it in items
+                ],
+            })
 
     graph = shared_graph() + page.get("schema", [])
     bc = breadcrumb_schema(page.get("breadcrumb"))
@@ -225,6 +296,7 @@ def build_page(page):
     html += body.rstrip() + "\n"
     html += "  </main>\n"
     html += FOOTERS[page.get("footer", "full")]
+    html += STICKY_CTA
     html += "\n</body>\n</html>\n"
 
     out_path = os.path.join(ROOT, page["out"])
