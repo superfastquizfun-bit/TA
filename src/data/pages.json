@@ -2,7 +2,7 @@
   "site": {
     "url": "https://dksfq.superfastquiz.in",
     "name": "DKSFQ Tech",
-    "default_og_image": "https://dksfq.superfastquiz.in/library/icons/dksfq_banner.png",
+    "default_og_image": "https://dksfq.superfastquiz.in/library/og/dksfq-og.jpg",
     "phone_e164": "+917900364241",
     "email": "admin@superfastquiz.in",
     "address": {
@@ -45,7 +45,6 @@
       "canonical": "/",
       "footer": "full",
       "robots": "index, follow, max-image-preview:large",
-      "og_image": "https://dksfq.superfastquiz.in/library/icons/dksfq_banner.png",
       "scripts": [
         "/assets/js/data.js",
         "/assets/js/app.js"

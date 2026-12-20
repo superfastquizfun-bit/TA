@@ -21,3 +21,6 @@ credentials.json
 service-account*.json
 wrangler.toml
 .dev.vars
+
+# hand-off archives
+upload-fix-*.zip

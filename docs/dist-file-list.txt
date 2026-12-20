@@ -1,12 +1,13 @@
-# Exact contents of the published site — 84 files
+# Exact contents of the published site — 86 files
 # If your hosted copy has fewer files than this, something went up incomplete.
-# total: 84 files, 2.24 MB
+# Most commonly missed: the 15 nested locations/<town>/index.html pages.
+# total: 86 files, 2.31 MB
 
-    22359  404.html
+    22345  404.html
        85  BingSiteAuth.xml
-      530  _headers
+      839  _headers
       308  _redirects
-    26329  about/index.html
+    26315  about/index.html
     49464  assets/css/site.css
     14200  assets/fonts/dm-sans-latin-400-normal.woff2
     14304  assets/fonts/dm-sans-latin-500-normal.woff2
@@ -19,23 +20,23 @@
      4379  assets/js/core.js
     13366  assets/js/data.js
     20809  assets/js/icons.js
-    37317  blog/index.html
-    46467  blog/kirana-billing-software-full-guide/index.html
-    38383  blog/kirana-billing-software-guide/index.html
-    38126  blog/local-seo-bareilly-business/index.html
-    39149  blog/school-erp-cost-in-india/index.html
-    49123  blog/school-erp-full-cost-breakdown/index.html
-    36842  blog/society-gate-security-register/index.html
-    37100  blog/website-speed-small-business/index.html
-    36748  blog/whatsapp-business-automation/index.html
-    37495  contact/index.html
-    23373  disclaimer/index.html
-    36312  faq/index.html
-    83829  index.html
-    31169  industries/housing-societies/index.html
-    30925  industries/pharmacies/index.html
-    31099  industries/retail-shops/index.html
-    31402  industries/schools/index.html
+    37303  blog/index.html
+    46453  blog/kirana-billing-software-full-guide/index.html
+    38369  blog/kirana-billing-software-guide/index.html
+    38112  blog/local-seo-bareilly-business/index.html
+    39135  blog/school-erp-cost-in-india/index.html
+    49109  blog/school-erp-full-cost-breakdown/index.html
+    36828  blog/society-gate-security-register/index.html
+    37086  blog/website-speed-small-business/index.html
+    36734  blog/whatsapp-business-automation/index.html
+    37481  contact/index.html
+    23359  disclaimer/index.html
+    36298  faq/index.html
+    83815  index.html
+    31155  industries/housing-societies/index.html
+    30911  industries/pharmacies/index.html
+    31085  industries/retail-shops/index.html
+    31388  industries/schools/index.html
     22315  library/bg/about-workspace.jpg
      9672  library/bg/about-workspace.webp
     30888  library/bg/hero-navy.jpg
@@ -48,41 +49,43 @@
       569  library/icons/favicon.png
     11566  library/icons/fbg.png
      3595  library/icons/logo_apple.png
-    38228  locations/alinganj/index.html
-    38367  locations/aonla/index.html
-    39204  locations/bareilly/index.html
-    37977  locations/dhanelli/index.html
-    38052  locations/dhinoora/index.html
-    37926  locations/gulriya/index.html
-    40307  locations/index.html
-    37838  locations/kesarpur/index.html
-    38504  locations/meerganj/index.html
-    38162  locations/milak/index.html
-    37835  locations/paltha/index.html
-    38334  locations/ramnagar/index.html
-    38294  locations/shahbaad/index.html
-    37933  locations/shivpuri/index.html
-    38811  locations/sirauli/index.html
-    37842  locations/sona/index.html
+    68096  library/og/dksfq-og.jpg
+    38214  locations/alinganj/index.html
+    38353  locations/aonla/index.html
+    39190  locations/bareilly/index.html
+    37963  locations/dhanelli/index.html
+    38038  locations/dhinoora/index.html
+    37912  locations/gulriya/index.html
+    40293  locations/index.html
+    37824  locations/kesarpur/index.html
+    38490  locations/meerganj/index.html
+    38148  locations/milak/index.html
+    37821  locations/paltha/index.html
+    38320  locations/ramnagar/index.html
+    38280  locations/shahbaad/index.html
+    37919  locations/shivpuri/index.html
+    38797  locations/sirauli/index.html
+    37828  locations/sona/index.html
      1411  manifest.json
-    25092  nda-confidentiality-policy/index.html
-    34084  pricing/index.html
-    25599  privacy-policy/index.html
-    31078  process/index.html
-    43555  products/ezuqori-browser/index.html
-    31643  products/index.html
-    31250  products/school-erp/index.html
-    31501  products/shop-os/index.html
-    24558  refund-cancellation-policy/index.html
+    25078  nda-confidentiality-policy/index.html
+    34070  pricing/index.html
+    25585  privacy-policy/index.html
+    31064  process/index.html
+    43541  products/ezuqori-browser/index.html
+    31629  products/index.html
+    31236  products/school-erp/index.html
+    31487  products/shop-os/index.html
+    24544  refund-cancellation-policy/index.html
       215  robots.txt
-    33739  services/ai-automation/index.html
-    33896  services/custom-software-development/index.html
-    33823  services/domain-hosting/index.html
-    33857  services/ecommerce-store/index.html
-    34598  services/index.html
-    34020  services/privacy-security-engineering/index.html
-    34084  services/website-design/index.html
+    33725  services/ai-automation/index.html
+    33882  services/custom-software-development/index.html
+    33809  services/domain-hosting/index.html
+    33843  services/ecommerce-store/index.html
+    34584  services/index.html
+    34006  services/privacy-security-engineering/index.html
+    34070  services/website-design/index.html
      9620  sitemap.xml
-    25188  terms/index.html
-    19879  thankyou/index.html
-    32529  work/index.html
+    25174  terms/index.html
+    19865  thankyou/index.html
+     2792  upload-fix-locations.zip
+    32515  work/index.html

@@ -143,6 +143,25 @@ Before copying to the new repo, confirm:
    never be copied into `dist/`.
 6. `node_modules/` and `dist/` are excluded — they are rebuilt, not copied.
 
+## Manual upload: the folder that always goes missing
+
+Uploading `dist/` through the GitHub web UI keeps the first level of folders and
+**silently drops the nested ones**. The casualty is always `locations/`:
+
+```
+locations/index.html            ✅ uploaded
+locations/meerganj/index.html   ❌ missing
+locations/aonla/index.html      ❌ missing
+… 15 towns total
+```
+
+Symptom: `/locations/` works, every town link on it 404s, and the sitemap advertises
+15 dead URLs. Check with:
+
+```bash
+node tools/verify-live.mjs https://your-domain
+```
+
 ## Post-deploy checklist
 
 1. `https://<project>.pages.dev/` returns 200 and the CSS/fonts load (no 404s on `/assets/`).
