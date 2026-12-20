@@ -103,6 +103,29 @@ def main():
     lines.append("The rule in one line: **the private repo may hold everything; the host "
                  "must hold only `dist/`.**\n")
 
+    # section 0: the manual-copy answer, computed from the actual filesystem
+    dist_root = set(os.listdir(DIST)) if os.path.isdir(DIST) else set()
+    repo_root = sorted(n for n in os.listdir(ROOT) if n != ".git")
+    published = [n for n in repo_root if n in dist_root]
+    skipped = [n for n in repo_root if n not in dist_root]
+
+    folders = [n for n in published if os.path.isdir(os.path.join(ROOT, n))]
+    files = [n for n in published if not os.path.isdir(os.path.join(ROOT, n))]
+
+    lines.append("## 0. Copying by hand? This is the whole answer\n")
+    lines.append(f"**Copy these {len(published)} entries into the host/repo — nothing else:**\n")
+    lines.append("```")
+    lines.append("folders: " + ", ".join(f + "/" for f in folders))
+    lines.append("files:   " + ", ".join(files))
+    lines.append("```\n")
+    lines.append(f"**Skip these {len(skipped)}:**\n")
+    lines.append("```")
+    lines.append(", ".join(skipped))
+    lines.append("```\n")
+    lines.append("> `package.json` and `package-lock.json` must stay **in the repo** even though they "
+                 "are not served — Cloudflare runs `npm install` and `npm run deploy` from them. "
+                 "They are skipped from the *output*, not from the repository.\n")
+
     lines.append("## 1. Never in `dist/` and never in a public repo\n")
     lines.append("| Path / item | Why it stays out |")
     lines.append("|---|---|")
