@@ -32,7 +32,9 @@ EXCLUDE = {
 def include(name: str) -> bool:
     if name in EXCLUDE:
         return False
-    if name.endswith((".md", ".pyc", ".log")):
+    if name.endswith((".md", ".pyc", ".log", ".zip", ".mjs", ".sh", ".bak", ".tmp")):
+        # hand-off bundles and tooling must never reach the public site
+        return False
         return False
     if name.startswith("."):
         # keep Cloudflare control files, drop editor/git cruft
