@@ -1,16 +1,13 @@
-# Exact contents of the published site — 90 files
-# Commonly missed on manual uploads:
-#   - the 15 nested locations/<town>/index.html pages
-#   - library/bg/shield.jpg + shield.webp (hero shield core)
-#   - library/bg/studio.jpg + studio.webp (about photo)
-#   - library/og/dksfq-og.jpg (social share image)
-# total: 90 files, 2.57 MB
+# Exact contents of the published site — 88 files
+# Asset-name rules: about-workspace.* = workspace photo, shield.* = hero shield,
+# hero-navy.* = hero background, work-dark.* = section background.
+# total: 88 files, 2.54 MB
 
     22345  404.html
        85  BingSiteAuth.xml
       839  _headers
       308  _redirects
-    26297  about/index.html
+    26315  about/index.html
     49464  assets/css/site.css
     14200  assets/fonts/dm-sans-latin-400-normal.woff2
     14304  assets/fonts/dm-sans-latin-500-normal.woff2
@@ -35,19 +32,17 @@
     37481  contact/index.html
     23359  disclaimer/index.html
     36298  faq/index.html
-    83736  index.html
+    83754  index.html
     31155  industries/housing-societies/index.html
     30911  industries/pharmacies/index.html
     31085  industries/retail-shops/index.html
     31388  industries/schools/index.html
-    22315  library/bg/about-workspace.jpg
-     9672  library/bg/about-workspace.webp
+    73847  library/bg/about-workspace.jpg
+    43678  library/bg/about-workspace.webp
     30888  library/bg/hero-navy.jpg
      8640  library/bg/hero-navy.webp
     22315  library/bg/shield.jpg
     15964  library/bg/shield.webp
-    73847  library/bg/studio.jpg
-    43678  library/bg/studio.webp
     73847  library/bg/work-dark.jpg
     39550  library/bg/work-dark.webp
       350  library/icons/dksfq.svg
@@ -80,8 +75,8 @@
     31064  process/index.html
     43541  products/ezuqori-browser/index.html
     31629  products/index.html
-    31224  products/school-erp/index.html
-    31475  products/shop-os/index.html
+    31242  products/school-erp/index.html
+    31493  products/shop-os/index.html
     24544  refund-cancellation-policy/index.html
       215  robots.txt
     33725  services/ai-automation/index.html
