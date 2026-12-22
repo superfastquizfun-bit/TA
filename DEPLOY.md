@@ -223,3 +223,30 @@ What breaks it:
 `_redirects` (86 alias rules) and `_headers` stay — Pages supports both.
 
 If a build ever fails, delete the wrangler file first: a Pages project must not contain one.
+
+## Build error: "This project has a `functions` directory and static files in its root"
+
+Exact text from the Workers Builds log:
+
+```
+✘ [ERROR] This project has a `functions` directory and static files in its root, which looks
+  like a Cloudflare Pages project using Pages Functions. Automatic configuration cannot
+  migrate Pages Functions to Workers yet...
+  If `functions` is not Pages Functions, move the static files into a subdirectory or add a
+  Wrangler configuration file for the Worker.
+```
+
+Reproduced locally with wrangler 4.176.2 (the version Cloudflare installs):
+
+| Repo contents | Result |
+|---|---|
+| `functions/` + static files, **no** wrangler file | ✘ the error above — wrangler refuses to auto-configure |
+| `functions/` + static files, **with** `wrangler.jsonc` | ✅ "Read 164 files", deploy proceeds |
+| no `functions/`, **with** `wrangler.jsonc` | ✅ and `not_found_handling: "404-page"` gives the branded 404 |
+
+So the guard only fires when wrangler has to guess the configuration. With an explicit
+`wrangler.jsonc` at the repo root it is skipped entirely.
+
+Fix for this project: delete the `functions/` folder **and** keep `wrangler.jsonc`.
+Removing `functions/` alone clears the error but leaves `not_found_handling` at `none`,
+i.e. the browser's own 404 page again.
