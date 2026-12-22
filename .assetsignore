@@ -1,0 +1,14 @@
+# Cloudflare Workers static assets — files that must NOT be uploaded as website content.
+# Lives in the repo root next to wrangler.jsonc. Same syntax as .gitignore.
+#
+# Without this, `assets.directory: "./"` uploads the whole repository — including .git —
+# and the build fails with:  ✘ [ERROR] Asset too large.
+# (Workers rejects any single asset over 25 MiB, and .git pack files exceed that.)
+
+.git
+.git/**
+node_modules
+node_modules/**
+*.zip
+*.log
+uploads/

@@ -250,3 +250,35 @@ So the guard only fires when wrangler has to guess the configuration. With an ex
 Fix for this project: delete the `functions/` folder **and** keep `wrangler.jsonc`.
 Removing `functions/` alone clears the error but leaves `not_found_handling` at `none`,
 i.e. the browser's own 404 page again.
+
+## Build error: "Asset too large" — the .git folder is being uploaded
+
+After the wrangler config is in place the next failure is:
+
+```
+✨ Read 211 files from the assets directory /opt/buildhome/repo
+✘ [ERROR] Asset too large.
+  ...a file /opt/buildhome/repo/.git/objects/pack/pack-....pack with a size of 25.3 MiB.
+```
+
+`assets.directory: "./"` means "upload the entire repository", and `.git` travels with it.
+Workers rejects any single asset over 25 MiB, and a git pack file is usually bigger.
+
+Fix: `.assetsignore` in the repo root (gitignore syntax, `.git` alone is not enough —
+hidden paths need the directory entry plus the `/**` form):
+
+```
+.git
+.git/**
+node_modules
+*.zip
+*.log
+```
+
+Verified locally with wrangler 4.176.2:
+
+| Contents | Result |
+|---|---|
+| `.git` with a 26 MiB pack, no `.assetsignore` | ✘ Asset too large |
+| same + `.assetsignore` with `.git` | ✅ deploys |
+| control: 26 MiB file *outside* `.git` | ✘ still errors — so the exclusion is real, not a skipped check |
