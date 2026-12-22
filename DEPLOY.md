@@ -202,3 +202,26 @@ Division of labour:
   every one validated: source is not a real page, destination exists).
 - `functions/_middleware.js` → catches genuinely unknown addresses and serves `/404.html`
   with a real **404** status.
+
+## The project is a Worker (wrangler deploy), not Pages
+
+Build log shows: `Executing user deploy command: npx wrangler deploy`. Consequences:
+
+- `functions/_middleware.js` (a Pages Functions convention) is **not used** and broke the
+  build. Removed — do not re-add it to this repo.
+- Custom 404 is configured in the wrangler file, not by file naming:
+
+```jsonc
+{
+  "name": "<your worker name — must match exactly>",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
+```
+
+`not_found_handling: "404-page"` makes Workers serve `/404.html` with a real 404 status for
+any unmatched address. `_headers` and `_redirects` are both supported by Workers static
+assets and stay in the repo root.
