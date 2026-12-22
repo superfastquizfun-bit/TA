@@ -66,7 +66,12 @@ def shared_graph():
             "@type": "Organization",
             "@id": org_id,
             "name": "DKSFQ Tech",
+            # Brand-entity signals: Google has no knowledge of "dksfq", so it silently
+            # autocorrects brand searches to "dfo tech". These spellings teach the entity.
+            "alternateName": ["DKSFQ", "DKSFQ Technologies", "DKSFQ Tech India", "D K S F Q Tech"],
+            "slogan": "Your Requirement. Your System. Your Control.",
             "url": BASE + "/",
+            "foundingLocation": {"@type": "Place", "name": "Sirauli, Bareilly, Uttar Pradesh, India"},
             "logo": {
                 "@type": "ImageObject",
                 "url": BASE + "/library/icons/fbg.png",
