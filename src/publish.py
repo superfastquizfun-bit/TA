@@ -22,6 +22,7 @@ DIST = os.path.join(ROOT, "dist")
 
 # never copied into dist/
 EXCLUDE = {
+    "functions",  # Cloudflare Pages Functions live at the repo root, not in the served tree
     "src", "docs", "tools", "node_modules", "dist", ".git", ".github",
     ".tmpnpm", ".venv", "__pycache__", ".arena", ".vscode", ".idea",
     "package.json", "package-lock.json", "README.md", "DEPLOY.md",

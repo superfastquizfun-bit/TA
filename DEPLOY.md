@@ -169,3 +169,16 @@ node tools/verify-live.mjs https://your-domain
 3. `https://<domain>/sitemap.xml` and `/robots.txt` are correct.
 4. Submit the sitemap in Google Search Console and Bing Webmaster Tools.
 5. Run PageSpeed Insights on the mobile URL and record the baseline number.
+
+## Custom 404 — why `404.html` alone can fail
+
+`404.html` at the deploy root is meant to be served automatically for unmatched URLs.
+If a wrong address shows a bare browser page ("HTTP ERROR 404") instead of the branded
+one, the fallback is not active on that project. `functions/_middleware.js` fixes it:
+
+- it runs on every request, and only acts when Cloudflare produced a 404
+- it swaps in `/404.html` and keeps the real **404** status (a real "gone", not a soft 404)
+- upload `functions/_middleware.js` to the repo root — Pages picks the folder up automatically
+
+Verify: open `https://<host>/zzz-not-a-page` in a private window.
+Expected: the DKSFQ page, and the network tab shows status **404**.
