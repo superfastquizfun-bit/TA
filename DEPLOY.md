@@ -203,25 +203,23 @@ Division of labour:
 - `functions/_middleware.js` → catches genuinely unknown addresses and serves `/404.html`
   with a real **404** status.
 
-## The project is a Worker (wrangler deploy), not Pages
+## 404.html — Pages vs Workers (read this before touching either)
 
-Build log shows: `Executing user deploy command: npx wrangler deploy`. Consequences:
+**The site is Cloudflare Pages.** On Pages, `404.html` at the output root is served
+automatically for every unmatched URL, with a real 404 status. It needs **no** middleware,
+**no** `_redirects` rule and **no** wrangler config. That is exactly how it worked on the
+first deployment.
 
-- `functions/_middleware.js` (a Pages Functions convention) is **not used** and broke the
-  build. Removed — do not re-add it to this repo.
-- Custom 404 is configured in the wrangler file, not by file naming:
+What breaks it:
 
-```jsonc
-{
-  "name": "<your worker name — must match exactly>",
-  "compatibility_date": "2025-01-01",
-  "assets": {
-    "directory": "./",
-    "not_found_handling": "404-page"
-  }
-}
-```
+| Mistake | Effect |
+|---|---|
+| Adding `wrangler.jsonc` / `wrangler.toml` to the repo | Pages runs the custom deploy command, wrangler tries to create a *Worker*, the build fails |
+| Setting a non-empty build command | Pages stops serving the folder as-is |
+| Output directory not `/` | `404.html` is not at the served root, so Pages cannot find it |
+| Adding `functions/_middleware.js` | Pages Functions convention — unnecessary here, and it broke the build |
+| A `/*` catch-all in `_redirects` | redirects beat static assets, so every page would return one file |
 
-`not_found_handling: "404-page"` makes Workers serve `/404.html` with a real 404 status for
-any unmatched address. `_headers` and `_redirects` are both supported by Workers static
-assets and stay in the repo root.
+`_redirects` (86 alias rules) and `_headers` stay — Pages supports both.
+
+If a build ever fails, delete the wrangler file first: a Pages project must not contain one.
