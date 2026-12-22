@@ -182,3 +182,23 @@ one, the fallback is not active on that project. `functions/_middleware.js` fixe
 
 Verify: open `https://<host>/zzz-not-a-page` in a private window.
 Expected: the DKSFQ page, and the network tab shows status **404**.
+
+## `_redirects` cannot serve the 404 page — use it for real redirects only
+
+Cloudflare's docs list rewrites with other status codes as **not supported**:
+
+| Feature | Supported | Example |
+|---|---|---|
+| 301/302/303/307/308 | ✅ | `/school-erp /products/school-erp/ 301` |
+| Rewrite to a 404 page | ❌ | `/* /404.html 404` |
+
+And: *"Redirects are always followed, regardless of whether or not an asset matches the
+incoming request."* So `/* /404.html 200` would rewrite the homepage and every real page
+to the 404 file — the site would disappear.
+
+Division of labour:
+
+- `_redirects` → catches addresses people actually type or that exist in old links (86 rules,
+  every one validated: source is not a real page, destination exists).
+- `functions/_middleware.js` → catches genuinely unknown addresses and serves `/404.html`
+  with a real **404** status.
