@@ -97,3 +97,22 @@
 /blog/school-fees-software /blog/school-erp-cost-in-india/ 301
 /blog/gate-security /blog/society-gate-security-register/ 301
 /blog/seo-bareilly /blog/local-seo-bareilly-business/ 301
+
+# --- WhatsApp / contact deep links -------------------------------------------
+# Source-tagged short links: each opens WhatsApp with the message pre-filled, so the
+# origin of the enquiry is visible without any tracking. 302 on purpose - the number or
+# wording can change without breaking printed QR codes or cards.
+/wa https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20project%20requirement. 302
+/go/yt https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20YouTube.%20I%20would%20like%20to%20discuss%3A 302
+/go/yt-shopos https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20saw%20your%20Shop%20OS%20video%20on%20YouTube.%20I%20want%20billing%20software%20for%20my%20shop. 302
+/go/yt-erp https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20saw%20your%20School%20ERP%20video%20on%20YouTube.%20I%20want%20details%20for%20my%20school. 302
+/go/ig https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20Instagram.%20I%20would%20like%20to%20discuss%3A 302
+/go/gbp https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20Google.%20I%20would%20like%20to%20discuss%3A 302
+/go/fb https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20Facebook.%20I%20would%20like%20to%20discuss%3A 302
+/go/li https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20LinkedIn.%20I%20would%20like%20to%20discuss%3A 302
+/go/site https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20came%20from%20your%20website.%20I%20would%20like%20to%20discuss%3A 302
+/go/card https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20got%20your%20card.%20I%20would%20like%20to%20discuss%3A 302
+/go/erp https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20am%20interested%20in%20School%20ERP%20for%20my%20school. 302
+/go/shopos https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20am%20interested%20in%20Shop%20OS%20billing%20for%20my%20shop. 302
+/go/price https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20saw%20your%20pricing%20page%20and%20want%20a%20scope%20%2B%20estimate. 302
+/go/blog https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20read%20your%20blog%20and%20would%20like%20to%20discuss%3A 302
