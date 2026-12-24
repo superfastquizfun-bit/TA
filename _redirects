@@ -1,16 +1,18 @@
-# Cloudflare Pages redirects — https://dksfq.superfastquiz.in
+# DKSFQ Tech - Cloudflare redirects (Workers static assets / Pages)
 #
-# RULES THAT MATTER BEFORE YOU EDIT THIS FILE
-# 1. Redirects run BEFORE static assets. A `/*` catch-all would redirect every real
-#    page too — never add one.
-# 2. Only 301/302/303/307/308 and 200-proxies are supported. A 404 rule is NOT
-#    supported: the branded 404 is handled by functions/_middleware.js.
-# 3. Order matters. The first matching rule wins, so keep static paths above wildcards.
-# 4. Never list a path that is a real page — it would shadow that page.
-# 5. Fragments (#contact) are client-side only; they cannot be redirected here.
+# Format, one rule per line:   source  destination  code
+#   - exactly 3 space-separated fields, no trailing spaces
+#   - comments start with #, no inline comments
+#   - only 301/302/303/307/308 and 200-proxies are supported (no 404 rewrites)
+#   - redirects run BEFORE static assets: never add a /* catch-all
+#   - every source below is a path that does not exist as a real page
 #
-# Every rule below was validated: source does not exist, destination does.
+# SECTION 1 - typed and legacy aliases (301 permanent, search engines update their index)
+# SECTION 2 - WhatsApp deep links (302 temporary: the number/wording can change without
+#             breaking printed cards and QR codes). Each short path also has a
+#             trailing-slash twin so /go/yt and /go/yt/ both work.
 
+# --- SECTION 1: aliases ---
 /home / 301
 /home.html / 301
 /about-us /about/ 301
@@ -98,21 +100,32 @@
 /blog/gate-security /blog/society-gate-security-register/ 301
 /blog/seo-bareilly /blog/local-seo-bareilly-business/ 301
 
-# --- WhatsApp / contact deep links -------------------------------------------
-# Source-tagged short links: each opens WhatsApp with the message pre-filled, so the
-# origin of the enquiry is visible without any tracking. 302 on purpose - the number or
-# wording can change without breaking printed QR codes or cards.
+# --- SECTION 2: WhatsApp / contact deep links ---
 /wa https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20project%20requirement. 302
+/wa/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20project%20requirement. 302
 /go/yt https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20YouTube.%20I%20would%20like%20to%20discuss%3A 302
+/go/yt/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20YouTube.%20I%20would%20like%20to%20discuss%3A 302
 /go/yt-shopos https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20saw%20your%20Shop%20OS%20video%20on%20YouTube.%20I%20want%20billing%20software%20for%20my%20shop. 302
+/go/yt-shopos/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20saw%20your%20Shop%20OS%20video%20on%20YouTube.%20I%20want%20billing%20software%20for%20my%20shop. 302
 /go/yt-erp https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20saw%20your%20School%20ERP%20video%20on%20YouTube.%20I%20want%20details%20for%20my%20school. 302
+/go/yt-erp/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20saw%20your%20School%20ERP%20video%20on%20YouTube.%20I%20want%20details%20for%20my%20school. 302
 /go/ig https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20Instagram.%20I%20would%20like%20to%20discuss%3A 302
+/go/ig/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20Instagram.%20I%20would%20like%20to%20discuss%3A 302
 /go/gbp https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20Google.%20I%20would%20like%20to%20discuss%3A 302
+/go/gbp/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20Google.%20I%20would%20like%20to%20discuss%3A 302
 /go/fb https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20Facebook.%20I%20would%20like%20to%20discuss%3A 302
+/go/fb/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20Facebook.%20I%20would%20like%20to%20discuss%3A 302
 /go/li https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20LinkedIn.%20I%20would%20like%20to%20discuss%3A 302
+/go/li/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20found%20you%20on%20LinkedIn.%20I%20would%20like%20to%20discuss%3A 302
 /go/site https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20came%20from%20your%20website.%20I%20would%20like%20to%20discuss%3A 302
+/go/site/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20came%20from%20your%20website.%20I%20would%20like%20to%20discuss%3A 302
 /go/card https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20got%20your%20card.%20I%20would%20like%20to%20discuss%3A 302
+/go/card/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20got%20your%20card.%20I%20would%20like%20to%20discuss%3A 302
 /go/erp https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20am%20interested%20in%20School%20ERP%20for%20my%20school. 302
+/go/erp/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20am%20interested%20in%20School%20ERP%20for%20my%20school. 302
 /go/shopos https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20am%20interested%20in%20Shop%20OS%20billing%20for%20my%20shop. 302
+/go/shopos/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20am%20interested%20in%20Shop%20OS%20billing%20for%20my%20shop. 302
 /go/price https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20saw%20your%20pricing%20page%20and%20want%20a%20scope%20%2B%20estimate. 302
+/go/price/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20saw%20your%20pricing%20page%20and%20want%20a%20scope%20%2B%20estimate. 302
 /go/blog https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20read%20your%20blog%20and%20would%20like%20to%20discuss%3A 302
+/go/blog/ https://wa.me/917900364241?text=Hi%20DKSFQ%20Tech%2C%20I%20read%20your%20blog%20and%20would%20like%20to%20discuss%3A 302
