@@ -12,3 +12,20 @@ node_modules/**
 *.zip
 *.log
 uploads/
+
+# Build source, planning docs and tooling — never website content.
+# If this repository root is ever uploaded as assets, these must not ship.
+src/
+src/**
+docs/
+docs/**
+tools/
+tools/**
+*.md
+package.json
+package-lock.json
+wrangler.jsonc
+wrangler.toml
+wrangler.example.jsonc
+.gitignore
+.assetsignore
