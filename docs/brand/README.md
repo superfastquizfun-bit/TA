@@ -39,6 +39,18 @@ Upload them to the platform; do not link them from the website.
 5. **Nothing else.** No QR code (unscannable at banner distance), no price list,
    no five services in five different fonts.
 
+## The lockup
+
+```
+SCHOOL ERP · SHOP OS · WEBSITES · CUSTOM SOFTWARE      <- eyebrow, products first
+[mark]  DKSFQ Tech                                     <- the name, biggest element
+Your Requirement  |  Your System  |  Your Control      <- orange separators (logo #fda71a)
+Sirauli, Bareilly 243303 · +91 79003 64241 · domain    <- proof + one contact route
+```
+
+The tagline's separators are drawn as orange bars, not typed pipe characters: a bar
+keeps its weight at every size, and it ties the banner to the orange wedge in the mark.
+
 ## Design rules baked into the generator
 
 - Background `#050b1a` with a blue radial glow top-right and cyan bottom-left.
@@ -47,6 +59,11 @@ Upload them to the platform; do not link them from the website.
 - Type: Manrope 800 for the name, DM Sans for everything else — the site's own fonts.
 - Every string is measured with fontTools before layout, so text cannot overflow a
   safe area by accident.
+- The stack is centred on its own *ink* box (cap height to descender), not on the
+  baseline grid — that is what keeps the eyebrow and the contact line equidistant
+  from the safe-area edges.
+- Only 88 % of the safe area is used. YouTube's dialog and each app crop slightly
+  differently; the remaining 12 % is the margin that stops an edge clipping.
 
 ## Changing the words
 

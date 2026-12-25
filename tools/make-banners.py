@@ -51,36 +51,61 @@ def mark(x, y, h, opacity=1.0):
             f'viewBox="{mb[0]} {mb[1]} {vw} {vh}" opacity="{opacity}">{MARK_DEFS}{paths}</svg>')
 
 # ---------- content block (origin = centre) ----------
-EYEBROW = "CUSTOM SOFTWARE  ·  WEBSITES  ·  SCHOOL ERP  ·  SHOP OS"
+EYEBROW = "SCHOOL ERP  ·  SHOP OS  ·  WEBSITES  ·  CUSTOM SOFTWARE"
 WORD    = "DKSFQ Tech"
-TAG     = "Your Requirement. Your System. Your Control."
+TAG_SEG = ["Your Requirement", "Your System", "Your Control"]
 CONTACT = "Sirauli, Bareilly 243303  ·  +91 79003 64241  ·  dksfq.superfastquiz.in"
 
-def content_metrics():
-    ey = measure('dm-sans-latin-500-normal-r.ttf', 26, EYEBROW, 3.0)
-    wd = measure('manrope-latin-800-normal-r.ttf', 92, WORD)
-    tg = measure('dm-sans-latin-500-normal-r.ttf', 36, TAG)
-    ct = measure('dm-sans-latin-400-normal-r.ttf', 25, CONTACT)
-    lock = MARK_H * 782 / 824 + 26 + wd
-    return max(ey, lock, tg, ct), 302.0
+EYE_SZ, EYE_TOP   = 26, -184      # eyebrow size + baseline
+NAME_SZ, NAME_BL  = 96, -44
+MARK_H            = 112
+TAG_SZ,  TAG_BL   = 40, 48
+CON_SZ,  CON_BL   = 26, 120
+BAR_W, BAR_H, BAR_GAP = 4, 46, 30  # orange separators in the tagline
 
-MARK_H = 104
+def tag_metrics():
+    ws = [measure('dm-sans-latin-500-normal-r.ttf', TAG_SZ, t) for t in TAG_SEG]
+    total = sum(ws) + (len(ws) - 1) * (BAR_GAP * 2 + BAR_W)
+    return ws, total
+
+def content_metrics():
+    ey = measure('dm-sans-latin-500-normal-r.ttf', EYE_SZ, EYEBROW, 3.4)
+    wd = measure('manrope-latin-800-normal-r.ttf', NAME_SZ, WORD)
+    _, tg = tag_metrics()
+    ct = measure('dm-sans-latin-400-normal-r.ttf', CON_SZ, CONTACT)
+    lock = MARK_H * 782 / 824 + 26 + wd
+    top = EYE_TOP - EYE_SZ * 0.74
+    bot = CON_BL + CON_SZ * 0.24
+    return max(ey, lock, tg, ct), (bot - top), -(top + bot) / 2
+
 def content(fg='#ffffff'):
-    """Drawn in a box centred on (0,0); caller scales/translates."""
+    """Drawn around (0,0); caller scales, then shifts by the centring offset."""
     out = []
-    out.append(f'<text x="0" y="-150" text-anchor="middle" font-family="{SANS_M}" font-size="26" '
-               f'letter-spacing="3" fill="#22d3ee">{EYEBROW}</text>')
-    wd = measure('manrope-latin-800-normal-r.ttf', 92, WORD)
+    out.append(f'<text x="0" y="{EYE_TOP}" text-anchor="middle" font-family="{SANS_M}" '
+               f'font-size="{EYE_SZ}" letter-spacing="3.4" fill="#22d3ee">{EYEBROW}</text>')
+
+    wd = measure('manrope-latin-800-normal-r.ttf', NAME_SZ, WORD)
     mw = MARK_H * 782 / 824
     lock = mw + 26 + wd
     x0 = -lock / 2
-    out.append(mark(x0, -52 - MARK_H / 2, MARK_H))
-    out.append(f'<text x="{x0 + mw + 26:.1f}" y="-22" font-family="{DISPLAY}" font-size="92" '
-               f'fill="{fg}">{WORD}</text>')
-    out.append(f'<text x="0" y="58" text-anchor="middle" font-family="{SANS_M}" font-size="36" '
-               f'fill="#c7d2e0">{TAG}</text>')
-    out.append(f'<text x="0" y="126" text-anchor="middle" font-family="{SANS_R}" font-size="25" '
-               f'fill="#8fa2bb">{CONTACT}</text>')
+    cap = NAME_SZ * 0.72
+    out.append(mark(x0, NAME_BL - cap / 2 - MARK_H / 2, MARK_H))
+    out.append(f'<text x="{x0 + mw + 26:.1f}" y="{NAME_BL}" font-family="{DISPLAY}" '
+               f'font-size="{NAME_SZ}" fill="{fg}">{WORD}</text>')
+
+    ws, total = tag_metrics()
+    x = -total / 2
+    for i, (seg, w) in enumerate(zip(TAG_SEG, ws)):
+        out.append(f'<text x="{x:.1f}" y="{TAG_BL}" font-family="{SANS_M}" font-size="{TAG_SZ}" '
+                   f'fill="#c7d2e0">{seg}</text>')
+        x += w
+        if i < len(TAG_SEG) - 1:
+            out.append(f'<rect x="{x + BAR_GAP:.1f}" y="{TAG_BL - BAR_H + 8}" width="{BAR_W}" '
+                       f'height="{BAR_H}" rx="2" fill="#fda71a"/>')
+            x += BAR_GAP * 2 + BAR_W
+
+    out.append(f'<text x="0" y="{CON_BL}" text-anchor="middle" font-family="{SANS_R}" '
+               f'font-size="{CON_SZ}" fill="#8fa2bb">{CONTACT}</text>')
     return "".join(out)
 
 def backdrop(W, H, grid=True):
@@ -105,14 +130,14 @@ def backdrop(W, H, grid=True):
     return "".join(g)
 
 def banner(W, H, safe=None, scale_hint=None):
-    cw, ch = content_metrics()
+    cw, ch, cy = content_metrics()
     sw, sh = safe or (W * 0.86, H * 0.80)
-    s = min(sw / cw, sh / ch) * 0.94
+    s = min(sw / cw, sh / ch) * 0.88
     if scale_hint: s = min(s, scale_hint)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
             + backdrop(W, H)
             + f'<rect x="0" y="0" width="{W}" height="6" fill="#a3e635" opacity="0.9"/>'
-            + f'<g transform="translate({W/2:.1f},{H/2:.1f}) scale({s:.4f})">' + content() + '</g>'
+            + f'<g transform="translate({W/2:.1f},{H/2:.1f}) scale({s:.4f})"><g transform="translate(0,{cy:.1f})">' + content() + '</g></g>'
             + '</svg>')
 
 def watermark(x, y, h, opacity):
@@ -143,10 +168,10 @@ if __name__ == '__main__':
         png = bytes(resvg_py.svg_to_bytes(svg_string=svg, width=W, height=H, font_dirs=[FONT_DIR]))
         p = f'{OUT}/{name}.png'; open(p, 'wb').write(png)
         print('wrote', p, len(png), 'bytes'); files.append(p)
-    cw, ch = content_metrics()
+    cw, ch, cy = content_metrics()
     print('\nfit check (content must stay inside the safe area):')
     for name, (W, H, safe) in TARGETS.items():
-        sc = min(safe[0] / cw, safe[1] / ch) * 0.94
+        sc = min(safe[0] / cw, safe[1] / ch) * 0.88
         ok = 'OK' if cw * sc <= safe[0] and ch * sc <= safe[1] else 'OVERFLOW'
         print(f'  {name:22s} scale {sc:.3f}  {cw*sc:5.0f}x{ch*sc:3.0f} in {safe[0]}x{safe[1]}  {ok}')
 
