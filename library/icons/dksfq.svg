@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="DKSFQ Tech">
-  <rect width="64" height="64" rx="14" fill="#050b1a"/>
-  <path d="M20 16h11c9.4 0 16 6.9 16 16s-6.6 16-16 16H20V16zm8 7v18h3c5.4 0 9-3.6 9-9s-3.6-9-9-9h-3z" fill="#a3e635"/>
-  <circle cx="20" cy="48" r="3" fill="#22d3ee"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="1254" height="1254" role="img" aria-label="DKSFQ Tech">
+  <title>DKSFQ Tech</title>
+  <defs>
+    <linearGradient id="stemPaint" gradientUnits="userSpaceOnUse" x1="278" y1="180" x2="278" y2="617">
+      <stop offset="0" stop-color="#1078fc"/><stop offset="1" stop-color="#08b2fd"/>
+    </linearGradient>
+    <linearGradient id="wedgePaint" gradientUnits="userSpaceOnUse" x1="278" y1="744" x2="278" y2="982">
+      <stop offset="0" stop-color="#fda71a"/><stop offset="1" stop-color="#fd8e02"/>
+    </linearGradient>
+  </defs>
+<rect width="1254" height="1254" fill="#00081b"/>
+<g>
+  <path fill="#0c65fc" d="M 467 179 695 180 764 192 824 214 886 250 950 306 994 363 1025 420 1041 461 1052 502 1061 580 1056 661 1035 745 1003 814 960 874 925 909 895 933 828 972 769 993 706 1004 409 1004 527 881 678 880 703 877 758 861 812 830 857 787 894 731 915 680 928 612 925 543 908 483 875 422 834 374 781 335 744 318 714 309 668 303 534 303 523 299 507 281 497 234 483 205 466 184 467 179 Z"/>
+  <path fill="url(#stemPaint)" d="M 284 179 343 179 366 184 391 200 409 227 414 250 414 480 281 613 280 183 284 179 Z"/>
+  <path fill="url(#wedgePaint)" d="M 362 745 501 745 501 750 280 982 278 869 282 770 295 753 307 747 362 745 Z"/>
+  <path fill="#fdfdfd" d="M 617 382 731 382 755 390 594 556 572 583 574 590 761 776 757 783 731 802 696 815 661 816 641 811 622 801 409 590 409 583 526 459 593 392 617 382 Z"/>
+</g>
 </svg>
